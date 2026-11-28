@@ -13,7 +13,7 @@ export const recruitmentNews = [
     title: "Brunei recruitment notices for Bangladeshi workers",
     published: "2026-11-23",
     dateLabel: "23 November 2026",
-    summary: "Official vacancies and a clarification on conflicting application deadlines.",
+    summary: "Status checked 29 November: OEP marks the notices expired, while BOESL’s combined notice lists a later deadline; the records still conflict.",
     guide: { href: "/brunei/how-to-hire-workers-from-bangladesh", label: "Brunei employer hiring guide" },
   },
   {
@@ -21,6 +21,6 @@ export const recruitmentNews = [
     title: "Bangladesh and Kosovo discuss labour mobility",
     published: "2026-11-23",
     dateLabel: "23 November 2026",
-    summary: "What the joint communiqué said about a possible recruitment framework.",
+    summary: "A 14 November Bangladesh proposal adds context to the August communiqué; no recruitment framework or vacancies have been announced.",
   },
 ] as const;
