@@ -48,6 +48,7 @@ export function Analytics({ measurementId }: { measurementId?: string }) {
   const [showPreferences, setShowPreferences] = useState(false);
   const id = validId(measurementId) ? measurementId : undefined;
   const bulgarian = pathname?.startsWith("/europe/bulgaria/bg");
+  const contactPage = pathname === "/contact";
 
   useEffect(() => {
     // Read browser-only consent after hydration.
@@ -93,7 +94,7 @@ export function Analytics({ measurementId }: { measurementId?: string }) {
 
   if (!id) return null;
   return showPreferences ? (
-    <aside aria-label={bulgarian ? "Настройки за анализ" : "Analytics preferences"} className="fixed inset-x-4 bottom-4 z-[100] mx-auto max-w-3xl rounded-xl border border-slate-200 bg-white p-5 text-sm text-slate-700 shadow-xl sm:flex sm:items-center sm:gap-5">
+    <aside aria-label={bulgarian ? "Настройки за анализ" : "Analytics preferences"} className={`fixed inset-x-4 z-[100] mx-auto max-w-3xl rounded-xl border border-slate-200 bg-white p-5 text-sm text-slate-700 shadow-xl sm:flex sm:items-center sm:gap-5 ${contactPage ? "top-20 bottom-auto sm:bottom-4 sm:top-auto" : "bottom-4"}`}>
       <p className="flex-1">{bulgarian ? "С ваше разрешение използваме Google Analytics, за да разбираме как се използва сайтът и да подобряваме услугите си." : "With your permission, we use Google Analytics to understand how our website is used and improve our services."}</p>
       <div className="mt-4 flex gap-2 sm:mt-0">
         <button type="button" onClick={() => choose("denied")} className="rounded-md border border-slate-300 px-4 py-2 font-semibold">{bulgarian ? "Отказ" : "Decline"}</button>
