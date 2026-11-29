@@ -165,8 +165,8 @@ export default function MalaysiaPage() {
         </div>
       </section>
 
-      <SectionWrapper eyebrow="Recruitment news · 24 November 2026" title="Bangladesh–Malaysia hiring update" spacing="compact">
-        <p className="max-w-3xl leading-8 text-neutral-700">Bangladesh’s BOESL has completed an application round for Malaysian logistics roles. Read what the announcement means for employers and what remains subject to approval.</p>
+      <SectionWrapper eyebrow="Recruitment news · Updated 29 November 2026" title="Bangladesh–Malaysia hiring update" spacing="compact">
+        <p className="max-w-3xl leading-8 text-neutral-700">BOESL’s application round for 112 DHL Supply Chain roles closed on 8 November. Bangladesh Sangbad Sangstha reported that the Prime Minister saw off the selected workers on 26 November under that government-run programme. Read what the update means for employers and which approvals remain to be checked.</p>
         <Link className="mt-4 inline-block font-semibold text-[#0B1F3A] underline" href="/news/malaysia-bangladesh-recruitment-november-2026">Read the Malaysia recruitment update</Link>
       </SectionWrapper>
       <SectionWrapper id="hiring-essentials" eyebrow="Start here" title="Your Malaysia hiring essentials" subtitle="Plan the approval route, prepare the right records, and understand the application steps." className="border-y border-[#0B1F3A]/10 bg-white/50" spacing="compact">

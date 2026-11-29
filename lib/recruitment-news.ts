@@ -5,7 +5,7 @@ export const recruitmentNews = [
     title: "Malaysia–Bangladesh recruitment update",
     published: "2026-11-24",
     dateLabel: "24 November 2026",
-    summary: "What the BOESL notice covered and which approvals employers should check for a new hiring request.",
+    summary: "The BOESL/DHL round for 112 workers is closed; BSS reported the workers were seen off on 26 November. Check what the specific programme means for employers.",
     guide: { href: "/malaysia/how-to-hire-workers-from-bangladesh", label: "Malaysia employer hiring guide" },
   },
   {
