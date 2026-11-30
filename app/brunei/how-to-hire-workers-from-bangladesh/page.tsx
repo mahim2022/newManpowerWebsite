@@ -38,10 +38,10 @@ export default function BruneiHiringGuide() {
     </SectionWrapper>
     <SectionWrapper eyebrow="Official references" title="Check the latest requirements" spacing="compact">
       <ul className="space-y-4 leading-7 text-neutral-700">
-        <li><a className="underline" href="https://file.mofa.gov.bd/uploads/41e4be23-cba2-4af0-bc78-f4f6b01c9e51/65b/36a/80a/65b36a80aa536948277317.pdf">Bangladesh High Commission: Brunei–BOESL recruitment process</a></li>
+        <li><a className="underline" href="https://bandarseribegawan.mofa.gov.bd/pages/press-releases/%E0%A7%A7%E0%A7%A9-%E0%A6%9C%E0%A7%81%E0%A6%B2%E0%A6%BE%E0%A6%87-%E0%A7%A8%E0%A7%A6%E0%A7%A8%E0%A7%AC-%E0%A6%A4%E0%A6%BE%E0%A6%B0%E0%A6%BF%E0%A6%96%E0%A7%87%E0%A6%B0-%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A7%87%E0%A6%B8-%E0%A6%AC%E0%A6%BF%E0%A6%9C%E0%A7%8D%E0%A6%9E%E0%A6%AA%E0%A7%8D%E0%A6%A4%E0%A6%BF-cb9gu7-6a54a9211f8fc97be14b262b">Bangladesh High Commission: official Brunei recruitment route</a></li>
         <li><a className="underline" href="https://www.jtmp.gov.bn/lesen-pekerja-asing/">Brunei labour department: foreign worker licence and NLMS guidance</a></li>
         <li><a className="underline" href="https://www.business.gov.bn/employing-workers/">BusinessBN: local advertising and foreign worker licensing</a></li>
-        <li><a className="underline" href="https://boesl.gov.bd/sites/default/files/files/boesl.portal.gov.bd/page/6dc2f3bb_4539_43d5_90b3_a375731e4aff/2024-11-10-10-50-62674d22a6220e899af334f86cf2f210.pdf">BOESL annual report: Brunei recruitment arrangement</a></li>
+        <li><a className="underline" href="https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-boesl/2026/6/5651c1ae-8b4a-4ab9-8dce-0472670b31aa.pdf">BOESL annual report 2024–25: Brunei recruitment arrangement</a></li>
       </ul><p className="mt-5 text-sm text-neutral-600">Reviewed 26 November 2026. Official requirements can change; confirm the current procedure with the responsible authorities.</p>
     </SectionWrapper>
     <CTASection title="Discuss your Brunei hiring requirement" description="Share the roles and number of workers you need. Our team can discuss your enquiry and the applicable recruitment route." />
