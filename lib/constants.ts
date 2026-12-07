@@ -83,11 +83,6 @@ export const DESTINATION_REGIONS = [
   "Other international markets",
 ];
 
-export const MALAYSIA_PARTNER = {
-  name: "Agensi Pekerjaan MN Global Overseas Sdn. Bhd.",
-  registrationNumber: "201301019945 (1049775-H)",
-};
-
 export const MALAYSIA_SUBMENU_LINKS = [
   { label: "Overview", href: "/malaysia" },
   { label: "Required Documents", href: "/malaysia/required-documents" },
@@ -111,8 +106,8 @@ export const NAV_LINKS = [
 export const TRUST_STATS = [
   {
     label: "Agency network",
-    value: "05",
-    helperText: "Four Bangladesh agencies and one Malaysia partner",
+    value: "04",
+    helperText: "Four Bangladesh recruitment agencies",
   },
   { label: "Destination reach", value: "Global", helperText: "Multiple regions through our network" },
   { label: "Employer support", value: "End to end", helperText: "From workforce brief to deployment coordination" },
@@ -202,12 +197,12 @@ export const TESTIMONIALS = [
 export const SITE_COPY = {
   heroTitle: "Bangladesh talent. A stronger network.",
   heroBody:
-    "Hire workers from Bangladesh through a network led by East Bengal Overseas. Our Malaysia partner, MN Global Overseas, helps local employers prepare foreign worker applications and coordinate next steps.",
+    "Hire workers from Bangladesh through a network led by East Bengal Overseas. We support employers in Malaysia with recruitment planning and application preparation.",
   ctaTitle: "Request a Workforce Partnership Consultation",
   ctaBody:
     "Share your recruitment requirement and receive a structured response covering candidate sourcing, licensing checks, compliance milestones, and realistic deployment planning.",
   complianceBody:
-    "Bangladesh Labour Supply coordinates recruitment through licensed agencies in Bangladesh and works with MN Global Overseas to support employers in Malaysia. Each agency's credentials and responsibilities are specific to its role and jurisdiction.",
+    "Bangladesh Labour Supply coordinates recruitment through licensed agencies in Bangladesh and supports employers hiring workers for Malaysia. Each agency's credentials and responsibilities are specific to its role and jurisdiction.",
   contactTrustNote:
     "Business inquiries are reviewed within one working day by our operations team with a clear next-step recommendation.",
 };
