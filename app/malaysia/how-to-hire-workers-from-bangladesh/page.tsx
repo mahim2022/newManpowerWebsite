@@ -73,6 +73,13 @@ export default function HowToHireWorkersFromBangladeshPage() {
             <p className="mt-5 text-base leading-8 text-neutral-700">
               Employers who want to hire workers from Bangladesh should start by defining their workforce needs, verifying job suitability, and working with a recruitment partner that can manage sourcing, candidate screening, and documentation without confusion.
             </p>
+            <p className="mt-4 text-base leading-8 text-neutral-700">
+              Check the employer approvals and Bangladesh recruitment channel in the{" "}
+              <Link href="/malaysia/foreign-worker-quota" className="font-semibold text-[#0B1F3A] underline underline-offset-4">
+                Malaysia foreign worker quota guide
+              </Link>{" "}
+              before sourcing candidates.
+            </p>
           </article>
 
           <article className="rounded-sm border border-[#0B1F3A]/10 bg-[#0B1F3A] p-8 text-white">

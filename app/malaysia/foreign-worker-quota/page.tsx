@@ -7,7 +7,7 @@ import { buildBreadcrumbSchema, buildFaqSchema } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Foreign Worker Quota in Malaysia | Application Guide",
   description:
-    "Malaysia foreign worker quota guide: employer requirements, documentation, hiring steps, and recruitment support.",
+    "Check Malaysia’s Section 60K approval, FWCMS eQuota steps and the documents employers need before recruiting workers from Bangladesh.",
   path: "/malaysia/foreign-worker-quota",
   keywords: [
     "Malaysia foreign worker quota",
@@ -24,75 +24,62 @@ export const metadata: Metadata = buildPageMetadata({
 const quotaProcess = [
   {
     step: "01",
-    title: "Assess manpower requirement",
-    detail: "The employer identifies the number of workers, required categories, and expected job conditions before starting the application process.",
+    title: "Check sector eligibility",
+    detail: "Confirm the sector, subsector, worksite, job, headcount and intake window. Check whether local vacancy advertising on MYFutureJobs applies.",
   },
   {
     step: "02",
-    title: "Review job suitability",
-    detail: "The role is reviewed for category fit, skill level, and whether the hiring requirement aligns with the intended worker profile.",
+    title: "Obtain Section 60K prior approval",
+    detail: "The employer applies through the Foreign Workers Centralized Management System (FWCMS) for approval from the Department of Labour Peninsular Malaysia (JTKSM) under Section 60K of the Employment Act 1955.",
   },
   {
     step: "03",
-    title: "Prepare documentation",
-    detail: "Business documents, manpower requirement records, and supporting files are compiled to support the application process and compliance review.",
+    title: "Apply for the quota in eQuota",
+    detail: "After Section 60K approval, apply through the FWCMS eQuota module. Confirm the approved sector, headcount, validity and permitted source country and recruitment channel before sourcing.",
   },
   {
     step: "04",
-    title: "Coordinate sourcing and screening",
-    detail: "Workers are shortlisted through a screening process based on skills, experience, and deployment readiness for the specific role.",
+    title: "Check Bangladesh paperwork",
+    detail: "Use the permitted channel and confirm the current demand-attestation checklist with the Bangladesh High Commission in Kuala Lumpur. Prepare the signed job order or demand letter, employment contract and any required agency authorisation. Check worker eligibility, medical screening and BMET emigration clearance.",
   },
   {
     step: "05",
-    title: "Final process coordination",
-    detail: "The employer and recruitment partner align documents, communications, and deployment planning to avoid delays and reduce processing risk.",
+    title: "Complete visa and work-pass steps",
+    detail: "Workers need a Visa With Reference (VDR) and entry visa before travelling. Arrange the FOMEMA medical examination within 30 days of arrival. Immigration issues the Visit Pass (Temporary Employment) after the worker is certified fit.",
   },
 ];
 
 const documentChecklist = [
-  "Company registration and business records",
-  "Company profile and operational overview",
-  "Employer manpower requirement details",
-  "Job descriptions and worker category specification",
-  "Supporting forms required by the hiring authority",
-  "Worker screening and documentation package",
-  "Deployment coordination and timeline planning",
+  "Company registration and authority for the company representative",
+  "Sector-specific licences and supporting records for the worksite",
+  "Job descriptions, headcount, pay and accommodation details",
+  "Employer undertaking and local vacancy advertising evidence where required",
+  "Section 60K decision and quota approval details before recruitment begins",
 ];
 
-const employerBenefits = [
-  {
-    title: "Clear hiring planning",
-    detail: "Employers can structure their recruitment requirement before sourcing candidates, which helps reduce confusion and delays.",
-  },
-  {
-    title: "Better worker fit",
-    detail: "Role-based screening improves the chance that workers match job conditions and employer expectations from the beginning.",
-  },
-  {
-    title: "Reduced paperwork stress",
-    detail: "A recruitment partner can help organize essential records and documentation flow, making the process more manageable.",
-  },
-  {
-    title: "Faster communication flow",
-    detail: "Regular updates and structured coordination help employers stay informed at each stage of recruitment and mobilization.",
-  },
+const employerSources = [
+  { label: "JTKSM foreign worker guidance", href: "https://jtksm.gov.my/en/frequently-asked-questions/foreign-workers-employment/foreign-workers-employment" },
+  { label: "FWCMS employer guides and checklists", href: "https://fwcms.com.my/downloads-tutorials" },
+  { label: "Bangladesh High Commission in Kuala Lumpur", href: "https://www.bdhckl.gov.bd/downloads/" },
+  { label: "Bangladesh Overseas Employment Platform", href: "https://www.oep.gov.bd/" },
+  { label: "Malaysia Immigration foreign worker guidance", href: "https://www.imi.gov.my/index.php/en/main-services/foreign-worker/" },
 ];
 
 const faqItems = [
   {
-    question: "What is a foreign worker quota application for Malaysian employers?",
+    question: "Is Section 60K approval enough to recruit workers from Bangladesh?",
     answer:
-      "It is the formal process employers use to secure approval or allocation for hiring foreign workers when they need specific manpower for jobs that are difficult to fill locally.",
+      "The employer also needs the applicable quota approval and must confirm that it allows recruitment from Bangladesh through the intended channel. Worker eligibility and visa and work-pass requirements apply separately.",
   },
   {
-    question: "Which industries usually need foreign worker quota approval?",
+    question: "How do I check whether my sector can apply?",
     answer:
-      "Construction, manufacturing, plantation, hospitality, logistics, and general labour-intensive sectors often require manpower planning that includes foreign worker hiring support.",
+      "Check the current intake and requirements for your precise sector, subsector and worksite. Sabah and Sarawak use separate state procedures.",
   },
   {
     question: "Do employers need an agency to help with quota application?",
     answer:
-      "Not always, but many employers use a recruitment partner to manage documentation, worker screening, and end-to-end communication more efficiently.",
+      "The Malaysian employer is responsible for securing the approvals. If you engage an agency, confirm which channel your approval allows and check the agency’s authorisation and scope.",
   },
   {
     question: "What documents are usually needed?",
@@ -100,9 +87,9 @@ const faqItems = [
       "Common requirements include business registration records, hiring requirement details, worker category information, and supporting forms or documentation used during the recruitment process.",
   },
   {
-    question: "Can this process be managed for both skilled and general workers?",
+    question: "Does Malaysia’s source-country list confirm my company can hire from Bangladesh?",
     answer:
-      "Yes. Employers may need quota approvals for both skilled roles and general worker categories depending on their operating requirements and workforce planning.",
+      "Malaysia Immigration lists Bangladesh as a source country. Confirm that your specific employer approval, sector and recruitment channel permit hiring from Bangladesh before you commit to workers or start dates.",
   },
 ];
 
@@ -120,26 +107,24 @@ export default function ForeignWorkerQuotaPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       <SectionWrapper
-        eyebrow="Quota application support"
+        eyebrow="Employer guide"
         title="Malaysia Foreign Worker Quota Application for Employers"
-        subtitle="A practical guide for Malaysian employers looking to understand how foreign worker quota approval fits into the recruitment process and what needs to be organized before hiring begins."
+        titleAs="h1"
+        subtitle="The approvals and documents employers in Peninsular Malaysia need before recruiting workers from Bangladesh."
         spacing="lead"
       >
         <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
           <article className="rounded-sm border border-[#0B1F3A]/10 bg-white p-8 shadow-[0_18px_40px_rgba(11,31,58,0.06)]">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C6A969]">Employer quota guide</p>
-            <h1 className="mt-5 font-serif text-4xl leading-tight text-[#0B1F3A] md:text-5xl">
-              How Malaysian employers plan and manage foreign worker quota applications
-            </h1>
             <p className="mt-5 text-base leading-8 text-neutral-700">
-              Many Malaysian employers need a structured approach when hiring foreign workers, especially in labour-intensive or operational sectors. A clear quota application process helps employers prepare manpower needs, gather records, and coordinate recruitment support in a more disciplined way.
+              Start by checking your sector and intake window. Obtain Section 60K prior approval, then apply for a quota through eQuota. Before sourcing, confirm that the approval covers your headcount and permits recruitment from Bangladesh through your intended channel.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a
                 href="/contact"
                 className="inline-flex items-center justify-center rounded-sm bg-[#0B1F3A] px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5"
               >
-                Request quota consultation
+                Discuss your hiring requirement
               </a>
               <a
                 href="/malaysia/how-to-hire-workers-from-bangladesh"
@@ -153,42 +138,19 @@ export default function ForeignWorkerQuotaPage() {
           <article className="rounded-sm border border-[#0B1F3A]/10 bg-[#0B1F3A] p-8 text-white shadow-[0_18px_40px_rgba(11,31,58,0.10)]">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C6A969]">What this page covers</p>
             <ul className="mt-5 space-y-3 text-sm text-white/90">
-              <li>• Employer manpower requirement planning</li>
-              <li>• Worker category and selection logic</li>
-              <li>• Documentation and compliance preparation</li>
-              <li>• Recruitment coordination support</li>
+              <li>• Sector eligibility and intake checks</li>
+              <li>• Section 60K prior approval and eQuota</li>
+              <li>• Employer paperwork and approvals</li>
+              <li>• Bangladesh paperwork and work passes</li>
             </ul>
           </article>
         </div>
       </SectionWrapper>
 
       <SectionWrapper
-        eyebrow="Image placeholder"
-        title="The hiring picture employers need to understand"
-        subtitle="Add one of these later: a diagram of the quota process, an employer office workflow image, or a recruitment operations graphic."
+        title="Check your sector, quota and Bangladesh recruitment channel"
       >
-        <div className="grid gap-6 md:grid-cols-2">
-          <div className="rounded-sm border border-dashed border-[#0B1F3A]/30 bg-[#F5F7FB] p-8 text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C6A969]">Placeholder image</p>
-            <div className="mt-6 flex h-52 items-center justify-center rounded-sm border border-[#0B1F3A]/10 bg-white text-sm font-medium text-neutral-500">
-              Employer quota process illustration / diagram
-            </div>
-          </div>
-          <div className="rounded-sm border border-dashed border-[#0B1F3A]/30 bg-[#F5F7FB] p-8 text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C6A969]">Placeholder image</p>
-            <div className="mt-6 flex h-52 items-center justify-center rounded-sm border border-[#0B1F3A]/10 bg-white text-sm font-medium text-neutral-500">
-              Office workflow / recruitment documentation image
-            </div>
-          </div>
-        </div>
-      </SectionWrapper>
-
-      <SectionWrapper
-        eyebrow="Process"
-        title="Typical flow for foreign worker quota application planning"
-        subtitle="A disciplined process helps employers avoid confusion, reduce delays, and organize manpower requirements in a practical sequence."
-      >
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-5">
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {quotaProcess.map((item) => (
             <article key={item.step} className="rounded-sm border border-[#0B1F3A]/10 bg-white p-6">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C6A969]">{item.step}</p>
@@ -197,6 +159,14 @@ export default function ForeignWorkerQuotaPage() {
             </article>
           ))}
         </div>
+        <h3 className="mt-8 font-serif text-xl text-[#0B1F3A]">Official guidance and checklists</h3>
+        <ul className="mt-3 space-y-2 text-sm text-[#0B1F3A]">
+          {employerSources.map((source) => (
+            <li key={source.href}>
+              <a href={source.href} className="underline underline-offset-4">{source.label}</a>
+            </li>
+          ))}
+        </ul>
       </SectionWrapper>
 
       <SectionWrapper
@@ -224,20 +194,6 @@ export default function ForeignWorkerQuotaPage() {
               </article>
             ))}
           </div>
-        </div>
-      </SectionWrapper>
-
-      <SectionWrapper
-        eyebrow="Why employers need support"
-        title="Why many Malaysian employers work with a recruitment partner"
-      >
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-          {employerBenefits.map((item) => (
-            <article key={item.title} className="rounded-sm border border-[#0B1F3A]/10 bg-white p-6">
-              <h3 className="font-serif text-2xl text-[#0B1F3A]">{item.title}</h3>
-              <p className="mt-3 text-sm leading-7 text-neutral-700">{item.detail}</p>
-            </article>
-          ))}
         </div>
       </SectionWrapper>
 
@@ -283,7 +239,7 @@ export default function ForeignWorkerQuotaPage() {
 
       <CTASection
         title="Need help with quota-based hiring for Malaysia?"
-        description="If your business needs a practical recruitment partner for foreign worker sourcing, workforce planning, and coordination support, we can help review your manpower requirement and next steps."
+        description="Share your sector, worksite, roles, headcount and approval status so we can discuss your hiring requirement and the applicable next steps."
       />
     </>
   );
