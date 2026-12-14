@@ -12,6 +12,9 @@ export default function MalaysiaRecruitmentNews() {
   return <article className="mx-auto max-w-4xl px-6 py-20 lg:px-10">
     <p className="eyebrow">Labour mobility news · 24 November 2026 · Updated 29 November 2026</p>
     <h1 className="mt-5 font-serif text-4xl leading-tight text-[#0B1F3A] sm:text-5xl">Bangladesh–Malaysia recruitment: what employers should know</h1>
+    <p className="mt-5 border-l-2 border-[#C6A969] pl-4 leading-7 text-neutral-700">
+      The November DHL application round has closed. Malaysian employers planning a new hire can <Link className="underline" href="/malaysia#agency-checks">check an agency’s licence and recruitment responsibilities</Link> before placing an order.
+    </p>
     <figure className="mt-8"><Image src="/images/malaysia-logistics-illustration.svg" width={1200} height={480} alt="Illustration of a warehouse and a route between Bangladesh and Malaysia" className="h-auto w-full rounded-sm" /><figcaption className="mt-2 text-sm text-neutral-600">Illustration of the recruitment route; not a photograph of the employer or departure.</figcaption></figure>
     <div className="mt-8 space-y-6 text-base leading-8 text-neutral-700">
       <p>Bangladesh’s state recruitment agency BOESL published a notice on 5 November for 112 skilled workers for DHL Supply Chain (Malaysia) Sdn Bhd. The notice lists operations assistant and technical skill worker roles and says the selected workers will not pay recruitment costs under this particular arrangement. Applications ran from 6 to 8 November and are closed.</p>
