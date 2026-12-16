@@ -34,7 +34,7 @@ const lastMajorRevision: Record<string, string> = {
   "/malaysia": "2026-12-15",
   "/malaysia/foreign-worker-quota": "2026-12-09",
   "/europe/bulgaria/how-to-hire-workers-from-bangladesh": "2026-12-02",
-  "/brunei/how-to-hire-workers-from-bangladesh": "2026-12-15",
+  "/brunei/how-to-hire-workers-from-bangladesh": "2026-12-16",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
