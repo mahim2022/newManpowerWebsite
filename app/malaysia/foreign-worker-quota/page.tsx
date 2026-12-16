@@ -119,6 +119,7 @@ export default function ForeignWorkerQuotaPage() {
             <p className="mt-5 text-base leading-8 text-neutral-700">
               Start by checking your sector and intake window. Obtain Section 60K prior approval, then apply for a quota through eQuota. Before sourcing, confirm that the approval covers your headcount and permits recruitment from Bangladesh through your intended channel.
             </p>
+            <p className="mt-4 text-neutral-700">Planning Employment Pass or Professional Visit Pass positions? See the separate <a className="underline" href="/news/malaysia-esd-expatriate-projections-2027">2027 ESD projection dates and year-end deadline</a>.</p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a
                 href="/contact"

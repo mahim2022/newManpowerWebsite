@@ -1,6 +1,14 @@
 // Add each published story here so the news listing and sitemap stay in sync.
 export const recruitmentNews = [
   {
+    path: "/news/malaysia-esd-expatriate-projections-2027",
+    title: "Malaysia ESD projections for 2027",
+    published: "2026-12-16",
+    dateLabel: "16 December 2026",
+    summary: "Unused 2026 balances expire on 31 December. Check the conflicting opening dates for EP and PVP projections and which hiring route applies.",
+    guide: { href: "/malaysia/foreign-worker-quota", label: "Malaysia quota guide" },
+  },
+  {
     path: "/news/malaysia-bangladesh-recruitment-november-2026",
     title: "Malaysia–Bangladesh recruitment update",
     published: "2026-11-24",
