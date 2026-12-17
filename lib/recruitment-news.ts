@@ -21,7 +21,7 @@ export const recruitmentNews = [
     title: "Brunei recruitment notices for Bangladeshi workers",
     published: "2026-11-23",
     dateLabel: "23 November 2026",
-    summary: "Status checked 29 November: OEP marks the notices expired, while BOESL’s combined notice lists a later deadline; the records still conflict.",
+    summary: "The November notices and the later BOESL round have closed. Check OEP for current listings or use the employer guide to plan a new request.",
     guide: { href: "/brunei/how-to-hire-workers-from-bangladesh", label: "Brunei employer hiring guide" },
   },
   {

@@ -9,6 +9,7 @@ export const metadata = buildPageMetadata({
 
 const sources = [
   { label: "Bulgarian administrative register: Article 24i single permit", href: "https://iisda.government.bg/adm_services/services/service_provision/21815" },
+  { label: "Bulgarian State Gazette: 1 December 2026 changes to Article 24i", href: "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=247729" },
   { label: "Bulgarian State Gazette: amendments to the Foreigners Act", href: "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=235575" },
   { label: "Bulgarian Ministry of Foreign Affairs: Type D visa documents", href: "https://www.mfa.bg/bg/5686" },
   { label: "Bulgarian Ministry of Foreign Affairs: information for Bangladesh", href: "https://www.mfa.bg/en/embassyinfo/bangladesh" },
@@ -18,7 +19,7 @@ const sources = [
 export default function BulgariaHiringGuide() {
   return (
     <article className="mx-auto max-w-6xl px-6 pb-24 pt-14 lg:px-10 lg:pt-20">
-      <div className="max-w-3xl"><Link href="/europe/bulgaria" className="text-link">← Bulgaria recruitment</Link><Link href="/europe/bulgaria/how-to-hire-workers-from-bangladesh/bg" hrefLang="bg" className="ml-6 text-link">Български</Link><p className="eyebrow mt-10 text-[#8A6420]">Employer guide · Bulgaria</p><h1 className="mt-4 font-serif text-4xl leading-tight text-[#0B1F3A] sm:text-5xl">How to hire workers from Bangladesh for Bulgaria</h1><p className="mt-6 text-lg leading-8 text-neutral-600">A practical starting point for employers considering overseas recruitment, from defining the job to understanding who handles the next steps.</p><p className="mt-5 text-sm text-neutral-500">Guidance updated 2 December 2026. Confirm the current requirements for each application.</p></div>
+      <div className="max-w-3xl"><Link href="/europe/bulgaria" className="text-link">← Bulgaria recruitment</Link><Link href="/europe/bulgaria/how-to-hire-workers-from-bangladesh/bg" hrefLang="bg" className="ml-6 text-link">Български</Link><p className="eyebrow mt-10 text-[#8A6420]">Employer guide · Bulgaria</p><h1 className="mt-4 font-serif text-4xl leading-tight text-[#0B1F3A] sm:text-5xl">How to hire workers from Bangladesh for Bulgaria</h1><p className="mt-6 text-lg leading-8 text-neutral-600">A practical starting point for employers considering overseas recruitment, from defining the job to understanding who handles the next steps.</p><p className="mt-5 text-sm text-neutral-500">Guidance updated 17 December 2026. Confirm the current requirements for each application.</p></div>
       <div className="mt-14 grid gap-12 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-20">
         <aside className="h-fit border-l border-[#0B1F3A]/15 pl-4 text-sm leading-8 text-neutral-600 lg:sticky lg:top-28"><p className="font-semibold text-[#0B1F3A]">In this guide</p><nav aria-label="On this page" className="mt-3 flex flex-col"><a href="#brief">Prepare a hiring brief</a><a href="#candidates">Find and assess candidates</a><a href="#permissions">Understand permissions</a><a href="#documents">Organize documents</a><a href="#responsibilities">Agree responsibilities</a><a href="#support">How we can help</a></nav></aside>
         <div className="min-w-0 max-w-3xl space-y-12 text-[15px] leading-8 text-neutral-700">
@@ -32,6 +33,7 @@ export default function BulgariaHiringGuide() {
               <li><strong>Worker visa.</strong> After Migration sends a positive notice to the employer, the employer informs the worker. The worker has 20 days from the date Migration sends the notice to take steps to apply for a Type D visa. Bulgaria&apos;s foreign ministry lists New Delhi as the accredited mission for Bangladesh. Confirm the correct filing location, appointments and any travel requirements with the mission before setting dates.</li>
               <li><strong>After entry.</strong> Within 14 days of entering Bulgaria on the Type D visa, the worker and the employer or its representative attend Migration with the visa page and required insurance. Schedule work to start after the worker receives the residence document.</li>
             </ol>
+            <p className="mt-4"><strong>Single-permit timeline.</strong> The <a className="text-link" href="https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=247729">amendment published on 1 December 2026</a> sets a 90-day period from filing for the Article 24i procedure, with an exceptional 30-day extension for factually or legally complex cases. It also gives applicants seven days to fix missing or irregular documents when the Employment Agency requests them. Track those notices and allow time for visa appointments, travel and issuance of the residence document before setting a start date.</p>
           </section>
           <section id="documents" className="border-t border-[#0B1F3A]/10 pt-10">
             <h2 className="font-serif text-3xl text-[#0B1F3A]">4. Organize the documents</h2>
