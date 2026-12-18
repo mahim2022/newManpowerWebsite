@@ -1,3 +1,4 @@
+import { introductionStatus } from "@/lib/marketplace";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -49,7 +50,7 @@ export default async function IntroductionsPage({ searchParams }: { searchParams
                       <h2 className="mt-1 text-xl text-[#0b1f3a]">{job ? job.title : "Recruitment introduction"}{isWorker && employer ? " · " + employer.company_name : ""}</h2>
                       <p className="market-muted mt-1 text-sm">Requested {humanDate(request.created_at)}</p>
                     </div>
-                    <span className="rounded-full bg-[#f0ecdf] px-3 py-1.5 text-xs font-semibold capitalize text-[#66552d]">{request.team_status.replaceAll("_", " ")}</span>
+                    <span className="rounded-full bg-[#f0ecdf] px-3 py-1.5 text-xs font-semibold capitalize text-[#66552d]">{introductionStatus(request)}</span>
                   </div>
                   <p className="market-muted mt-4 whitespace-pre-line text-sm leading-6">{request.message}</p>
                   {isWorker ? (

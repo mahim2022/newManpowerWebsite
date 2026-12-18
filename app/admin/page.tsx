@@ -1,3 +1,4 @@
+import { introductionStatus } from "@/lib/marketplace";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -162,7 +163,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
                           <h3 className="text-xl text-[#0b1f3a]">{job?.title ?? "Introduction request"}</h3>
-                          <span className="rounded-full bg-[#f0ecdf] px-3 py-1 text-xs font-semibold capitalize text-[#66552d]">{request.team_status.replaceAll("_", " ")}</span>
+                          <span className="rounded-full bg-[#f0ecdf] px-3 py-1 text-xs font-semibold capitalize text-[#66552d]">{introductionStatus(request)}</span>
                           <span className={"rounded-full px-3 py-1 text-xs font-semibold " + (request.worker_consent ? "bg-[#e5f1eb] text-[#2d684d]" : "bg-[#f3ece4] text-[#745532]")}>Worker {request.worker_consent === true ? "consented" : request.worker_consent === false ? "declined" : "has not responded"}</span>
                         </div>
                         <p className="mt-2 text-sm text-[#596776]">Employer: {employer?.company_name ?? "Company"} · Requested {humanDate(request.created_at)}</p>
@@ -177,9 +178,10 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                       <form action={updateIntroductionStatusAction} className="grid h-fit min-w-56 gap-3 rounded-lg bg-[#f4f2ec] p-4">
                         <input type="hidden" name="request_id" value={request.id} />
                         <label className="market-label">Team status
-                          <select className="market-input" name="team_status" defaultValue={request.team_status === "awaiting_worker" ? "connecting" : request.team_status}>
+                          <select className="market-input" name="team_status" required defaultValue={request.team_status === "awaiting_worker" ? (request.worker_consent === true ? "connecting" : "") : request.team_status}>
+                            <option value="" disabled>Choose a status</option>
                             <option value="connecting" disabled={request.worker_consent !== true}>Connecting (requires worker consent)</option>
-                            <option value="complete">Complete</option><option value="declined">Declined</option><option value="closed">Close request</option>
+                            <option value="complete" disabled={request.worker_consent !== true}>Complete</option><option value="declined">Declined</option><option value="closed">Close request</option>
                           </select>
                         </label>
                         <button className="market-button" type="submit">Update request</button>

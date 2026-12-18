@@ -54,3 +54,11 @@ export function isListingExpired(value: string) {
 export function containsContactDetails(value: string) {
   return /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(value) || /\+?\d[\d ()-]{6,}\d/.test(value);
 }
+
+export function introductionStatus(request: { team_status: string; worker_consent: boolean | null }) {
+  if (request.team_status === "awaiting_worker") {
+    if (request.worker_consent === true) return "Awaiting team action";
+    if (request.worker_consent === false) return "Worker declined";
+  }
+  return request.team_status.replaceAll("_", " ");
+}

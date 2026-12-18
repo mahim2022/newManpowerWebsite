@@ -403,7 +403,7 @@ export async function updateIntroductionStatusAction(formData: FormData) {
   const id = stringValue(formData, "request_id", 60);
   const teamStatus = stringValue(formData, "team_status", 32);
   if (!id || !["connecting", "complete", "declined", "closed"].includes(teamStatus)) fail("/admin", "Choose a valid introduction status.");
-  if (teamStatus === "connecting") {
+  if (teamStatus === "connecting" || teamStatus === "complete") {
     const { data: request } = await supabase.from("introduction_requests").select("worker_consent").eq("id", id).maybeSingle();
     if (request?.worker_consent !== true) fail("/admin", "The worker has not consented to contact yet.");
   }
