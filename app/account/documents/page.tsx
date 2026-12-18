@@ -12,6 +12,8 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Pr
   if (!isSupabaseConfigured()) redirect("/account/login?setup=1");
   const params = await searchParams;
   const { supabase, user } = await requireMarketplaceUser("/account/documents");
+  const { data: worker } = await supabase.from("worker_profiles").select("user_id").eq("user_id", user.id).maybeSingle();
+  if (!worker) redirect("/account");
   const { data: documents } = await supabase.from("worker_documents").select("id,storage_path,original_name,bytes,created_at").eq("user_id", user.id).order("created_at", { ascending: false });
 
   return (

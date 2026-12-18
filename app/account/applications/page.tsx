@@ -11,6 +11,8 @@ export default async function CandidateApplicationsPage({ searchParams }: { sear
   if (!isSupabaseConfigured()) redirect("/account/login?setup=1");
   const params = await searchParams;
   const { supabase, user } = await requireMarketplaceUser("/account/applications");
+  const { data: worker } = await supabase.from("worker_profiles").select("user_id").eq("user_id", user.id).maybeSingle();
+  if (!worker) redirect("/account");
   const { data: applications } = await supabase.from("applications").select("id,job_id,status,cover_note,created_at").eq("candidate_id", user.id).order("created_at", { ascending: false });
   const jobIds = [...new Set((applications ?? []).map((application) => application.job_id))];
   const { data: jobs } = jobIds.length
