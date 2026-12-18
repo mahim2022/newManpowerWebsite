@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { BRAND } from "@/lib/constants";
-import { registerAction } from "@/app/marketplace/actions";
+import { registerAction, resendConfirmation } from "@/app/marketplace/actions";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 import { POPULAR_JOB_COUNTRIES } from "@/lib/countries";
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function RegisterPage({ searchParams }: { searchParams: Promise<{ type?: string; error?: string; checkEmail?: string; lang?: string }> }) {
+export default async function RegisterPage({ searchParams }: { searchParams: Promise<{ type?: string; error?: string; checkEmail?: string; lang?: string; resent?: string }> }) {
   const params = await searchParams;
   const type = params.type === "employer" ? "employer" : "worker";
   const bangla = params.lang === "bn" && type === "worker";
@@ -23,6 +23,22 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
     if (data.user) redirect("/account");
   }
 
+  if (params.checkEmail === "1") return (
+    <div className="market-surface min-h-[65vh] px-5 py-16">
+      <section className="market-panel mx-auto max-w-lg p-8" lang={bangla ? "bn" : "en"}>
+        <h1 className="text-3xl">{bangla ? "আপনার ইমেইল দেখুন" : "Check your email"}</h1>
+        <p className="my-5 leading-7">{bangla ? "নিবন্ধনের ব্রাউজারে সর্বশেষ লিংক খুলুন। স্প্যাম ফোল্ডারও দেখুন।" : "If your account needs confirmation, open the latest link in the browser you used to register. Check your spam folder too. Already confirmed? Sign in below."}</p>
+        <Link className="market-button" href={bangla ? "/account/login?lang=bn" : "/account/login"}>{bangla ? "সাইন ইন" : "Sign in"}</Link>
+        {params.error ? <p role="alert" className="market-status market-status-error mt-5">{params.error}</p> : params.resent ? <p role="status" className="market-status mt-5">{bangla ? "অনুরোধ গ্রহণ করা হয়েছে।" : "Request received. Check your inbox if confirmation is still pending."}</p> : null}
+        <form action={resendConfirmation} className="mt-8 grid gap-4 border-t pt-5">
+          <input type="hidden" name="lang" value={bangla ? "bn" : "en"} />
+          <label className="market-label">{bangla ? "নিবন্ধনের ইমেইল" : "Email used to register"}<input className="market-input" type="email" autoComplete="email" name="email" maxLength={254} required /></label>
+          <button className="market-button">{bangla ? "আবার লিংক পাঠান" : "Resend confirmation link"}</button>
+          <Link className="market-link" href={bangla ? "/account/register?lang=bn" : "/account/register?type=" + type}>{bangla ? "নিবন্ধনে ফিরুন" : "Back to registration"}</Link>
+        </form>
+      </section>
+    </div>
+  );
   return (
     <div className="market-surface min-h-[calc(100vh-11rem)] px-5 py-10 sm:px-8 sm:py-14">
       <div className="mx-auto grid max-w-6xl gap-7 lg:grid-cols-[.8fr_1.2fr]">
@@ -48,7 +64,6 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
           </div>
 
           {params.error ? <p className="market-status market-status-error mt-5" role="alert">{params.error}</p> : null}
-          {params.checkEmail ? <p className="market-status mt-5" role="status">Check your email for a confirmation link. After confirming, sign in to continue.</p> : null}
           {!isSupabaseConfigured() ? <p className="market-status market-status-warning mt-5">Account setup is not connected in this environment yet.</p> : null}
 
           <form action={registerAction} className="mt-6 grid gap-4">
@@ -97,10 +112,10 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
                 <p className="text-xs leading-5 text-[#68737d]">Employer accounts can publish their own vacancy posts. The team reviews business details before enabling access to the worker directory.</p>
               </>
             )}
-            <label className="market-label">{bangla ? "ইমেইল ঠিকানা" : "Work email"}
+            <label className="market-label">{bangla ? "ইমেইল ঠিকানা" : type === "worker" ? "Email address" : "Work email"}
               <input className="market-input" type="email" name="email" autoComplete="email" required maxLength={254} />
             </label>
-            <label className="market-label">{bangla ? "পাসওয়ার্ড (কমপক্ষে ১০ অক্ষর)" : "Password"}
+            <label className="market-label">{bangla ? "পাসওয়ার্ড (কমপক্ষে ১০ অক্ষর)" : "Password (at least 10 characters)"}
               <input className="market-input" type="password" name="password" autoComplete="new-password" required minLength={10} maxLength={200} />
             </label>
             <label className="flex items-start gap-3 text-sm leading-6 text-[#3d4e5d]">

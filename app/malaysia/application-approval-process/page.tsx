@@ -18,7 +18,7 @@ const officialLinks = {
 export const metadata: Metadata = buildPageMetadata({
   title: "Section 60K Approval in Malaysia: Employer Guide",
   description:
-    "Prepare your Section 60K application in Malaysia with an employer document checklist, application steps, and local support from MN Global Overseas.",
+    "Prepare your Section 60K application in Malaysia with an employer document checklist, application steps, and recruitment support.",
   path: "/malaysia/application-approval-process",
   keywords: [
     "Section 60K Malaysia",
@@ -322,9 +322,9 @@ export default function ApplicationApprovalProcessPage() {
             </section>
 
             <section id="how-we-help" className="mt-12 scroll-mt-8 border-t border-[#0B1F3A]/10 pt-8">
-              <h2 className="font-serif text-3xl leading-tight text-[#0B1F3A]">Application support from our Malaysia partner</h2>
+              <h2 className="font-serif text-3xl leading-tight text-[#0B1F3A]">Application support from our recruitment team</h2>
               <p className="mt-4 text-base leading-8 text-neutral-700">
-                Bangladesh Labour Supply works with MN Global Overseas to help employers prepare and organize documents for the applicable government steps. This can include paperwork for FWCMS and Immigration submissions, audited reports and other company records where required, and coordination as the application progresses.
+                When you appoint Bangladesh Labour Supply as your recruitment partner, our team can help prepare and organize documents for the applicable government steps. This can include paperwork for FWCMS and Immigration submissions, audited reports and other company records where required, and coordination as the application progresses.
               </p>
               <p className="mt-4 text-base leading-8 text-neutral-700">
                 We provide this support to all employers who appoint us as their recruitment partner, free of charge as part of our recruitment service. Share your worksite location, sector, worker category, roles, and headcount, and we will help identify the current requirements for your case.

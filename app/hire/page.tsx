@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BRAND, MALAYSIA_PARTNER } from "@/lib/constants";
+import { BRAND } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Hire in Malaysia | Bangladesh Recruitment Marketplace",
+  title: "Hire Workers from Bangladesh | Bangladesh Recruitment Marketplace",
   description:
-    "Publish Malaysian vacancies, review applications and request worker introductions through Bangladesh Labour Supply and its Malaysia partner, Agensi Pekerjaan MN Global Overseas Sdn. Bhd. (201301019945 (1049775-H)).",
+    "Post international jobs, review applications and request introductions to workers from Bangladesh.",
   alternates: { canonical: BRAND.websiteUrl + "/hire" },
 };
 
 const steps = [
-  ["01", "Create your employer account", "Tell us who is hiring and which Malaysian worksite needs staff. The team reviews employer accounts before directory access is enabled."],
+  ["01", "Create your employer account", "Tell us who is hiring and which worksite needs staff. The team reviews employer accounts before directory access is enabled."],
   ["02", "Publish your vacancy", "Employers publish their own genuine jobs and can close them when filled. New listings appear publicly without individual owner pre-approval."],
   ["03", "Review applicants", "Compare role fit, experience and skills through private employer dashboards. Applicant contact details and CV files are not displayed in public listings."],
   ["04", "Request an introduction", "Ask our team to connect you with a worker. We contact the worker for consent before arranging an introduction or interview."],
@@ -22,10 +22,10 @@ export default function HirePage() {
       <div className="mx-auto max-w-7xl px-5 pb-20 pt-10 sm:px-8 sm:pt-14 lg:px-10">
         <section className="market-hero grid gap-8 px-6 py-10 sm:px-10 sm:py-14 lg:grid-cols-[1.2fr_.8fr] lg:items-center">
           <div className="relative z-10 max-w-3xl">
-            <p className="mb-4 text-[11px] font-semibold uppercase tracking-[.19em] text-[#e1ca8e]">For Malaysian employers</p>
+            <p className="mb-4 text-[11px] font-semibold uppercase tracking-[.19em] text-[#e1ca8e]">For international employers</p>
             <h1 className="max-w-3xl text-4xl leading-[1.12] text-white sm:text-5xl lg:text-[3.55rem]">Find workers. Publish your roles. Get recruitment support.</h1>
             <p className="mt-5 max-w-2xl text-base leading-7 text-white/80 sm:text-lg">
-              List genuine openings, review applications and request introductions to workers from Bangladesh. Our Malaysian partner, {MALAYSIA_PARTNER.name} (registration {MALAYSIA_PARTNER.registrationNumber}), supports employers with foreign-worker application preparation and related local procedures.
+              List genuine openings, review applications and request introductions to workers from Bangladesh.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link className="market-button market-button-gold" href="/account/register?type=employer">Create employer account <span aria-hidden="true">↗</span></Link>
@@ -39,7 +39,7 @@ export default function HirePage() {
               <li className="flex gap-3"><span className="text-[#e1ca8e]">✓</span>Employer-controlled job posts and closing dates</li>
               <li className="flex gap-3"><span className="text-[#e1ca8e]">✓</span>Skills and experience profiles for approved employers</li>
               <li className="flex gap-3"><span className="text-[#e1ca8e]">✓</span>Worker consent before contact is introduced</li>
-              <li className="flex gap-3"><span className="text-[#e1ca8e]">✓</span>Local Malaysia application guidance through MN Global Overseas</li>
+              <li className="flex gap-3"><span className="text-[#e1ca8e]">✓</span>Help coordinating interviews and documents</li>
             </ul>
           </div>
         </section>
@@ -63,9 +63,9 @@ export default function HirePage() {
         <section className="mt-16 grid gap-7 lg:grid-cols-[1fr_.82fr]">
           <article className="market-panel p-6 sm:p-8">
             <p className="market-kicker">Recruitment and local procedures</p>
-            <h2 className="mt-2 text-3xl text-[#0b1f3a]">Bangladesh sourcing, Malaysia support</h2>
+            <h2 className="mt-2 text-3xl text-[#0b1f3a]">Recruitment support from Bangladesh</h2>
             <p className="market-muted mt-4 leading-7">
-              Bangladesh Labour Supply coordinates recruitment through its licensed agency network. In Malaysia, {MALAYSIA_PARTNER.name} can help employers prepare supporting documents for the relevant Immigration, FWCMS and other government procedures, including audited reports where required. We work with the employer as its recruitment partner and provide this coordination support without a separate service fee, subject to the agreed recruitment engagement.
+              Share your destination, worksite, pay, hours and hiring timeline. Our team can help arrange interviews and explain which recruitment documents to prepare. Government authorities decide permit applications.
             </p>
             <p className="market-muted mt-3 text-sm leading-6">
               Government authorities decide eligibility, approvals, quotas and processing times. Requirements vary by employer and application route; our team helps prepare and coordinate submissions but cannot promise an approval.
@@ -76,7 +76,7 @@ export default function HirePage() {
             <p className="market-kicker">Before posting</p>
             <h2 className="mt-2 text-2xl text-[#0b1f3a]">Make every vacancy useful and verifiable</h2>
             <ul className="mt-4 space-y-3 text-sm leading-6 text-[#43515d]">
-              <li>Use the employer’s correct trading name and the actual Malaysian work location.</li>
+              <li>Use the employer’s correct trading name and the actual work location.</li>
               <li>Describe duties, required experience, number of positions, pay and benefits accurately.</li>
               <li>State what is confirmed and what still depends on the employer or government decision.</li>
               <li>Close the post promptly when the vacancy is filled or no longer available.</li>
@@ -90,7 +90,7 @@ export default function HirePage() {
         <section className="mt-14 flex flex-col justify-between gap-6 rounded-xl border border-[#0b1f3a]/10 bg-white px-6 py-7 sm:flex-row sm:items-center sm:px-8">
           <div>
             <h2 className="text-2xl text-[#0b1f3a]">Ready to discuss a hiring plan?</h2>
-            <p className="market-muted mt-2 text-sm">Create an account to publish a Malaysian role, or talk to our team about sourcing and application support.</p>
+            <p className="market-muted mt-2 text-sm">Create an account to publish a vacancy, or talk to our team about sourcing and application support.</p>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link className="market-button" href="/account/register?type=employer">Get started <span aria-hidden="true">↗</span></Link>

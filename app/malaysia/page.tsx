@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CTASection } from "@/components/CTASection";
+import { EmployerBriefLink } from "@/components/EmployerBriefLink";
 import { SectionWrapper } from "@/components/SectionWrapper";
 import { BRAND } from "@/lib/constants";
 import { buildPageMetadata } from "@/lib/metadata";
 import { buildBreadcrumbSchema, buildFaqSchema } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Malaysia Recruitment Agency | Bangladesh Manpower Supply",
+  title: "Recruitment Agencies in Bangladesh for Malaysian Employers",
   description:
-    "Recruit workers from Bangladesh and get help preparing Malaysian foreign worker applications through our local partner, MN Global Overseas.",
+    "Hiring workers from Bangladesh for Malaysia? Check agency licences, quota status and sector documents, then send your hiring brief for review.",
   path: "/malaysia",
   keywords: [
     "Malaysia recruitment agency from Bangladesh",
@@ -26,7 +27,6 @@ const malaysiaWorkforceAreas = [
   "Construction workers",
   "General labourers",
   "Manufacturing workers",
-  "Security personnel",
   "Cleaning staff",
   "Hospitality workers",
   "Food processing workers",
@@ -54,19 +54,19 @@ const malaysiaBenefits = [
 
 const malaysiaFaqs = [
   {
-    question: "What is the best recruitment agency for Malaysia from Bangladesh?",
+    question: "What should I compare in two recruitment agency proposals?",
     answer:
-      "A reliable Malaysia recruitment agency from Bangladesh should offer transparent screening, document control, and employer-focused communication. Businesses often look for a recruitment partner who can manage sourcing, verification, and deployment with documented procedures.",
+      "Give each agency the same job description, headcount and worksite. Ask for an itemised quote showing who pays each cost, how candidates will be assessed, what happens if a candidate withdraws and which steps depend on government approval.",
   },
   {
-    question: "Do you provide manpower supply to Malaysia from Bangladesh?",
+    question: "Can I discuss a hiring plan before I have a quota decision?",
     answer:
-      "Yes. We support workforce supply to Malaysia through structured recruitment, candidate screening, documentation handling, and coordination for deployment-ready workers.",
+      "Yes. Tell us which approvals you have applied for and what is still pending. We can review the roles and documents at the planning stage. Confirm the permitted recruitment channel and approved headcount before arranging selection or travel.",
   },
   {
     question: "Which workers are commonly supplied to Malaysia from Bangladesh?",
     answer:
-      "Common categories include construction workers, general labourers, manufacturing workers, cleaners, security personnel, logistics staff, and hospitality support workers.",
+      "Common categories include construction workers, general labourers, manufacturing workers, cleaners, logistics staff, and hospitality support workers.",
   },
   {
     question: "How does your Malaysia recruitment process work?",
@@ -151,24 +151,28 @@ export default function MalaysiaPage() {
           <div className="mt-6 grid gap-9 lg:grid-cols-[1.3fr_0.7fr] lg:items-end lg:gap-20">
             <div>
               <h1 className="max-w-[19ch] font-serif text-4xl leading-[1.13] tracking-[-0.025em] text-[#0B1F3A] sm:text-5xl lg:text-[3.6rem]">Recruit workers from Bangladesh for your business in Malaysia.</h1>
-              <p className="mt-6 max-w-[62ch] text-[15px] leading-8 text-neutral-600">Our Bangladesh agencies source and screen candidates. In Malaysia, MN Global Overseas helps employers prepare foreign worker applications, organize supporting records, and coordinate follow-up.</p>
+              <p className="mt-6 max-w-[62ch] text-[15px] leading-8 text-neutral-600">Our team in Dhaka helps Malaysian employers define job requirements, prepare application documents and plan candidate screening. Start with your worksite, the skills you need and your current approval status.</p>
               <div className="mt-8 flex flex-col items-stretch gap-4 sm:flex-row sm:items-center sm:gap-8">
                 <Link href="/contact" className="button-primary">Discuss your hiring needs <span aria-hidden="true">↗</span></Link>
                 <a href={whatsappUrl} target="_blank" rel="noreferrer" className="text-link justify-center sm:justify-start">WhatsApp our team <span aria-hidden="true">↗</span><span className="sr-only">(opens in a new tab)</span></a>
               </div>
             </div>
             <div className="border-l border-[#C6A969]/45 pl-6 lg:mb-2">
-              <p className="eyebrow text-[#8A6420]">Start with a clear brief</p>
-              <p className="mt-4 max-w-xs text-sm leading-7 text-neutral-600">Tell us the roles, worksite, hiring volume, and target start date. We can then help identify the next steps for your requirement.</p>
-              <Link href="#malaysia-partner" className="text-link mt-3">Meet our Malaysia partner <span aria-hidden="true">↓</span></Link>
+              <p className="eyebrow text-[#8A6420]">Request a hiring review</p>
+              <p className="mt-4 max-w-xs text-sm leading-7 text-neutral-600">Use the email template to list each role, headcount, pay and start date. You can leave any undecided details blank.</p>
+              <EmployerBriefLink destination="Malaysia" />
             </div>
           </div>
         </div>
       </section>
 
-      <SectionWrapper eyebrow="Recruitment news · 24 November 2026" title="Bangladesh–Malaysia hiring update" spacing="compact">
-        <p className="max-w-3xl leading-8 text-neutral-700">Bangladesh’s BOESL has completed an application round for Malaysian logistics roles. Read what the announcement means for employers and what remains subject to approval.</p>
-        <Link className="mt-4 inline-block font-semibold text-[#0B1F3A] underline" href="/news/malaysia-bangladesh-recruitment-november-2026">Read the Malaysia recruitment update</Link>
+      <SectionWrapper id="agency-checks" eyebrow="Before you appoint an agency" title="How to check a recruitment agency in Bangladesh" spacing="compact">
+        <ol className="max-w-3xl list-decimal space-y-4 pl-5 leading-8 text-neutral-700">
+          <li><strong>Match the name and licence.</strong> Ask for the legal name and recruiting licence number. Compare both with the status and validity date in <a className="underline" href="https://raims.oep.gov.bd/agencies">Bangladesh’s BMET agency register</a>. Resolve any discrepancy with BMET before proceeding.</li>
+          <li><strong>Confirm who can handle your order.</strong> Check which recruitment channel your <Link className="underline" href="/malaysia/foreign-worker-quota">Malaysia quota and approvals</Link> allow. Ask who will act for your company in each country and get their responsibilities in writing.</li>
+          <li><strong>Agree on the shortlist.</strong> For example, if you need welders, specify the welding process, material and test criteria. Ask what evidence you will receive for each candidate before you select anyone.</li>
+        </ol>
+        <p className="mt-6 max-w-3xl text-sm leading-7 text-neutral-600">The <Link className="underline" href="/news/malaysia-bangladesh-recruitment-november-2026">November BOESL recruitment round for DHL Malaysia</Link> was specific to that employer. Check your own hiring route separately.</p>
       </SectionWrapper>
       <SectionWrapper id="hiring-essentials" eyebrow="Start here" title="Your Malaysia hiring essentials" subtitle="Plan the approval route, prepare the right records, and understand the application steps." className="border-y border-[#0B1F3A]/10 bg-white/50" spacing="compact">
         <div className="grid gap-8 md:grid-cols-3 md:gap-10">

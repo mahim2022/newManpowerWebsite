@@ -25,7 +25,7 @@ export function splitList(value: string, maxItems = 24) {
 }
 
 export function safeNextPath(value: unknown, fallback = "/account") {
-  if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//") || value.includes("\\")) return fallback;
+  if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//") || /[\s]/.test(value) || value.includes("\\")) return fallback;
   return value;
 }
 

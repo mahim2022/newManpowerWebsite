@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CTASection } from "@/components/CTASection";
 import { SectionWrapper } from "@/components/SectionWrapper";
 import { buildPageMetadata } from "@/lib/metadata";
@@ -33,14 +34,14 @@ const faqItems = [
       "You need a clear hiring requirement, role specifications, candidate screening workflow, and a recruitment partner with documentation and deployment support.",
   },
   {
-    question: "Can a Malaysian employer directly hire from Bangladesh?",
+    question: "Can a Malaysian employer hire workers from Bangladesh?",
     answer:
-      "Yes, through a structured recruitment process that includes sourcing, worker screening, documentation, and coordination for legal and operational readiness.",
+      "Malaysian employers may apply to recruit eligible workers from Bangladesh, subject to current employer approval, quota, sector and immigration requirements and the applicable Bangladesh-side recruitment procedures. Confirm the current route and any channel restrictions before sourcing or committing to a start date.",
   },
   {
     question: "What workers are commonly recruited from Bangladesh for Malaysia?",
     answer:
-      "Construction workers, general labourers, manufacturing workers, cleaning staff, security personnel, logistics staff, and hospitality support workers are common categories.",
+      "Construction workers, general labourers, manufacturing workers, cleaning staff, logistics staff, and hospitality support workers are common categories.",
   },
 ];
 
@@ -71,6 +72,13 @@ export default function HowToHireWorkersFromBangladeshPage() {
             </h1>
             <p className="mt-5 text-base leading-8 text-neutral-700">
               Employers who want to hire workers from Bangladesh should start by defining their workforce needs, verifying job suitability, and working with a recruitment partner that can manage sourcing, candidate screening, and documentation without confusion.
+            </p>
+            <p className="mt-4 text-base leading-8 text-neutral-700">
+              Check the employer approvals and Bangladesh recruitment channel in the{" "}
+              <Link href="/malaysia/foreign-worker-quota" className="font-semibold text-[#0B1F3A] underline underline-offset-4">
+                Malaysia foreign worker quota guide
+              </Link>{" "}
+              before sourcing candidates.
             </p>
           </article>
 
@@ -120,6 +128,21 @@ export default function HowToHireWorkersFromBangladeshPage() {
             <p className="mt-3 text-sm leading-7 text-neutral-700">Workers are more likely to be deployment-ready when the process is organized and transparent.</p>
           </article>
         </div>
+      </SectionWrapper>
+
+      <SectionWrapper eyebrow="Official guidance" title="Confirm the current approval route">
+        <p className="text-base leading-8 text-neutral-700">
+          Before sourcing, check employer approval and quota requirements with the authorities. Malaysia&apos;s{" "}
+          <a href="https://jtksm.mohr.gov.my/ms/soalan-lazim/penggajian-pekerja-asing/adakah-semua-majikan-yang-ingin-menggajikan-pekerja-asing" className="font-medium text-[#8A6420] underline underline-offset-4">Labour Department guidance</a> explains prior approval, and{" "}
+          <a href="https://www.imi.gov.my/index.php/en/main-services/foreign-worker/" className="font-medium text-[#8A6420] underline underline-offset-4">Immigration guidance</a> lists Bangladesh among permitted source countries and describes quota approval. Requirements and recruitment channels may change. See our{" "}
+          <Link href="/malaysia/application-approval-process" className="font-medium text-[#8A6420] underline underline-offset-4">Malaysia approval guide</Link> for preparation steps.
+        </p>
+      </SectionWrapper>
+
+      <SectionWrapper eyebrow="Recruitment news" title="Malaysia recruitment updates">
+        <p className="text-base leading-8 text-neutral-700">
+          Read the <Link className="font-medium text-[#0B1F3A] underline" href="/news/malaysia-bangladesh-recruitment-november-2026">November 2026 Malaysia recruitment update</Link> for the BOESL notice and its implications for employers.
+        </p>
       </SectionWrapper>
 
       <SectionWrapper

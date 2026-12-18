@@ -25,8 +25,8 @@ export default function AboutPage() {
       </h1>
       <SectionWrapper
         eyebrow="About"
-        title="Recruitment from Bangladesh, with local support in Malaysia"
-        subtitle="East Bengal Overseas leads our network of four Bangladesh recruitment agencies. MN Global Overseas supports employers on the Malaysia side."
+        title="Recruitment from Bangladesh for international employers"
+        subtitle="East Bengal Overseas leads our network of four Bangladesh recruitment agencies, serving employer requirements in Malaysia and other destinations."
       >
         <div className="max-w-3xl space-y-5 text-base leading-8 text-neutral-700">
           <p>
@@ -34,9 +34,9 @@ export default function AboutPage() {
             Each recruitment cycle follows written procedures that improve visibility for HR and legal teams.
           </p>
           <p>
-            Malaysian employers can work with MN Global Overseas on application preparation, supporting records, and follow-up as part of their recruitment planning.
+            Malaysian employers can work with our recruitment team on application preparation, supporting records, and follow-up as part of their recruitment planning.
           </p>
-          <Link href="/malaysia#malaysia-partner" className="text-link">Meet our Malaysia partner <span aria-hidden="true">→</span></Link>
+          <Link href="/malaysia" className="text-link">Explore Malaysia recruitment support <span aria-hidden="true">→</span></Link>
         </div>
       </SectionWrapper>
     </>

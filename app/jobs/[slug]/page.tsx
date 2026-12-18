@@ -147,8 +147,8 @@ export async function JobDetailView({
   if (!job) notFound();
   const supportText = job.country.trim().toLowerCase() === "malaysia"
     ? (bangla
-        ? "বাংলাদেশ থেকে নিয়োগ সমন্বয়ে বাংলাদেশ লেবার সাপ্লাই সহায়তা করতে পারে। মালয়েশিয়ার নিয়োগকর্তাদের জন্য আমাদের অংশীদার Agensi Pekerjaan MN Global Overseas Sdn. Bhd. স্থানীয় বিদেশি কর্মী আবেদন প্রক্রিয়ায় সহায়তা করতে পারে। সরকারি কর্তৃপক্ষ অনুমোদনের সিদ্ধান্ত নেয়; কোনো অনুমোদন বা চাকরি নিশ্চিত নয়।"
-        : "Bangladesh Labour Supply can coordinate recruitment from Bangladesh. For Malaysian employers, our local partner Agensi Pekerjaan MN Global Overseas Sdn. Bhd. can assist with local foreign worker application procedures. Government authorities make approval decisions; no approval or hiring outcome is guaranteed.")
+        ? "বাংলাদেশ থেকে নিয়োগ সমন্বয়ে বাংলাদেশ লেবার সাপ্লাই সহায়তা করতে পারে।"
+        : "Bangladesh Labour Supply can coordinate recruitment from Bangladesh.")
     : copy.support;
 
   let user = null;

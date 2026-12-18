@@ -11,7 +11,7 @@ import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 
 function fail(path: string, message: string): never {
-  redirect(path + "?error=" + encodeURIComponent(message));
+  redirect(path + (path.includes("?") ? "&" : "?") + "error=" + encodeURIComponent(message));
 }
 
 function stringValue(formData: FormData, key: string, limit = 4000) {
@@ -21,22 +21,12 @@ function stringValue(formData: FormData, key: string, limit = 4000) {
 
 async function trustedOrigin() {
   const requestHeaders = await headers();
-  const rawHost = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "";
-  const host = rawHost.split(",")[0].trim();
-  const protocol = (requestHeaders.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https")).split(",")[0].trim();
-  try {
-    const candidate = new URL(protocol + "://" + host);
-    const hostname = candidate.hostname.toLowerCase();
-    const accepted =
-      hostname === "localhost" ||
-      hostname === "127.0.0.1" ||
-      hostname === "recruitfrombangladesh.me" ||
-      hostname === "www.recruitfrombangladesh.me" ||
-      (hostname.endsWith(".vercel.app") && hostname.startsWith("new-manpower-website-"));
-    return accepted ? candidate.origin : BRAND.websiteUrl;
-  } catch {
-    return BRAND.websiteUrl;
-  }
+  if (process.env.VERCEL_ENV === "production") return BRAND.websiteUrl;
+  const host = requestHeaders.get("host")?.toLowerCase();
+  if (host && /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host) && !process.env.VERCEL_ENV) return "http://" + host;
+  if (host && [process.env.VERCEL_BRANCH_URL, process.env.VERCEL_URL, "new-manpower-website-git-codex-malay-054d12-mahim2022s-projects.vercel.app"].includes(host)) return "https://" + host;
+  return BRAND.websiteUrl;
+
 }
 
 export async function registerAction(formData: FormData) {
@@ -86,9 +76,24 @@ export async function registerAction(formData: FormData) {
     },
   });
 
-  if (error) fail(registerPath, "We couldn't create this account. Check the details or sign in if you already registered.");
+  if (error?.status === 429) fail(registerPath, "Too many attempts. Wait a few minutes before trying again.");
+  if (error && (!error.status || error.status >= 500)) fail(registerPath, "Registration is temporarily unavailable. Try again later or contact our team.");
+  if (error || !data.user) fail(registerPath, "We couldn't create this account. Check the details or sign in if you already registered.");
   if (data.session) redirect("/account?welcome=1");
   redirect(registerPath + (registerPath.includes("?") ? "&" : "?") + "checkEmail=1");
+}
+
+export async function resendConfirmation(formData: FormData) {
+  const path = "/account/register?checkEmail=1" + (formData.get("lang") === "bn" ? "&lang=bn" : "");
+  const email = stringValue(formData, "email", 254).toLowerCase();
+  if (!isSupabaseConfigured() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fail(path, "Check the email address and try again.");
+  const supabase = await createClient();
+  const { error } = await supabase.auth.resend({
+    type: "signup", email, options: { emailRedirectTo: (await trustedOrigin()) + "/auth/callback?next=/account" },
+  });
+  if (error?.status === 429) fail(path, "Please wait a few minutes before requesting another link.");
+  if (error) fail(path, "Unable to request another link right now. Please try again later.");
+  redirect(path + "&resent=1");
 }
 
 export async function loginAction(formData: FormData) {
@@ -99,6 +104,7 @@ export async function loginAction(formData: FormData) {
   const nextPath = safeNextPath(stringValue(formData, "next", 500), "/account");
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error?.code === "email_not_confirmed") fail(loginPath, "Confirm your email before signing in. Check your spam folder too.");
   if (error) fail(loginPath, "Email or password not recognized. If you just registered, confirm your email first.");
   redirect(nextPath);
 }
