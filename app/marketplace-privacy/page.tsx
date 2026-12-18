@@ -20,7 +20,7 @@ export default function MarketplacePrivacyPage() {
         </section>
         <section className="mt-7">
           <h2 className="text-2xl text-[#0b1f3a]">CV files</h2>
-          <p className="market-muted mt-2 leading-7">CVs are stored in a private file area. Employers cannot browse or download them through the marketplace. Authorized team administrators can access files to assist with recruitment. Please do not upload passports, national IDs, bank account records or other sensitive identity documents during this pilot.</p>
+          <p className="market-muted mt-2 leading-7">CVs are stored in a private file area. Employers cannot browse or download them through the marketplace. Authorized team administrators can access files to assist with recruitment. Please do not upload passports, national IDs, bank account records or other sensitive identity documents.</p>
         </section>
         <section className="mt-7">
           <h2 className="text-2xl text-[#0b1f3a]">Employer information and job posts</h2>
@@ -32,7 +32,7 @@ export default function MarketplacePrivacyPage() {
         </section>
         <section className="mt-7">
           <h2 className="text-2xl text-[#0b1f3a]">Access, updates and retention</h2>
-          <p className="market-muted mt-2 leading-7">Users can update worker skills and employer details, choose whether a worker profile is discoverable and remove uploaded CVs. Contact our team to request account closure or a correction. We retain records needed to operate or resolve recruitment requests and will review retention arrangements as the pilot develops.</p>
+          <p className="market-muted mt-2 leading-7">Users can update worker skills and employer details, choose whether a worker profile is discoverable and remove uploaded CVs. Contact our team to request account closure or a correction. We retain records needed to operate or resolve recruitment requests.</p>
         </section>
         <p className="mt-8 border-t border-[#0b1f3a]/10 pt-5 text-xs leading-5 text-[#68737d]">This notice describes current marketplace behavior and is not legal advice. We will update it if our data uses or access controls change.</p>
       </article>

@@ -118,7 +118,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
             <section className="mt-6 rounded-lg border border-[#0b1f3a]/10 bg-white p-5">
               <h2 className="text-lg font-semibold text-[#0b1f3a]">Your account email</h2>
               <p className="market-muted mt-1 text-sm">{user.email}</p>
-              <p className="mt-2 text-xs leading-5 text-[#68737d]">Email changes and account deletion are handled by the team for this pilot. Contact <a className="market-link" href={"mailto:" + BRAND.email}>{BRAND.email}</a>.</p>
+              <p className="mt-2 text-xs leading-5 text-[#68737d]">Email changes and account deletion are handled by the team. Contact <a className="market-link" href={"mailto:" + BRAND.email}>{BRAND.email}</a>.</p>
             </section>
           </>
         ) : null}

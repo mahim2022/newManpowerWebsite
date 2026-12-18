@@ -30,7 +30,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         <p className="market-muted mt-3 leading-6">{bangla ? "আবেদন, চাকরির বিজ্ঞাপন, কর্মী প্রোফাইল বা পরিচয়-অনুরোধ পরিচালনা করতে সাইন ইন করুন।" : "Sign in to manage applications, job listings, your worker profile or introduction requests."}</p>
         <p className="mt-2"><Link className="market-link text-sm" href={bangla ? "/account/login" : "/account/login?lang=bn"}>{bangla ? "English" : "বাংলা"}</Link></p>
         {params.error ? <p className="market-status market-status-error mt-5" role="alert">{params.error}</p> : null}
-        {params.setup ? <p className="market-status market-status-warning mt-5">This preview needs Supabase account settings and its approved redirect URL before sign-in will work.</p> : null}
+        {params.setup ? <p className="market-status market-status-warning mt-5">Sign-in is temporarily unavailable. Please try again later.</p> : null}
         {params.resetSent ? <p className="market-status mt-5" role="status">If that account exists, a password reset link has been sent.</p> : null}
         <form action={loginAction} className="mt-6 grid gap-4">
           <input type="hidden" name="next" value={next} />

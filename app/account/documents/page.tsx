@@ -19,7 +19,7 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Pr
       <div className="mx-auto max-w-4xl">
         <p className="market-kicker">Private worker documents</p>
         <h1 className="mt-2 text-4xl text-[#0b1f3a]">Your CV and documents</h1>
-        <p className="market-muted mt-3 max-w-3xl leading-7">Upload a CV only. Do not upload passports, national IDs, bank details or other identity documents to this pilot. Files stay in a private store, accessible to your account and authorized team administrators.</p>
+        <p className="market-muted mt-3 max-w-3xl leading-7">Upload a CV only. Do not upload passports, national IDs, bank details or other identity documents here. Files stay in a private store, accessible to your account and authorized team administrators.</p>
         {params.error ? <p className="market-status market-status-error mt-5" role="alert">{params.error}</p> : null}
         {params.removed ? <p className="market-status mt-5">The file has been removed.</p> : null}
         <section className="market-panel mt-6 p-6 sm:p-8">

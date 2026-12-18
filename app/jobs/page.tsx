@@ -178,7 +178,7 @@ export async function JobsListing({ searchParams, language = "en", fixedCountry 
             </div>
             {params.reported ? <p className="market-status mt-4">Thank you. The team has received your report.</p> : null}
             {loadError ? <p className="market-status market-status-warning mt-4">The vacancy list is temporarily unavailable. Please refresh or contact our team.</p> : null}
-            {!isSupabaseConfigured() ? <p className="market-status market-status-warning mt-4">This preview needs its Supabase connection before it can load live vacancies.</p> : null}
+            {!isSupabaseConfigured() ? <p className="market-status market-status-warning mt-4">Vacancies are temporarily unavailable. Please try again later.</p> : null}
             {jobs.length ? (
               <div className="mt-5 grid gap-4">
                 {jobs.map((job) => (
