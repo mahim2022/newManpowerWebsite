@@ -39,9 +39,9 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Pr
                     <p className="font-semibold text-[#273b4d]">{document.original_name}</p>
                     <p className="mt-1 text-xs text-[#68737d]">{Math.max(1, Math.ceil(document.bytes / 1024))} KB · uploaded {humanDate(document.created_at)}</p>
                   </div>
+                  <a className="market-link" href={"/account/documents/" + document.id} download>Download CV</a>
                   <form action={deleteWorkerDocumentAction}>
                     <input type="hidden" name="document_id" value={document.id} />
-                    <input type="hidden" name="storage_path" value={document.storage_path} />
                     <button className="min-h-10 rounded-md border border-[#b05245]/40 px-4 text-sm font-semibold text-[#8e4036] hover:bg-[#fff3f1]" type="submit">Remove file</button>
                   </form>
                 </article>

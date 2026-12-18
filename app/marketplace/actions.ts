@@ -446,8 +446,10 @@ export async function reportJobAction(formData: FormData) {
 export async function deleteWorkerDocumentAction(formData: FormData) {
   const { supabase, user } = await requireAccount("/account/documents");
   const documentId = stringValue(formData, "document_id", 60);
-  const storagePath = stringValue(formData, "storage_path", 500);
-  if (!documentId || !storagePath.startsWith(user.id + "/")) fail("/account/documents", "That file doesn't belong to your account.");
+  const { data: file } = await supabase.from("worker_documents").select("storage_path")
+    .eq("id", documentId).eq("user_id", user.id).maybeSingle();
+  const storagePath = file?.storage_path;
+  if (!storagePath || !storagePath.startsWith(user.id + "/")) fail("/account/documents", "That file doesn't belong to your account.");
 
   const { error: storageError } = await supabase.storage.from("candidate-documents").remove([storagePath]);
   if (storageError) fail("/account/documents", "We couldn't remove that file. Please try again.");
