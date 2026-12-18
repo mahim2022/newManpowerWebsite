@@ -38,6 +38,7 @@ export function WorkerResumeUpload() {
       const storagePath = authData.user.id + "/" + crypto.randomUUID() + "-" + safeFileName;
       const { error: uploadError } = await supabase.storage.from(RESUME_BUCKET).upload(storagePath, file, {
         contentType: file.type,
+        cacheControl: "0",
         upsert: false,
       });
       if (uploadError) throw new Error("The upload did not complete. Please try again.");
