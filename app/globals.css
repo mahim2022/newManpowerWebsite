@@ -144,3 +144,12 @@ button, summary { cursor: pointer; }
 .market-table th, .market-table td { border-bottom: 1px solid #ecece8; padding: .85rem 1rem; vertical-align: top; }
 .market-table tr:last-child td { border-bottom: 0; }
 .market-check { accent-color: #0b1f3a; }
+
+.market-surface { overflow-wrap: anywhere; }
+.market-surface :is(.grid, .flex) > * { min-width: 0; }
+@media (max-width: 767px) {
+  .market-surface .market-input { font-size: 16px; min-width: 0; }
+  .market-surface .market-button { text-align: center; }
+  .market-surface .market-check { width: 1.2rem; height: 1.2rem; }
+  .market-surface h1 { font-size: clamp(1.8rem, 8vw, 2.25rem); }
+}

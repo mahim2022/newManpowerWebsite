@@ -83,7 +83,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         const english = normalizeCanonicalUrl(baseUrl + "/jobs/" + job.slug);
         const bangla = normalizeCanonicalUrl(baseUrl + "/bn/jobs/" + job.slug);
         const slug = countrySlug(job.country);
-        if (slug && !countryPages.has(slug)) countryPages.set(slug, { country: job.country, updatedAt: job.updated_at });
+        if (slug && (countryPages.get(slug)?.updatedAt ?? "") < job.updated_at) countryPages.set(slug, { country: job.country, updatedAt: job.updated_at });
         entries.push({
           url: english,
           lastModified: job.updated_at,

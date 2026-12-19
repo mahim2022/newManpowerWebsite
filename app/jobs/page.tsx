@@ -1,3 +1,4 @@
+import { JobFilters } from "@/components/JobFilters";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BRAND } from "@/lib/constants";
@@ -65,6 +66,8 @@ export async function JobsListing({ searchParams, language = "en", fixedCountry 
   }
 
   const categories = ["Construction", "Manufacturing", "Plantation & agriculture", "Food service", "Cleaning & facilities", "Logistics & warehousing", "Skilled trades", "Care work", "Other"];
+  const listPath = fixedCountry ? "/jobs/country/" + countrySlug(fixedCountry) : bangla ? "/bn/jobs" : "/jobs";
+  const filtered = Boolean(query || category || location || (!fixedCountry && country));
   const copy = bangla
     ? {
         eyebrow: "আন্তর্জাতিক নিয়োগ মার্কেটপ্লেস",
@@ -95,8 +98,8 @@ export async function JobsListing({ searchParams, language = "en", fixedCountry 
       }
     : {
         eyebrow: "Worldwide recruitment marketplace",
-        title: fixedCountry ? "Current job openings in " + fixedCountry : "Current job openings worldwide",
-        intro: "Explore live vacancies published by employers in different countries. Check the destination, terms and role details carefully; each employer is responsible for keeping its post accurate and open.",
+        title: fixedCountry ? "Jobs in " + fixedCountry + " for Bangladeshi workers" : "Current job openings worldwide",
+        intro: fixedCountry ? "Compare pay and work locations in " + fixedCountry + ". Open a vacancy to check the requirements and closing date before applying." : "Search by role, country or work location. Check pay and requirements before you apply.",
         employer: "Post a vacancy",
         search: "Search vacancies",
         role: "Role or keyword",
@@ -121,13 +124,13 @@ export async function JobsListing({ searchParams, language = "en", fixedCountry 
         workerAccount: "Join as a worker",
       };
   return (
-    <div className="market-surface">
-      <div className="mx-auto max-w-7xl px-5 pb-20 pt-10 sm:px-8 sm:pt-14 lg:px-10">
-        <header className="market-hero px-6 py-9 sm:px-10 sm:py-12">
+    <div className="market-surface" lang={language}>
+      <div className="mx-auto max-w-7xl px-5 pb-20 pt-4 sm:px-8 sm:pt-14 lg:px-10">
+        <header className="market-hero px-5 py-6 sm:px-10 sm:py-12">
           <p className="relative z-10 text-[11px] font-semibold uppercase tracking-[.19em] text-[#e1ca8e]">{copy.eyebrow}</p>
           <div className="relative z-10 mt-3 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-3xl">
-              <h1 className="text-4xl leading-tight text-white sm:text-5xl">{copy.title}</h1>
+              <h1 className="text-3xl leading-tight text-white sm:text-5xl">{copy.title}</h1>
               <p className="mt-4 max-w-2xl text-base leading-7 text-white/80">{copy.intro}</p>
             </div>
             <div className="relative z-10 flex flex-wrap items-center gap-4 self-start lg:self-auto">
@@ -137,11 +140,9 @@ export async function JobsListing({ searchParams, language = "en", fixedCountry 
           </div>
         </header>
 
-        <div className="mt-7 grid gap-6 lg:grid-cols-[270px_1fr]">
-          <aside className="market-panel h-fit p-5">
-            <h2 className="text-xl text-[#0b1f3a]">{copy.search}</h2>
-            <form action={bangla ? "/bn/jobs" : "/jobs"} className="mt-4 grid gap-4">
-              {fixedCountry ? <input type="hidden" name="country" value={fixedCountry} /> : null}
+        <div className="mt-4 grid gap-4 lg:grid-cols-[270px_1fr]">
+          <JobFilters label={copy.search + (filtered ? " •" : "")}>
+            <form action={listPath} className="mt-4 grid gap-4">
               <label className="market-label">{copy.role}
                 <input className="market-input" name="q" placeholder="e.g. welder" defaultValue={query} maxLength={80} />
               </label>
@@ -159,23 +160,24 @@ export async function JobsListing({ searchParams, language = "en", fixedCountry 
                 <datalist id="job-countries">{POPULAR_JOB_COUNTRIES.map((item) => <option key={item} value={item} />)}</datalist>
               </label> : null}
               <button className="market-button w-full" type="submit">{copy.searchButton} <span aria-hidden="true">→</span></button>
-              {(query || category || location || country) ? <Link className="text-center text-sm text-[#596776] underline underline-offset-4" href={bangla ? "/bn/jobs" : "/jobs"}>{copy.clear}</Link> : null}
+              {filtered ? <Link className="text-center text-sm text-[#596776] underline underline-offset-4" href={listPath}>{copy.clear}</Link> : null}
             </form>
             <div className="mt-6 border-t border-[#0b1f3a]/10 pt-5">
               <p className="text-xs font-semibold uppercase tracking-[.12em] text-[#8a6d35]">{copy.support}</p>
               <p className="market-muted mt-2 text-sm leading-6">{copy.supportText}</p>
               <Link className="market-link mt-2 inline-flex min-h-10 items-center text-sm" href={bangla ? "/account/register?type=worker&lang=bn" : "/account/register?type=worker"}>{copy.createAccount}</Link>
             </div>
-          </aside>
+          </JobFilters>
 
           <section aria-labelledby="vacancy-list-heading">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <p className="market-kicker">{bangla ? "আবেদনের সময়সীমা চলছে" : "Open and unexpired"}</p>
-                <h2 id="vacancy-list-heading" className="mt-1 text-2xl text-[#0b1f3a]">{jobs.length ? jobs.length + (jobs.length === 30 ? "+" : "") + " " + copy.current : bangla ? "নিয়োগকর্তার বিজ্ঞাপন" : "Vacancies from real employers"}</h2>
+                <h2 id="vacancy-list-heading" className="mt-1 text-2xl text-[#0b1f3a]">{jobs.length === 1 && !bangla ? "1 current vacancy" : jobs.length ? jobs.length + (jobs.length === 30 ? "+" : "") + " " + copy.current : bangla ? "নিয়োগকর্তার বিজ্ঞাপন" : "Vacancies from real employers"}</h2>
               </div>
               <p className="text-xs text-[#697681]">{copy.newest}</p>
             </div>
+            {filtered && <Link href={listPath} className="market-link inline-flex min-h-11 items-center text-sm">{copy.clear}</Link>}
             {params.reported ? <p className="market-status mt-4">Thank you. The team has received your report.</p> : null}
             {loadError ? <p className="market-status market-status-warning mt-4">The vacancy list is temporarily unavailable. Please refresh or contact our team.</p> : null}
             {!isSupabaseConfigured() ? <p className="market-status market-status-warning mt-4">Vacancies are temporarily unavailable. Please try again later.</p> : null}
@@ -189,10 +191,10 @@ export async function JobsListing({ searchParams, language = "en", fixedCountry 
                           <span className="rounded-full bg-[#eae3d2] px-3 py-1 text-[11px] font-semibold text-[#67532b]">{job.category}</span>
                           <span className="rounded-full bg-[#eff3f3] px-3 py-1 text-[11px] font-semibold text-[#3d5362]">{job.employment_type}</span>
                         </div>
-                        <h3 className="mt-3 text-2xl leading-snug text-[#0b1f3a]"><Link href={(bangla ? "/bn/jobs/" : "/jobs/") + job.slug} className="hover:text-[#876a32]">{job.title}</Link></h3>
-                        <p className="mt-2 text-sm text-[#4f5d69]">{job.employer_name} <span className="mx-1.5 text-[#b5ad9c]">·</span> {job.location}, <Link className="underline decoration-[#c7b98f] underline-offset-2" href={`/jobs/country/${countrySlug(job.country)}`}>{job.country}</Link></p>
+                        <h3 className="mt-3 text-2xl leading-snug text-[#0b1f3a]"><a href={(bangla ? "/bn/jobs/" : "/jobs/") + job.slug} className="hover:text-[#876a32]">{job.title}</a></h3>
+                        <p className="mt-2 text-sm text-[#4f5d69]">{job.employer_name} <span className="mx-1.5 text-[#b5ad9c]">·</span> {job.location.toLowerCase().startsWith(job.country.toLowerCase()) ? null : job.location + ", "}<Link className="underline decoration-[#c7b98f] underline-offset-2" href={`/jobs/country/${countrySlug(job.country)}`}>{job.country}</Link></p>
                       </div>
-                      <Link className="market-link inline-flex min-h-10 shrink-0 items-center" href={(bangla ? "/bn/jobs/" : "/jobs/") + job.slug}>{bangla ? "বিজ্ঞাপন দেখুন" : "View vacancy"} <span className="ml-2" aria-hidden="true">→</span></Link>
+                      <a className="market-link inline-flex min-h-10 shrink-0 items-center" href={(bangla ? "/bn/jobs/" : "/jobs/") + job.slug}>{bangla ? "বিজ্ঞাপন দেখুন" : "View vacancy"} <span className="ml-2" aria-hidden="true">→</span></a>
                     </div>
                     <div className="mt-5 grid gap-3 border-t border-[#0b1f3a]/10 pt-4 text-sm text-[#4f5d69] sm:grid-cols-3">
                       <p><span className="font-semibold text-[#273b4d]">Pay:</span> {jobSalaryLabel(job)}</p>
@@ -213,6 +215,12 @@ export async function JobsListing({ searchParams, language = "en", fixedCountry 
                 </div>
               </div>
             )}
+            {fixedCountry && <section className="market-panel mt-6 p-5">
+              <h2 className="text-2xl">Before applying for work in {fixedCountry}</h2>
+              <p className="market-muted mt-3 leading-7">Check whether the quoted pay is hourly or monthly. Ask the employer to confirm the exact worksite, overtime rates, accommodation costs and deductions in writing before accepting an offer.</p>
+              {fixedCountry === "Malaysia" && <p className="market-muted mt-3 leading-7">For Malaysian roles, compare basic pay in MYR separately from overtime. Ask who will arrange your work permit and when you can start. Employers can review the <Link href="/malaysia/application-approval-process" className="market-link">Malaysia hiring approval guide</Link>.</p>}
+              <Link href="/jobs" className="market-link mt-3 inline-flex min-h-11 items-center">Browse jobs in all countries →</Link>
+            </section>}
             <div className="mt-5 rounded-lg bg-[#f0eee8] p-4 text-xs leading-5 text-[#596776]">{copy.safety}</div>
           </section>
         </div>

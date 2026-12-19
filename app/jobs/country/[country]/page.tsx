@@ -1,3 +1,4 @@
+import { cache } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BRAND } from "@/lib/constants";
@@ -8,7 +9,7 @@ import { JobsListing } from "@/app/jobs/page";
 
 export const revalidate = 900;
 
-async function findActiveCountry(slug: string) {
+const findActiveCountry = cache(async (slug: string) => {
   if (!isSupabaseConfigured()) return null;
   const supabase = await createClient();
   const { data, error } = await supabase
@@ -18,9 +19,9 @@ async function findActiveCountry(slug: string) {
     .gt("expires_at", new Date().toISOString())
     .order("country", { ascending: true })
     .limit(1000);
-  if (error) return null;
+  if (error) throw new Error("Unable to load active destinations");
   return (data ?? []).find((row) => countrySlug(row.country) === slug)?.country ?? null;
-}
+});
 
 export async function generateMetadata({ params }: { params: Promise<{ country: string }> }): Promise<Metadata> {
   const { country: slug } = await params;

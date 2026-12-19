@@ -36,10 +36,10 @@ export function jobSalaryLabel(job: {
   salary_period: string;
 }) {
   if (job.salary_min == null && job.salary_max == null) return "Salary discussed with the employer";
-  const amount = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 0 });
+  const amount = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 2 });
   const low = job.salary_min == null ? "" : amount.format(job.salary_min);
   const high = job.salary_max == null ? "" : amount.format(job.salary_max);
-  const range = low && high ? low + "–" + high : low || high;
+  const range = low && high && low !== high ? low + "–" + high : low || "up to " + high;
   return job.salary_currency + " " + range + " / " + job.salary_period;
 }
 

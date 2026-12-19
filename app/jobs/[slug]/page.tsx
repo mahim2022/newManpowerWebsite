@@ -7,54 +7,21 @@ import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { applyToJobAction, reportJobAction } from "@/app/marketplace/actions";
 
-type Job = {
-  id: string;
-  slug: string;
-  employer_id: string;
-  employer_name: string;
-  title: string;
-  category: string;
-  location: string;
-  country: string;
-  employment_type: "Full-time" | "Contract" | "Temporary";
-  positions: number;
-  salary_min: number | null;
-  salary_max: number | null;
-  salary_currency: string;
-  salary_period: string;
-  description: string;
-  requirements: string[];
-  accommodation: string;
-  application_instructions: string;
-  created_at: string;
-  expires_at: string;
-};
-
-async function getJob(slug: string): Promise<Job | null> {
-  if (!isSupabaseConfigured()) return null;
-  const supabase = await createClient();
-  const { data } = await supabase
-    .from("jobs")
-    .select("*")
-    .eq("slug", slug)
-    .eq("status", "open")
-    .gt("expires_at", new Date().toISOString())
-    .maybeSingle();
-  return data as Job | null;
-}
+import { getJob, jobAddress } from "@/lib/job-detail";
+import { countrySlug } from "@/lib/countries";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const job = await getJob(slug);
   if (!job) return { title: "Vacancy not found | Global Jobs", robots: { index: false, follow: false } };
   return {
-    title: job.title + " in " + job.location + ", " + job.country + " | Jobs for Bangladeshi Workers",
-    description: job.description.replace(/\s+/g, " ").slice(0, 155),
+    title: job.title + " in " + job.country + " | " + job.employer_name,
+    description: [job.employer_name, job.employment_type, jobSalaryLabel(job), "Apply by " + humanDate(job.expires_at)].join(" · "),
     alternates: {
       canonical: BRAND.websiteUrl + "/jobs/" + job.slug,
       languages: { en: BRAND.websiteUrl + "/jobs/" + job.slug, "bn-BD": BRAND.websiteUrl + "/bn/jobs/" + job.slug },
     },
-    openGraph: { title: job.title + " in " + job.location, description: job.description.slice(0, 180), type: "article" },
+    openGraph: { title: job.title + " in " + job.country + " | " + job.employer_name, url: BRAND.websiteUrl + "/jobs/" + job.slug, description: job.description.slice(0, 180), type: "article" },
   };
 }
 
@@ -163,33 +130,43 @@ export async function JobDetailView({
     }
   }
 
+  const escapeHtml = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+  const countryPath = "/jobs/country/" + countrySlug(job.country);
   const structuredJob = {
     "@context": "https://schema.org",
     "@type": "JobPosting",
     title: job.title,
-    description: job.description + (job.requirements.length ? "\n\nRequirements: " + job.requirements.join("; ") : ""),
+    url: BRAND.websiteUrl + (bangla ? "/bn/jobs/" : "/jobs/") + job.slug,
+    totalJobOpenings: job.positions,
+    description: [
+      job.description,
+      job.requirements.length ? "Requirements: " + job.requirements.join("; ") : "",
+      job.accommodation && "Accommodation: " + job.accommodation,
+      job.application_instructions,
+    ].filter(Boolean).map(text => "<p>" + escapeHtml(text).replaceAll("\n", "<br>") + "</p>").join(""),
     identifier: { "@type": "PropertyValue", name: job.employer_name, value: job.id },
     datePosted: job.created_at,
     validThrough: job.expires_at,
-    employmentType: job.employment_type.toUpperCase().replaceAll("-", "_"),
+    employmentType: (job.employment_type === "Contract" ? "CONTRACTOR" : job.employment_type.toUpperCase()).replaceAll("-", "_"),
     hiringOrganization: { "@type": "Organization", name: job.employer_name },
-    jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: job.location, addressCountry: { "@type": "Country", name: job.country } } },
-    ...(job.salary_min != null || job.salary_max != null
+    jobLocation: { "@type": "Place", address: jobAddress(job) },
+    ...(job.salary_min != null
       ? {
           baseSalary: {
             "@type": "MonetaryAmount",
             currency: job.salary_currency,
-            value: { "@type": "QuantitativeValue", ...(job.salary_min != null ? { minValue: job.salary_min } : {}), ...(job.salary_max != null ? { maxValue: job.salary_max } : {}), unitText: job.salary_period.toUpperCase() },
+            value: { "@type": "QuantitativeValue", ...(job.salary_max != null && job.salary_max !== job.salary_min ? { minValue: job.salary_min, maxValue: job.salary_max } : { value: job.salary_min }), unitText: job.salary_period.toUpperCase() },
           },
         }
       : {}),
   };
 
   return (
-    <div className="market-surface">
+    <div className="market-surface" lang={language}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredJob) }} />
       <div className="mx-auto max-w-5xl px-5 pb-20 pt-10 sm:px-8 sm:pt-14">
         <Link href={bangla ? "/bn/jobs" : "/jobs"} className="market-link inline-flex min-h-10 items-center text-sm">{copy.back}</Link>
+        {!bangla && countrySlug(job.country) && <Link className="market-link ml-4 inline-flex min-h-11 items-center text-sm" href={countryPath}>Jobs in {job.country}</Link>}
         {messages.published ? <p className="market-status mt-4">Your vacancy has been published. It is now visible on the public job board.</p> : null}
         {messages.error ? <p className="market-status market-status-error mt-4">{messages.error}</p> : null}
         <article className="market-panel mt-5 overflow-hidden">
@@ -200,7 +177,11 @@ export async function JobDetailView({
               <span className="rounded-full bg-white/10 px-3 py-1 text-white/85">{job.country}</span>
             </div>
             <h1 className="mt-4 text-4xl leading-tight text-white sm:text-5xl">{job.title}</h1>
-            <p className="mt-3 text-sm text-white/75">{job.employer_name} <span className="mx-1.5">·</span> {job.location}, {job.country}</p>
+            <p className="mt-3 text-sm text-white/75">{job.employer_name} <span className="mx-1.5">·</span> {job.location}{job.location.toLowerCase().includes(job.country.toLowerCase()) ? "" : ", " + job.country}</p>
+            <div className="mt-5 flex flex-wrap items-center gap-4 lg:hidden">
+              <strong className="text-sm text-white">{jobSalaryLabel(job)}</strong>
+              <a href="#apply" className="market-button market-button-gold">{copy.apply} ↓</a>
+            </div>
           </header>
           <div className="grid gap-8 p-6 sm:p-9 lg:grid-cols-[1fr_280px]">
             <div>
@@ -233,12 +214,12 @@ export async function JobDetailView({
                   <div><dt className="text-xs text-[#68737d]">{copy.applyBy}</dt><dd className="mt-1 text-[#314253]">{humanDate(job.expires_at)}</dd></div>
                 </dl>
               </div>
-              <div className="rounded-lg border border-[#0b1f3a]/10 bg-white p-5">
+              <div id="apply" className="scroll-mt-24 rounded-lg border border-[#0b1f3a]/10 bg-white p-5">
                 <h2 className="text-xl text-[#0b1f3a]">{copy.apply}</h2>
                 {!user ? (
                   <>
                     <p className="market-muted mt-2 text-sm leading-6">{copy.signInCopy}</p>
-                    <Link className="market-button mt-4 w-full" href={"/account/login?next=" + encodeURIComponent((bangla ? "/bn/jobs/" : "/jobs/") + job.slug + (bangla ? "&lang=bn" : ""))}>{copy.signIn}</Link>
+                    <Link className="market-button mt-4 w-full" href={"/account/login?next=" + encodeURIComponent((bangla ? "/bn/jobs/" : "/jobs/") + job.slug + "#apply") + (bangla ? "&lang=bn" : "")}>{copy.signIn}</Link>
                     <Link className="market-link mt-3 inline-flex min-h-10 text-sm" href={bangla ? "/account/register?type=worker&lang=bn" : "/account/register?type=worker"}>{copy.create}</Link>
                   </>
                 ) : hasWorkerProfile ? (
