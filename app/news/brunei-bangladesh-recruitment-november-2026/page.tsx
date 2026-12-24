@@ -6,10 +6,13 @@ export const metadata = buildPageMetadata({ title: "Brunei–Bangladesh Recruitm
 
 export default function BruneiNews() {
   return <article className="mx-auto max-w-4xl px-6 py-20 lg:px-10">
-    <p className="eyebrow">Labour mobility news · 23 November 2026 · Updated 17 December 2026</p>
+    <p className="eyebrow">Labour mobility news · 23 November 2026 · Updated 24 December 2026</p>
     <h1 className="mt-5 font-serif text-4xl leading-tight text-[#0B1F3A] sm:text-5xl">Brunei employers seek workers from Bangladesh through BOESL</h1>
     <p className="mt-5 border-l-2 border-[#C6A969] pl-4 leading-7 text-neutral-700">
       Both November deadlines have passed. The later BOESL Brunei round also closed on 15 December 2026 at 4:00 pm Bangladesh time, as shown in the <a className="underline" href="https://www.oep.gov.bd/job-circulars/srkarivabe-brunai-er-syarikat-isma-dan-anak-anak-kompanite-bivinn-pde-ovijng-krmee-nizog-bijngpti">Isma circular</a>. Jobseekers can check <a className="underline" href="https://www.oep.gov.bd/job-circulars">current OEP notices</a>. Brunei employers planning a new request can <Link className="underline" href="/brunei/how-to-hire-workers-from-bangladesh#employer-brief">prepare a hiring brief</Link>.
+    </p>
+    <p className="mt-4 leading-7 text-neutral-700">
+      <strong>24 December update:</strong> BOESL published preliminary selection lists for several Brunei employers. Applicants who are listed should follow the official BOESL SMS for their next steps. The notices say BOESL fees are due only after candidates pass their medical examination. See the 24 December entry on the <a className="underline" href="https://boesl.gov.bd/pages/notices/">BOESL notice board</a>. Applications for those rounds remain closed.
     </p>
     <figure className="mt-8"><Image src="/images/brunei-construction-illustration.svg" alt="Illustration of construction buildings and a crane" width={1200} height={600} className="h-auto w-full rounded-xl" /><figcaption className="mt-2 text-sm text-neutral-500">Illustration of construction activity; not a depiction of the employers or vacancies.</figcaption></figure>
     <div className="mt-8 space-y-6 text-base leading-8 text-neutral-700">
