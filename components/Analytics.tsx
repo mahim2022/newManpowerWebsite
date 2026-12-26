@@ -78,6 +78,13 @@ export function Analytics({ measurementId }: { measurementId?: string }) {
       }
       try {
         const url = new URL(target.href, window.location.origin);
+        if (url.origin === window.location.origin) {
+          if (url.pathname === "/account/register" && url.searchParams.get("type") === "employer") {
+            track("employer_registration_click", window.location.pathname);
+          } else if (url.pathname === "/employer-hiring-brief.txt") {
+            track("hiring_brief_download_click", window.location.pathname);
+          }
+        }
         if (url.hostname === "wa.me" || url.hostname === "api.whatsapp.com") track("whatsapp_click", window.location.pathname);
       } catch { /* Ignore invalid URLs. */ }
     }

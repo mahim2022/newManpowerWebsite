@@ -23,9 +23,9 @@ export default function HirePage() {
         <section className="market-hero grid gap-8 px-6 py-10 sm:px-10 sm:py-14 lg:grid-cols-[1.2fr_.8fr] lg:items-center">
           <div className="relative z-10 max-w-3xl">
             <p className="mb-4 text-[11px] font-semibold uppercase tracking-[.19em] text-[#e1ca8e]">For international employers</p>
-            <h1 className="max-w-3xl text-4xl leading-[1.12] text-white sm:text-5xl lg:text-[3.55rem]">Find workers. Publish your roles. Get recruitment support.</h1>
+            <h1 className="max-w-3xl text-4xl leading-[1.12] text-white sm:text-5xl lg:text-[3.55rem]">Hire workers from Bangladesh</h1>
             <p className="mt-5 max-w-2xl text-base leading-7 text-white/80 sm:text-lg">
-              List genuine openings, review applications and request introductions to workers from Bangladesh.
+              Post a vacancy, review applications and request introductions. Still planning your first recruitment round? Prepare a hiring brief before you register.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link className="market-button market-button-gold" href="/account/register?type=employer">Create employer account <span aria-hidden="true">↗</span></Link>
@@ -41,6 +41,17 @@ export default function HirePage() {
               <li className="flex gap-3"><span className="text-[#e1ca8e]">✓</span>Worker consent before contact is introduced</li>
               <li className="flex gap-3"><span className="text-[#e1ca8e]">✓</span>Help coordinating interviews and documents</li>
             </ul>
+          </div>
+        </section>
+
+        <section className="mt-10 rounded-xl border border-[#0b1f3a]/15 bg-white p-6 sm:p-8">
+          <h2 className="text-2xl text-[#0b1f3a]">Prepare a hiring brief before you post</h2>
+          <p className="market-muted mt-3 max-w-3xl leading-7">Use one brief per role. For example, split a request for 12 construction workers into 8 general labourers and 4 welders if only the welders need a trade test. List pay, shifts, housing and the proposed start date for each group.</p>
+          <a className="market-link mt-3 inline-flex min-h-11 items-center underline" href="/employer-hiring-brief.txt" download>Download the hiring brief (TXT)</a>
+          <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-[#765219] underline">
+            <Link href="/malaysia/required-documents">Malaysia document checklist</Link>
+            <Link href="/brunei/how-to-hire-workers-from-bangladesh">Brunei hiring steps</Link>
+            <Link href="/europe/bulgaria/how-to-hire-workers-from-bangladesh">Bulgaria permit guide</Link>
           </div>
         </section>
 

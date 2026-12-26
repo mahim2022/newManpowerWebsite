@@ -222,6 +222,7 @@ export default function RequiredDocumentsPage() {
             <h2 className="mt-3 font-serif text-3xl leading-tight text-[#0B1F3A]">We can help you put the file together</h2>
             <p className="mt-5">When appointed as your recruitment partner, our team can review the sector requirements, check document completeness and quality, identify gaps early, and help prepare records for relevant government procedures. This includes FWCMS and Immigration steps where applicable, together with application tracking and follow-ups.</p>
             <p className="mt-4">This application support is included as part of our recruitment service without a separate service fee. We can help you work toward a complete application; government authorities decide the outcome.</p>
+            <p className="mt-4"><Link className="font-semibold text-[#8A6420] underline" href="/hire">Prepare a hiring brief or post an employer vacancy</Link></p>
             <Link href="/contact" className="mt-5 inline-flex min-h-11 items-center gap-3 font-semibold text-[#8A6420] underline underline-offset-4">Discuss your documents <span aria-hidden="true">→</span></Link>
           </section>
 
