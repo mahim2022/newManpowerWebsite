@@ -1,0 +1,31 @@
+name: Live website checks
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 1 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: production-checks
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/monitor
+      - name: Verify public pages, robots, sitemap, canonicals and links
+        run: |
+          python3 .github/monitor/check_urls.py recruitment || (sleep 12 && python3 .github/monitor/check_urls.py recruitment)
+      - name: Verify consent and conversion paths without sending data
+        if: always()
+        working-directory: .github/monitor
+        run: |
+          npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+          node check.cjs
+      - name: Record independent execution
+        if: always()
+        run: echo "recruitment hosted check on $RUNNER_ENVIRONMENT at $(date -u) for $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"

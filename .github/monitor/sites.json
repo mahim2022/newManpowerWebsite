@@ -1,0 +1,73 @@
+{
+  "recruitment": {
+    "site": "https://www.recruitfrombangladesh.me",
+    "pages": {
+      "/": {
+        "links": [
+          "/news"
+        ]
+      },
+      "/news": {
+        "links": [
+          "/news/malaysia-bangladesh-recruitment-november-2026",
+          "/news/brunei-bangladesh-recruitment-november-2026",
+          "/news/bangladesh-kosovo-labour-mobility-2026"
+        ]
+      },
+      "/malaysia/how-to-hire-workers-from-bangladesh": {
+        "links": [
+          "/news/malaysia-bangladesh-recruitment-november-2026",
+          "/contact"
+        ]
+      },
+      "/brunei/how-to-hire-workers-from-bangladesh": {
+        "links": [
+          "/news/brunei-bangladesh-recruitment-november-2026"
+        ],
+        "contact": [
+          "mailto:info@recruitfrombangladesh.me"
+        ]
+      },
+      "/news/malaysia-bangladesh-recruitment-november-2026": {
+        "links": [
+          "/malaysia/how-to-hire-workers-from-bangladesh",
+          "/news",
+          "/malaysia"
+        ]
+      },
+      "/contact": {
+        "contact": [
+          "mailto:info@recruitfrombangladesh.me",
+          "tel:+601166773501"
+        ]
+      },
+      "/process": {
+        "links": [
+          "/malaysia/how-to-hire-workers-from-bangladesh"
+        ]
+      },
+      "/news/brunei-bangladesh-recruitment-november-2026": {
+        "links": [
+          "/news",
+          "/brunei/how-to-hire-workers-from-bangladesh"
+        ]
+      },
+      "/news/bangladesh-kosovo-labour-mobility-2026": {
+        "links": [
+          "/news"
+        ]
+      },
+      "/malaysia": {
+        "links": [
+          "/malaysia/foreign-worker-quota",
+          "/contact"
+        ],
+        "contact": [
+          "mailto:info@recruitfrombangladesh.me"
+        ]
+      },
+      "/malaysia/foreign-worker-quota": {},
+      "/europe/bulgaria/how-to-hire-workers-from-bangladesh": {}
+    }
+  }
+}
