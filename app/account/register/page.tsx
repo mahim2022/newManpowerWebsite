@@ -1,3 +1,5 @@
+import {workerBangla,workerMessage} from "@/lib/worker-language";
+import WorkerLanguage from "@/components/WorkerLanguage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -16,7 +18,7 @@ export const metadata: Metadata = {
 export default async function RegisterPage({ searchParams }: { searchParams: Promise<{ candidate?:string; sent?:string; type?: string; error?: string; checkEmail?: string; lang?: string; resent?: string }> }) {
   const params = await searchParams;
   const type = params.type === "employer" ? "employer" : "worker";
-  const bangla = params.lang === "bn" && type === "worker";
+  const bangla = type==="worker" && await workerBangla(params.lang);
   if (isSupabaseConfigured()) {
     const supabase = await createClient();
     const { data } = await supabase.auth.getUser();
@@ -29,7 +31,7 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
       <h1 className="my-4 text-3xl">Request an introduction to {params.candidate}</h1>
       <p>Verify your email, complete your company details and post an open vacancy. After approval, return to this candidate to submit your request.</p>
       {params.sent&&<p role="status" className="my-4 font-semibold">Check your email and open the link in this browser.</p>}
-      {params.error&&<p role="alert">{params.error}</p>}
+      {params.error&&<p role="alert">{workerMessage(params.error,bangla)}</p>}
       <form action={emailAccess} className="mt-6 grid gap-4">
         <input type="hidden" name="candidate" value={params.candidate}/>
         <label className="market-label">Company name<input className="market-input" name="company" minLength={2} required/></label>
@@ -41,12 +43,12 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
       </form>
     </section>);
   if (params.checkEmail === "1") return (
-    <div className="market-surface min-h-[65vh] px-5 py-16">
-      <section className="market-panel mx-auto max-w-lg p-8" lang={bangla ? "bn" : "en"}>
+    <div lang={bangla?"bn":"en"} className="market-surface min-h-[65vh] px-5 py-16">
+      <section className="market-panel mx-auto max-w-lg p-8" lang={bangla ? "bn" : "en"}>{type==="worker"&&<WorkerLanguage bangla={bangla}/>}
         <h1 className="text-3xl">{bangla ? "আপনার ইমেইল দেখুন" : "Check your email"}</h1>
         <p className="my-5 leading-7">{bangla ? "নিবন্ধনের ব্রাউজারে সর্বশেষ লিংক খুলুন। স্প্যাম ফোল্ডারও দেখুন।" : "If your account needs confirmation, open the latest link in the browser you used to register. Check your spam folder too. Already confirmed? Sign in below."}</p>
-        <Link className="market-button" href={bangla ? "/account/login?lang=bn" : "/account/login"}>{bangla ? "সাইন ইন" : "Sign in"}</Link>
-        {params.error ? <p role="alert" className="market-status market-status-error mt-5">{params.error}</p> : params.resent ? <p role="status" className="market-status mt-5">{bangla ? "অনুরোধ গ্রহণ করা হয়েছে।" : "Request received. Check your inbox if confirmation is still pending."}</p> : null}
+        <Link className="market-button" href={type==="worker"?"/account/login?type=worker&lang="+(bangla?"bn":"en"):"/account/login?type=employer"}>{bangla ? "সাইন ইন" : "Sign in"}</Link>
+        {params.error ? <p role="alert" className="market-status market-status-error mt-5">{workerMessage(params.error,bangla)}</p> : params.resent ? <p role="status" className="market-status mt-5">{bangla ? "অনুরোধ গ্রহণ করা হয়েছে।" : "Request received. Check your inbox if confirmation is still pending."}</p> : null}
         <form action={resendConfirmation} className="mt-8 grid gap-4 border-t pt-5">
           <input type="hidden" name="lang" value={bangla ? "bn" : "en"} />
           <label className="market-label">{bangla ? "নিবন্ধনের ইমেইল" : "Email used to register"}<input className="market-input" type="email" autoComplete="email" name="email" maxLength={254} required /></label>
@@ -57,7 +59,7 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
     </div>
   );
   return (
-    <div className="market-surface min-h-[calc(100vh-11rem)] px-5 py-10 sm:px-8 sm:py-14">
+    <div lang={bangla?"bn":"en"} className="market-surface min-h-[calc(100vh-11rem)] px-5 py-10 sm:px-8 sm:py-14">
       <div className="mx-auto grid max-w-6xl gap-7 lg:grid-cols-[.8fr_1.2fr]">
         <aside className="market-hero flex flex-col justify-between p-7 sm:p-9">
           <div className="relative z-10">
@@ -74,13 +76,13 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
         <section className="market-panel p-6 sm:p-9">
           <p className="market-kicker">{bangla ? "অ্যাকাউন্ট খুলুন" : "Create account"}</p>
           <h2 className="mt-2 text-3xl text-[#0b1f3a]">{bangla ? "আপনার পরিচয় বেছে নিন" : "Start with your role"}</h2>
-          {type === "worker" ? <p className="mt-2"><Link className="market-link text-sm" href={bangla ? "/account/register?type=worker" : "/account/register?type=worker&lang=bn"}>{bangla ? "English" : "বাংলা"}</Link></p> : null}
+          {type==="worker"&&<WorkerLanguage bangla={bangla}/>}
           <div className="mt-5 grid grid-cols-2 rounded-lg bg-[#efeee9] p-1">
             <Link aria-current={type === "worker" ? "page" : undefined} href={bangla ? "/account/register?type=worker&lang=bn" : "/account/register?type=worker"} className={"rounded-md px-3 py-2.5 text-center text-sm font-semibold " + (type === "worker" ? "bg-white text-[#0b1f3a] shadow-sm" : "text-[#586674]")}>{bangla ? "কর্মী" : "Worker"}</Link>
             <Link aria-current={type === "employer" ? "page" : undefined} href="/account/register?type=employer" className={"rounded-md px-3 py-2.5 text-center text-sm font-semibold " + (type === "employer" ? "bg-white text-[#0b1f3a] shadow-sm" : "text-[#586674]")}>{bangla ? "নিয়োগকর্তা" : "Employer"}</Link>
           </div>
 
-          {params.error ? <p className="market-status market-status-error mt-5" role="alert">{params.error}</p> : null}
+          {params.error ? <p className="market-status market-status-error mt-5" role="alert">{workerMessage(params.error,bangla)}</p> : null}
           {!isSupabaseConfigured() ? <p className="market-status market-status-warning mt-5">Account setup is not connected in this environment yet.</p> : null}
 
           <form action={registerAction} className="mt-6 grid gap-4">
@@ -137,11 +139,11 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
             </label>
             <label className="flex items-start gap-3 text-sm leading-6 text-[#3d4e5d]">
               <input className="market-check mt-1 h-4 w-4 shrink-0" type="checkbox" name="privacy_acknowledged" value="yes" required />
-              <span>{bangla ? <>আমি <Link className="market-link" href="/marketplace-privacy">গোপনীয়তার নোটিশ</Link> পড়েছি এবং নিয়োগ পরিষেবা পরিচালনার জন্য আমার তথ্য ব্যবহারে সম্মতি দিচ্ছি।</> : <>I have read the <Link className="market-link" href="/marketplace-privacy">marketplace privacy notice</Link> and agree to the use of my account information to provide recruitment services.</>}</span>
+              <span>{bangla ? <>আমি <Link className="market-link" href="/marketplace-privacy?lang=bn">গোপনীয়তার নোটিশ</Link> পড়েছি এবং নিয়োগ পরিষেবা পরিচালনার জন্য আমার তথ্য ব্যবহারে সম্মতি দিচ্ছি।</> : <>I have read the <Link className="market-link" href="/marketplace-privacy">marketplace privacy notice</Link> and agree to the use of my account information to provide recruitment services.</>}</span>
             </label>
             <button className="market-button mt-1 w-full" type="submit">{bangla ? "কর্মী অ্যাকাউন্ট খুলুন" : "Create " + type + " account"} <span aria-hidden="true">→</span></button>
           </form>
-          <p className="mt-5 text-center text-sm text-[#596776]">{bangla ? "আগে থেকেই অ্যাকাউন্ট আছে?" : "Already registered?"} <Link className="market-link" href={bangla ? "/account/login?lang=bn" : "/account/login"}>{bangla ? "সাইন ইন" : "Sign in"}</Link></p>
+          <p className="mt-5 text-center text-sm text-[#596776]">{bangla ? "আগে থেকেই অ্যাকাউন্ট আছে?" : "Already registered?"} <Link className="market-link" href={type==="worker"?"/account/login?type=worker&lang="+(bangla?"bn":"en"):"/account/login?type=employer"}>{bangla ? "সাইন ইন" : "Sign in"}</Link></p>
         </section>
       </div>
     </div>

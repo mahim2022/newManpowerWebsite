@@ -1,5 +1,6 @@
 "use server";
 
+import {canonicalLabel} from "@/lib/portfolio";
 import { randomUUID } from "node:crypto";
 import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
@@ -96,11 +97,17 @@ export async function resendConfirmation(formData: FormData) {
   redirect(path + "&resent=1");
 }
 
+function loginReturn(form:FormData){
+  const query=new URLSearchParams({next:safeNextPath(form.get("next")),lang:form.get("lang")==="bn"?"bn":"en"});
+  if(form.get("type")==="employer")query.set("type","employer");
+  return "/account/login?"+query;
+}
+
 export async function loginAction(formData: FormData) {
   if (!isSupabaseConfigured()) fail("/account/login", "Account services are not configured for this preview yet.");
   const email = stringValue(formData, "email", 254).toLowerCase();
   const password = stringValue(formData, "password", 200);
-  const loginPath = stringValue(formData, "lang") === "bn" ? "/account/login?lang=bn" : "/account/login";
+  const loginPath = loginReturn(formData);
   const nextPath = safeNextPath(stringValue(formData, "next", 500), "/account");
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
@@ -190,11 +197,11 @@ export async function saveProfileAction(formData: FormData) {
     const { error: profileError } = await supabase
       .from("worker_profiles")
       .update({
-        current_role_title: stringValue(formData, "current_role_title", 120),
-        desired_roles: splitList(stringValue(formData, "desired_roles", 1000)),
+        current_role_title: canonicalLabel(stringValue(formData, "current_role_title", 120)),
+        desired_roles: splitList(stringValue(formData, "desired_roles", 1000)).map(canonicalLabel),
         experience_years: Math.min(60, Math.max(0, Number(stringValue(formData, "experience_years")) || 0)),
-        skills: splitList(stringValue(formData, "skills", 1200)),
-        languages: splitList(stringValue(formData, "languages", 500)),
+        skills: splitList(stringValue(formData, "skills", 1200)).map(canonicalLabel),
+        languages: splitList(stringValue(formData, "languages", 500)).map(canonicalLabel),
         preferred_destinations: splitList(stringValue(formData, "preferred_destinations", 500)),
         summary: stringValue(formData, "summary", 1500),
         discoverable: wantsDirectory && directoryConsent,
@@ -476,7 +483,7 @@ export async function emailAccess(form: FormData) {
   const employer=!portfolio&&/^BLS-[A-F0-9]{8}$/.test(candidate);
   const company_name=stringValue(form,"company",160);
   const company_country=stringValue(form,"country",80);
-  const path = employer?"/account/register?type=employer&candidate="+candidate:portfolio ? "/portfolio" : "/account/login";
+  const path = employer?"/account/register?type=employer&candidate="+candidate:portfolio ? "/portfolio" : loginReturn(form);
   if(employer&&(!form.has("privacy")||company_name.length<2||company_country.length<2)) fail(path,"Check the company details and privacy consent.");
   const next = employer?"/talent?q="+candidate:portfolio ? "/portfolio?review=1" : safeNextPath(form.get("next"));
   const name = stringValue(form,"full_name",160);
@@ -491,7 +498,7 @@ export async function emailAccess(form: FormData) {
     }
   });
   if(error) fail(path,"Email link unavailable. Check the address or try again in a few minutes.");
-  redirect(path+(employer?"&":"?")+"sent=1");
+  redirect(path+(path.includes("?")?"&":"?")+"sent=1");
 }
 
 export async function publishPortfolio(form:FormData){

@@ -60,3 +60,72 @@ export const languages = [
   "Korean",
   "Tamil",
 ];
+
+const translations = new Map(
+  Object.entries({
+    Welder: "ওয়েল্ডার",
+    Electrician: "ইলেকট্রিশিয়ান",
+    Plumber: "প্লাম্বার",
+    Mason: "রাজমিস্ত্রি",
+    Carpenter: "কাঠমিস্ত্রি",
+    Painter: "রংমিস্ত্রি",
+    Driver: "ড্রাইভার",
+    Cleaner: "পরিচ্ছন্নতাকর্মী",
+    Cook: "রাঁধুনি",
+    Caregiver: "সেবাকর্মী",
+    Mechanic: "মেকানিক",
+    "Machine operator": "মেশিন অপারেটর",
+    "Factory worker": "কারখানার শ্রমিক",
+    "Farm worker": "কৃষিশ্রমিক",
+    "Warehouse worker": "গুদামকর্মী",
+    "Construction worker": "নির্মাণশ্রমিক",
+    "Garment worker": "পোশাকশ্রমিক",
+    "Hotel attendant": "হোটেলকর্মী",
+    "Security guard": "নিরাপত্তাকর্মী",
+    Helper: "সহকারী",
+    Technician: "টেকনিশিয়ান",
+    Other: "অন্যান্য",
+    "TIG welding": "টিগ ওয়েল্ডিং",
+    "MIG welding": "মিগ ওয়েল্ডিং",
+    Welding: "ওয়েল্ডিং",
+    "Electrical wiring": "বিদ্যুতের তার সংযোগ",
+    Plumbing: "পানির পাইপের কাজ",
+    Bricklaying: "ইট গাঁথা",
+    Carpentry: "কাঠের কাজ",
+    Painting: "রঙের কাজ",
+    Driving: "গাড়ি চালানো",
+    Cleaning: "পরিষ্কার করা",
+    Cooking: "রান্না",
+    "Care work": "রোগী বা বয়স্কদের সেবা",
+    "Machine operation": "মেশিন চালানো",
+    Assembly: "যন্ত্রাংশ জোড়া লাগানো",
+    Packing: "প্যাকিং",
+    Sewing: "সেলাই",
+    "Forklift operation": "ফর্কলিফট চালানো",
+    Scaffolding: "মাচা তৈরি",
+    "Steel fixing": "রড বাঁধা",
+    Tiling: "টাইলস বসানো",
+    Maintenance: "রক্ষণাবেক্ষণ",
+    "Quality control": "মান নিয়ন্ত্রণ",
+    "Food service": "খাবার পরিবেশন",
+    Farming: "কৃষিকাজ",
+    Bangla: "বাংলা",
+    English: "ইংরেজি",
+    Malay: "মালয়",
+    Hindi: "হিন্দি",
+    Arabic: "আরবি",
+    Urdu: "উর্দু",
+    Mandarin: "মান্দারিন চীনা",
+    Japanese: "জাপানি",
+    Korean: "কোরিয়ান",
+    Tamil: "তামিল",
+  }),
+);
+export function workerLabel(label: string, bangla: boolean) {
+  return bangla ? (translations.get(label) ?? label) : label;
+}
+
+const english = new Map(Array.from(translations, ([en, bn]) => [bn, en]));
+export function canonicalLabel(value: string) {
+  return english.get(value) ?? value;
+}

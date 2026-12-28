@@ -89,7 +89,7 @@ export async function JobsListing({ searchParams, language = "en", fixedCountry 
         createAccount: "কর্মী অ্যাকাউন্ট খুলুন →",
         current: "সক্রিয় চাকরি",
         newest: "নতুন বিজ্ঞাপন আগে দেখানো হচ্ছে",
-        workerJoin: "কর্মী হিসেবে যোগ দিন",
+        workerJoin: "কাজের প্রোফাইল তৈরি করুন",
         howApply: "আবেদন প্রক্রিয়া →",
         emptyTitle: "এখন কোনো মিলে যাওয়া চাকরি নেই",
         emptyBody: "এখানে শুধু নিয়োগকর্তার প্রকাশিত এবং আবেদনের সময়সীমা শেষ হয়নি এমন চাকরিই দেখানো হয়। পরে আবার দেখুন অথবা কর্মী অ্যাকাউন্ট খুলুন।",
@@ -210,7 +210,7 @@ export async function JobsListing({ searchParams, language = "en", fixedCountry 
                 <h3 className="mt-4 text-2xl text-[#0b1f3a]">{copy.emptyTitle}</h3>
                 <p className="market-muted mt-2 max-w-2xl leading-7">{copy.emptyBody}</p>
                 <div className="mt-5 flex flex-wrap gap-3">
-                  <Link className="market-button" href={bangla ? "/account/register?type=worker&lang=bn" : "/portfolio"}>{copy.workerJoin}</Link>
+                  <Link className="market-button" href="/portfolio">{copy.workerJoin}</Link>
                   <Link className="market-link inline-flex min-h-12 items-center" href="/process">{copy.howApply}</Link>
                 </div>
               </div>

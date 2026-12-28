@@ -1,3 +1,6 @@
+import {workerBangla} from "@/lib/worker-language";
+import WorkerLanguage from "@/components/WorkerLanguage";
+import {workerLabel} from "@/lib/portfolio";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -9,7 +12,7 @@ import { logoutAction } from "@/app/marketplace/actions";
 
 export const metadata: Metadata = { title: "My Marketplace Account", robots: { index: false, follow: false } };
 
-export default async function AccountHome({ searchParams }: { searchParams: Promise<{ welcome?: string; passwordUpdated?: string }> }) {
+export default async function AccountHome({ searchParams }: { searchParams: Promise<{ lang?:string;welcome?: string; passwordUpdated?: string }> }) {
   if (!isSupabaseConfigured()) redirect("/account/login?setup=1");
   const params = await searchParams;
   const { supabase, user } = await requireMarketplaceUser("/account");
@@ -23,42 +26,43 @@ export default async function AccountHome({ searchParams }: { searchParams: Prom
       supabase.from("jobs").select("id,status").eq("employer_id", user.id),
       supabase.from("introduction_requests").select("id,worker_consent,team_status").or("employer_id.eq." + user.id + ",candidate_id.eq." + user.id),
     ]);
-  const admin = isMarketplaceAdmin(user.email);
+  const bangla=!!worker&&!employer&&await workerBangla(params.lang);
+ const admin = isMarketplaceAdmin(user.email);
 
   return (
-    <div className="market-surface min-h-[60vh] px-5 py-10 sm:px-8 sm:py-14">
+    <div lang={bangla?"bn":"en"} className="market-surface min-h-[60vh] px-5 py-10 sm:px-8 sm:py-14">
       <div className="mx-auto max-w-7xl">
-        <header className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+        {worker&&!employer&&<WorkerLanguage bangla={bangla}/>}<header className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
-            <p className="market-kicker">Your workspace</p>
-            <h1 className="mt-2 text-4xl text-[#0b1f3a]">Welcome{privateProfile?.full_name ? ", " + privateProfile.full_name.split(" ")[0] : ""}</h1>
-            <p className="market-muted mt-2 text-sm">Signed in as {user.email}</p>
+            <p className="market-kicker">{bangla ? "আমার অ্যাকাউন্ট" : "Your workspace"}</p>
+            <h1 className="mt-2 text-4xl text-[#0b1f3a]">{bangla ? "স্বাগতম" : "Welcome"}{privateProfile?.full_name ? ", " + privateProfile.full_name.split(" ")[0] : ""}</h1>
+            <p className="market-muted mt-2 text-sm">{bangla ? "ইমেইল" : "Signed in as"} {user.email}</p>
           </div>
-          <form action={logoutAction}><button className="market-link min-h-11" type="submit">Sign out</button></form>
+          <form action={logoutAction}><button className="market-link min-h-11" type="submit">{bangla ? "সাইন আউট" : "Sign out"}</button></form>
         </header>
-        {params.welcome ? <p className="market-status mt-5">Your account is ready. Complete your details to get started.</p> : null}
-        {params.passwordUpdated ? <p className="market-status mt-5">Your password has been updated.</p> : null}
+        {params.welcome ? <p className="market-status mt-5">{bangla ? "অ্যাকাউন্ট তৈরি হয়েছে। আপনার তথ্য পূরণ করুন।" : "Your account is ready. Complete your details to get started."}</p> : null}
+        {params.passwordUpdated ? <p className="market-status mt-5">{bangla ? "পাসওয়ার্ড বদলানো হয়েছে।" : "Your password has been updated."}</p> : null}
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {worker ? (
             <>
               <article className="market-panel p-6">
-                <p className="market-kicker">Worker profile</p>
+                <p className="market-kicker">{bangla ? "কর্মীর প্রোফাইল" : "Worker profile"}</p>
                 <h2 className="mt-2 text-2xl text-[#0b1f3a]">{worker.candidate_code}</h2>
-                <p className="market-muted mt-2 text-sm">{worker.current_role_title || "Add your trade or current role"} · {worker.discoverable ? "In opt-in directory" : "Not in employer directory"}</p>
-                <Link className="market-link mt-4 inline-flex min-h-11 items-center text-sm" href="/account/profile">Edit profile →</Link>
+                <p className="market-muted mt-2 text-sm">{workerLabel(worker.current_role_title,bangla) || (bangla?"আপনার পেশা যোগ করুন":"Add your trade or current role")} · {worker.discoverable ? (bangla?"তালিকায় আছে":"In opt-in directory") : (bangla?"তালিকায় নেই":"Not in employer directory")}</p>
+                <Link className="market-link mt-4 inline-flex min-h-11 items-center text-sm" href="/account/profile">{bangla ? "প্রোফাইল বদলান →" : "Edit profile →"}</Link><Link className="market-link block" href="/portfolio">{bangla?"কাজের প্রোফাইল তৈরি করুন":"Build portfolio"}</Link>
               </article>
               <article className="market-panel p-6">
-                <p className="market-kicker">Applications</p>
+                <p className="market-kicker">{bangla ? "আবেদন" : "Applications"}</p>
                 <h2 className="mt-2 text-3xl text-[#0b1f3a]">{applications?.length ?? 0}</h2>
-                <p className="market-muted mt-2 text-sm">Applications submitted to open vacancies.</p>
-                <Link className="market-link mt-4 inline-flex min-h-11 items-center text-sm" href="/account/applications">View applications →</Link>
+                <p className="market-muted mt-2 text-sm">{bangla ? "যেসব চাকরিতে আবেদন করেছেন।" : "Applications submitted to open vacancies."}</p>
+                <Link className="market-link mt-4 inline-flex min-h-11 items-center text-sm" href="/account/applications">{bangla ? "আবেদন দেখুন →" : "View applications →"}</Link>
               </article>
               <article className="market-panel p-6">
-                <p className="market-kicker">Your CV</p>
-                <h2 className="mt-2 text-2xl text-[#0b1f3a]">Private documents</h2>
-                <p className="market-muted mt-2 text-sm">Upload or remove your CV. Employers cannot browse these files.</p>
-                <Link className="market-link mt-4 inline-flex min-h-11 items-center text-sm" href="/account/documents">Manage documents →</Link>
+                <p className="market-kicker">{bangla ? "আপনার সিভি" : "Your CV"}</p>
+                <h2 className="mt-2 text-2xl text-[#0b1f3a]">{bangla ? "ব্যক্তিগত নথি" : "Private documents"}</h2>
+                <p className="market-muted mt-2 text-sm">{bangla ? "সিভি আপলোড করুন বা মুছুন। নিয়োগকর্তারা এই ফাইল দেখতে পাবেন না।" : "Upload or remove your CV. Employers cannot browse these files."}</p>
+                <Link className="market-link mt-4 inline-flex min-h-11 items-center text-sm" href="/account/documents">{bangla ? "নথি দেখুন →" : "Manage documents →"}</Link>
               </article>
             </>
           ) : null}
@@ -111,11 +115,11 @@ export default async function AccountHome({ searchParams }: { searchParams: Prom
           ) : null}
 
           <article className="market-panel p-6">
-            <p className="market-kicker">Keep going</p>
-            <h2 className="mt-2 text-2xl text-[#0b1f3a]">Worldwide job marketplace</h2>
+            <p className="market-kicker">{bangla ? "আরও দেখুন" : "Keep going"}</p>
+            <h2 className="mt-2 text-2xl text-[#0b1f3a]">{bangla ? "বিশ্বজুড়ে চাকরি" : "Worldwide job marketplace"}</h2>
             <div className="mt-2 grid gap-2 text-sm">
-              <Link className="market-link inline-flex min-h-10 items-center" href="/jobs">Browse current vacancies →</Link>
-              <Link className="market-link inline-flex min-h-10 items-center" href="/marketplace-privacy">Privacy and document handling →</Link>
+              <Link className="market-link inline-flex min-h-10 items-center" href="/jobs">{bangla ? "চাকরি খুঁজুন →" : "Browse current vacancies →"}</Link>
+              <Link className="market-link inline-flex min-h-10 items-center" href={bangla?"/marketplace-privacy?lang=bn":"/marketplace-privacy"}>{bangla ? "গোপনীয়তা ও নথির ব্যবহার →" : "Privacy and document handling →"}</Link>
             </div>
           </article>
         </div>

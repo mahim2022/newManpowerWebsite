@@ -38,7 +38,7 @@ export default function Home() {
             <p className="eyebrow text-[#8A6420]">For workers</p>
             <h3 className="mt-4 font-serif text-2xl leading-snug text-[#0B1F3A] sm:text-3xl">Looking for work abroad?</h3>
             <p className="mt-3 max-w-lg text-sm leading-7 text-neutral-600">Search current vacancies by role, category, location, and destination. Create a worker account to apply; your phone number and CV stay private from employers.</p>
-            <Link href="/portfolio" className="mt-5 rounded-md bg-[#0B1F3A] px-5 py-3 font-semibold text-white">Create my portfolio →</Link>
+            <Link href="/portfolio" className="mt-5 max-w-full rounded-md bg-[#0B1F3A] px-5 py-3 font-semibold text-white"><span lang="bn">প্রোফাইল তৈরি করুন</span> · Create my portfolio →</Link>
             <Link href="/jobs" className="text-link mt-6 inline-flex min-h-11 items-center">Search current jobs <span aria-hidden="true" className="ml-3">→</span></Link>
           </article>
         </div>

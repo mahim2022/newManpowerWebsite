@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { roles, skills, languages } from "@/lib/portfolio";
+import { workerLabel, roles, skills, languages } from "@/lib/portfolio";
 import { emailAccess, publishPortfolio } from "@/app/marketplace/actions";
 
 const key = "bls-portfolio-v1";
@@ -13,18 +13,21 @@ const blank = {
   desired: [] as string[],
 };
 export default function Builder({
+  bangla,
   email,
   version,
   existing,
   review,
   published,
 }: {
+  bangla: boolean;
   email?: string;
   version?: string;
   existing: boolean;
   review: boolean;
   published?: string;
 }) {
+  const label = (x: string) => workerLabel(x, bangla);
   const [draft, setDraft] = useState(blank);
   const [preview, setPreview] = useState(false);
   const [ready, setReady] = useState(false);
@@ -72,24 +75,33 @@ export default function Builder({
   if (published)
     return (
       <>
-        <p>Portfolio published · {published}</p>
+        <p>
+          {bangla ? "প্রোফাইল প্রকাশিত হয়েছে ·" : "Portfolio published ·"}{" "}
+          {published}
+        </p>
         <Link className="market-link" href="/account/profile">
-          Edit profile and visibility
+          {bangla
+            ? "প্রোফাইল ও কারা দেখতে পাবেন তা বদলান"
+            : "Edit profile and visibility"}
         </Link>
       </>
     );
-  if (!ready) return <p>Loading draft…</p>;
+  if (!ready) return <p>{bangla ? "খসড়া খোলা হচ্ছে…" : "Loading draft…"}</p>;
   const groups = [
-    ["skills", "Skills", skills],
-    ["desired", "Preferred jobs", roles],
-    ["languages", "Languages", languages],
+    ["skills", bangla ? "দক্ষতা" : "Skills", skills],
+    ["desired", bangla ? "কী কাজ করতে চান?" : "Preferred jobs", roles],
+    ["languages", bangla ? "কোন ভাষাগুলো জানেন?" : "Languages", languages],
   ] as const;
   return (
     <div className="grid gap-5 text-[#243950]">
       <p className="text-sm">
         {failed
-          ? "Browser storage unavailable. Enable it before email verification."
-          : "Draft saved on this device for up to 7 days. Clear it on shared devices."}{" "}
+          ? bangla
+            ? "এই ব্রাউজারে খসড়া রাখা যাচ্ছে না। ইমেইল যাচাইয়ের আগে স্টোরেজ চালু করুন।"
+            : "Browser storage unavailable. Enable it before email verification."
+          : bangla
+            ? "খসড়া এই ডিভাইসে ৭ দিন পর্যন্ত থাকবে। অন্যের ডিভাইস হলে কাজ শেষে খসড়া মুছুন।"
+            : "Draft saved on this device for up to 7 days. Clear it on shared devices."}{" "}
         <button
           className="market-link"
           onClick={() => {
@@ -97,7 +109,7 @@ export default function Builder({
             setPreview(false);
           }}
         >
-          Clear draft
+          {bangla ? "খসড়া মুছুন" : "Clear draft"}
         </button>
       </p>
       {!preview ? (
@@ -110,30 +122,55 @@ export default function Builder({
           }}
         >
           <div className="grid gap-4 sm:grid-cols-2">
-            <label className="market-label">
-              Main trade
-              <select
-                required
-                className="market-input"
-                value={draft.role}
-                onChange={(e) => change({ ...draft, role: e.target.value })}
-              >
-                <option value="">Choose your trade</option>
-                {roles.map((r) => (
-                  <option key={r}>{r}</option>
+            <fieldset className="sm:col-span-2">
+              <legend className="mb-3 font-semibold">
+                {bangla ? "আপনি কী কাজ করেন?" : "What work do you do?"}
+              </legend>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {roles.map((role, i) => (
+                  <label
+                    key={role}
+                    className="flex min-h-14 cursor-pointer items-center gap-2 rounded-xl border p-2 text-sm has-checked:border-[#365b4c] has-checked:bg-[#e1f1e7] focus-within:ring-2"
+                  >
+                    <input
+                      className="sr-only"
+                      type="radio"
+                      required
+                      name="trade"
+                      value={role}
+                      checked={draft.role === role}
+                      onChange={() => change({ ...draft, role })}
+                    />
+                    <span aria-hidden className="text-xl">
+                      {
+                        "🥽 ⚡ 🚰 🧱 🔨 🖌️ 🚚 🧹 🍳 🤝 🔧 ⚙️ 🏭 🌾 📦 🏗️ 🧵 🛎️ 🛡️ 🧰 🛠️ ➕".split(
+                          " ",
+                        )[i]
+                      }
+                    </span>
+                    {label(role)}
+                  </label>
                 ))}
-              </select>
-            </label>
+              </div>
+            </fieldset>
             <label className="market-label">
-              Years of experience
+              {bangla ? "কত বছরের অভিজ্ঞতা আছে? (০–৬০)" : "Years of experience"}
               <input
                 className="market-input"
-                type="number"
-                min="0"
-                max="60"
+                type="text"
+                inputMode="numeric"
+                pattern="[0-9]|[0-5][0-9]|60"
+                maxLength={2}
                 required
                 value={draft.years}
-                onChange={(e) => change({ ...draft, years: e.target.value })}
+                onChange={(e) =>
+                  change({
+                    ...draft,
+                    years: e.target.value.replace(/[০-৯]/g, (d) =>
+                      String(d.charCodeAt(0) - 2534),
+                    ),
+                  })
+                }
               />
             </label>
           </div>
@@ -141,7 +178,11 @@ export default function Builder({
             <fieldset key={field}>
               <legend className="mb-3 font-semibold">
                 {title}
-                {field === "skills" ? " · Choose at least one" : ""}
+                {field === "skills"
+                  ? bangla
+                    ? " · অন্তত একটি বেছে নিন"
+                    : " · Choose at least one"
+                  : ""}
               </legend>
               <div className="flex flex-wrap gap-2">
                 {choices.map((x) => {
@@ -164,7 +205,7 @@ export default function Builder({
                         })
                       }
                     >
-                      {x}
+                      {label(x)}
                     </button>
                   );
                 })}
@@ -175,38 +216,50 @@ export default function Builder({
             disabled={!draft.skills.length}
             className="market-button disabled:opacity-50"
           >
-            Preview portfolio
+            {bangla ? "প্রোফাইল দেখে নিন" : "Preview portfolio"}
           </button>
         </form>
       ) : (
         <>
           <article className="rounded-xl bg-[#eef4f2] p-6">
-            <p className="market-kicker">Portfolio preview</p>
+            <p className="market-kicker">
+              {bangla ? "আপনার প্রোফাইল" : "Portfolio preview"}
+            </p>
             <h2 className="my-3 text-3xl">
-              {draft.role} · {draft.years} years
+              {label(draft.role)} · {bangla ? Number(draft.years).toLocaleString("bn-BD") : draft.years} {bangla ? "বছর" : "years"}
             </h2>
             {groups.map(([field, title]) => (
               <p key={field} className="mb-2">
-                <strong>{title}</strong> {draft[field].join(", ") || "—"}
+                <strong>{title}</strong>{" "}
+                {draft[field].map(label).join(", ") || "—"}
               </p>
             ))}
             <button
               className="market-link mt-3"
               onClick={() => setPreview(false)}
             >
-              Edit draft
+              {bangla ? "খসড়া বদলান" : "Edit draft"}
             </button>
+            {bangla && (
+              <p className="mt-4 text-sm">
+                নিয়োগকর্তারা আপনার বাছাই করা তথ্য ইংরেজিতে দেখবেন।
+              </p>
+            )}
           </article>
           {version ? (
             <form action={publishPortfolio} className="grid gap-4">
-              <p>Publishing as {email}</p>
+              <p>
+                {bangla ? "এই অ্যাকাউন্ট থেকে প্রকাশ করছেন" : "Publishing as"}{" "}
+                {email}
+              </p>
               {existing && (
                 <label>
-                  <input required type="checkbox" /> Replace my existing trade,
-                  experience, skills, preferred jobs, languages and directory
-                  settings.{" "}
+                  <input required type="checkbox" />{" "}
+                  {bangla
+                    ? "আমার আগের পেশা, অভিজ্ঞতা, দক্ষতা, পছন্দের কাজ, ভাষা ও প্রোফাইল দেখানোর সেটিংস বদলে দিন।"
+                    : "Replace my existing trade, experience, skills, preferred jobs, languages and directory settings."}{" "}
                   <Link href="/account/profile" className="market-link">
-                    Review current profile
+                    {bangla ? "বর্তমান প্রোফাইল দেখুন" : "Review current profile"}
                   </Link>
                 </label>
               )}
@@ -220,27 +273,36 @@ export default function Builder({
                     )),
                 )}
               <label>
-                <input type="checkbox" required name="consent" /> Show my skills
-                profile, including any existing summary and destinations, to
-                approved employers. I can withdraw in profile settings.
+                <input type="checkbox" required name="consent" />{" "}
+                {bangla
+                  ? "অনুমোদিত নিয়োগকর্তারা আমার দক্ষতা, আগের কাজের বিবরণ ও পছন্দের গন্তব্য দেখতে পারবেন। প্রোফাইল সেটিংস থেকে এই সম্মতি ফিরিয়ে নিতে পারব।"
+                  : "Show my skills profile, including any existing summary and destinations, to approved employers. I can withdraw in profile settings."}
               </label>
               <label>
-                <input type="checkbox" name="public" /> Also let anyone see my
-                candidate code, years and the labels above. Leaving this
-                unchecked keeps my preview off the public directory.
+                <input type="checkbox" name="public" />{" "}
+                {bangla
+                  ? "সবাই আমার প্রার্থী কোড, অভিজ্ঞতার বছর ও উপরের তথ্য ইংরেজিতে দেখতে পারবেন। টিক না দিলে প্রোফাইল সবার জন্য উন্মুক্ত হবে না।"
+                  : "Also let anyone see my candidate code, years and the labels above. Leaving this unchecked keeps my preview off the public directory."}
               </label>
-              <button className="market-button">Publish portfolio</button>
+              <button className="market-button">
+                {bangla ? "প্রোফাইল প্রকাশ করুন" : "Publish portfolio"}
+              </button>
             </form>
           ) : (
             <form action={emailAccess} className="grid gap-4">
-              <h2 className="text-2xl">Verify your email to publish</h2>
+              <h2 className="text-2xl">
+                {bangla
+                  ? "প্রকাশ করতে ইমেইল যাচাই করুন"
+                  : "Verify your email to publish"}
+              </h2>
               <p>
-                We’ll create a worker account or sign you in. Open the link in
-                this browser, then confirm visibility.
+                {bangla
+                  ? "নতুন কর্মী অ্যাকাউন্ট তৈরি হবে অথবা আগের অ্যাকাউন্টে সাইন ইন হবে। এই ব্রাউজারে ইমেইলের লিংক খুলে কারা প্রোফাইল দেখতে পারবেন তা ঠিক করুন।"
+                  : "We’ll create a worker account or sign you in. Open the link in this browser, then confirm visibility."}
               </p>
               <input type="hidden" name="portfolio" value="yes" />
               <label className="market-label">
-                Full name · private
+                {bangla ? "পুরো নাম · গোপন থাকবে" : "Full name · private"}
                 <input
                   className="market-input"
                   name="full_name"
@@ -250,7 +312,7 @@ export default function Builder({
                 />
               </label>
               <label className="market-label">
-                Email · private
+                {bangla ? "ইমেইল · গোপন থাকবে" : "Email · private"}
                 <input
                   className="market-input"
                   type="email"
@@ -260,24 +322,34 @@ export default function Builder({
                 />
               </label>
               <label>
-                <input required type="checkbox" name="privacy" /> I accept the{" "}
+                <input required type="checkbox" name="privacy" />{" "}
+                {bangla ? "আমি সম্মত আছি —" : "I accept the"}{" "}
                 <Link
                   className="market-link"
-                  href="/marketplace-privacy"
+                  href={
+                    bangla
+                      ? "/marketplace-privacy?lang=bn"
+                      : "/marketplace-privacy"
+                  }
                   target="_blank"
                 >
-                  privacy notice
+                  {bangla ? "গোপনীয়তার নোটিশ" : "privacy notice"}
                 </Link>
                 .
               </label>
               <button disabled={failed} className="market-button">
-                Email me a sign-in link
+                {bangla
+                  ? "ইমেইলে সাইন ইনের লিংক পাঠান"
+                  : "Email me a sign-in link"}
               </button>
               <Link
                 className="market-link"
-                href="/account/login?next=/portfolio"
+                href={
+                  "/account/login?next=/portfolio&lang=" +
+                  (bangla ? "bn" : "en")
+                }
               >
-                Sign in with password
+                {bangla ? "পাসওয়ার্ড দিয়ে সাইন ইন করুন" : "Sign in with password"}
               </Link>
             </form>
           )}

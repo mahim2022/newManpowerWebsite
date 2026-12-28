@@ -1,3 +1,5 @@
+import {workerBangla,workerMessage} from "@/lib/worker-language";
+import WorkerLanguage from "@/components/WorkerLanguage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -12,9 +14,9 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string; setup?: string; sent?:string; resetSent?: string; lang?: string }> }) {
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ type?:string; next?: string; error?: string; setup?: string; sent?:string; resetSent?: string; lang?: string }> }) {
   const params = await searchParams;
-  const bangla = params.lang === "bn";
+  const employer=params.type==="employer"||String(params.next).startsWith("/talent")||String(params.next).startsWith("/employers");const bangla=!employer&&await workerBangla(params.lang,params.type==="worker"||String(params.next).startsWith("/portfolio")===true);
   const next = safeNextPath(params.next, "/account");
   if (isSupabaseConfigured()) {
     const supabase = await createClient();
@@ -24,24 +26,22 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
 
   return (
     <div className="market-surface min-h-[calc(100vh-11rem)] px-5 py-12 sm:px-8 sm:py-16">
-      <section className="market-panel mx-auto max-w-xl p-6 sm:p-10">
+      <section lang={bangla?"bn":"en"} className="market-panel mx-auto max-w-xl p-6 sm:p-10">{!employer&&<WorkerLanguage bangla={bangla}/>}
         <p className="market-kicker">{bangla ? "নিরাপদ অ্যাকাউন্ট প্রবেশ" : "Secure account access"}</p>
         <h1 className="mt-2 text-4xl text-[#0b1f3a]">{bangla ? "আবার স্বাগতম" : "Welcome back"}</h1>
         <p className="market-muted mt-3 leading-6">{bangla ? "আবেদন, চাকরির বিজ্ঞাপন, কর্মী প্রোফাইল বা পরিচয়-অনুরোধ পরিচালনা করতে সাইন ইন করুন।" : "Sign in to manage applications, job listings, your worker profile or introduction requests."}</p>
-        <p className="mt-2"><Link className="market-link text-sm" href={bangla ? "/account/login" : "/account/login?lang=bn"}>{bangla ? "English" : "বাংলা"}</Link></p>
-        {params.error ? <p className="market-status market-status-error mt-5" role="alert">{params.error}</p> : null}
-        {params.setup ? <p className="market-status market-status-warning mt-5">Sign-in is temporarily unavailable. Please try again later.</p> : null}
-        {params.resetSent ? <p className="market-status mt-5" role="status">If that account exists, a password reset link has been sent.</p> : null}
-        {params.sent&&<p role="status">If registered, check your email and open the link in this browser.</p>}
+        {params.error ? <p className="market-status market-status-error mt-5" role="alert">{workerMessage(params.error,bangla)}</p> : null}
+        {params.setup ? <p className="market-status market-status-warning mt-5">{bangla ? "আপাতত সাইন ইন করা যাচ্ছে না। কিছুক্ষণ পর আবার চেষ্টা করুন।" : "Sign-in is temporarily unavailable. Please try again later."}</p> : null}
+        {params.resetSent ? <p className="market-status mt-5" role="status">{bangla ? "অ্যাকাউন্ট থাকলে পাসওয়ার্ড বদলানোর লিংক পাঠানো হয়েছে।" : "If that account exists, a password reset link has been sent."}</p> : null}
+        {params.sent&&<p role="status">{bangla ? "আগে নিবন্ধন করে থাকলে ইমেইল দেখুন এবং এই ব্রাউজারে লিংকটি খুলুন।" : "If registered, check your email and open the link in this browser."}</p>}
         <form action={emailAccess} className="mt-6 grid gap-3">
-          <input type="hidden" name="next" value={next}/>
-          <label className="market-label">Account email<input type="email" name="email" required className="market-input"/></label>
-          <button className="market-button">Email me a sign-in link</button>
+          <input type="hidden" name="type" value={employer?"employer":"worker"}/><input type="hidden" name="lang" value={bangla?"bn":"en"}/><input type="hidden" name="next" value={next}/>
+          <label className="market-label">{bangla ? "অ্যাকাউন্টের ইমেইল" : "Account email"}<input type="email" name="email" required className="market-input"/></label>
+          <button className="market-button">{bangla ? "ইমেইলে সাইন ইনের লিংক পাঠান" : "Email me a sign-in link"}</button>
         </form>
-        <p className="mt-5 text-center">Or use your password</p>
+        <p className="mt-5 text-center">{bangla ? "অথবা পাসওয়ার্ড ব্যবহার করুন" : "Or use your password"}</p>
         <form action={loginAction} className="mt-6 grid gap-4">
-          <input type="hidden" name="next" value={next} />
-          {bangla ? <input type="hidden" name="lang" value="bn" /> : null}
+          <input type="hidden" name="type" value={employer?"employer":"worker"}/><input type="hidden" name="lang" value={bangla?"bn":"en"}/><input type="hidden" name="next" value={next} />
           <label className="market-label">{bangla ? "ইমেইল" : "Email"}
             <input className="market-input" type="email" name="email" autoComplete="email" required maxLength={254} />
           </label>
@@ -53,14 +53,14 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         <details className="mt-5 rounded-lg bg-[#f4f2ec] p-4">
           <summary className="text-sm font-semibold text-[#35495b]">{bangla ? "পাসওয়ার্ড ভুলে গেছেন?" : "Forgot your password?"}</summary>
           <form action={passwordResetAction} className="mt-4 grid gap-3">
-            <label className="market-label">Account email
+            <label className="market-label">{bangla ? "অ্যাকাউন্টের ইমেইল" : "Account email"}
               <input className="market-input" type="email" name="email" required maxLength={254} />
             </label>
-            <button className="market-button" type="submit">Send reset link</button>
+            <button className="market-button" type="submit">{bangla ? "পাসওয়ার্ড বদলানোর লিংক পাঠান" : "Send reset link"}</button>
           </form>
         </details>
-        <p className="mt-6 text-center text-sm text-[#596776]">{bangla ? "অ্যাকাউন্ট নেই?" : "Need an account?"} <Link className="market-link" href={bangla ? "/account/register?type=worker&lang=bn" : "/account/register"}>{bangla ? "এখানে খুলুন" : "Register here"}</Link></p>
-        <p className="mt-5 text-center text-xs text-[#77818a]">Need help? <a className="market-link" href={"mailto:" + BRAND.email}>{BRAND.email}</a></p>
+        <p className="mt-6 text-center text-sm text-[#596776]">{bangla ? "অ্যাকাউন্ট নেই?" : "Need an account?"} <Link className="market-link" href={bangla ? "/account/register?type=worker&lang=bn" : employer?"/account/register?type=employer":"/account/register?lang=en"}>{bangla ? "এখানে খুলুন" : "Register here"}</Link></p>
+        <p className="mt-5 text-center text-xs text-[#77818a]">{bangla ? "সহায়তা দরকার?" : "Need help?"} <a className="market-link" href={"mailto:" + BRAND.email}>{BRAND.email}</a></p>
       </section>
     </div>
   );
