@@ -198,6 +198,7 @@ export async function saveProfileAction(formData: FormData) {
         preferred_destinations: splitList(stringValue(formData, "preferred_destinations", 500)),
         summary: stringValue(formData, "summary", 1500),
         discoverable: wantsDirectory && directoryConsent,
+        public_preview_at: wantsDirectory && directoryConsent && formData.has("public_preview") ? new Date().toISOString() : null,
         consented_at: wantsDirectory && directoryConsent ? new Date().toISOString() : null,
       })
       .eq("user_id", user.id);
@@ -467,4 +468,49 @@ async function requireAccount(nextPath = "/account") {
     redirect("/account/login?next=" + encodeURIComponent(safeNextPath(nextPath)) + "&error=" + encodeURIComponent("Sign in to continue."));
   }
   return { supabase, user: data.user };
+}
+
+export async function emailAccess(form: FormData) {
+  const portfolio = form.get("portfolio") === "yes";
+  const candidate=stringValue(form,"candidate");
+  const employer=!portfolio&&/^BLS-[A-F0-9]{8}$/.test(candidate);
+  const company_name=stringValue(form,"company",160);
+  const company_country=stringValue(form,"country",80);
+  const path = employer?"/account/register?type=employer&candidate="+candidate:portfolio ? "/portfolio" : "/account/login";
+  if(employer&&(!form.has("privacy")||company_name.length<2||company_country.length<2)) fail(path,"Check the company details and privacy consent.");
+  const next = employer?"/talent?q="+candidate:portfolio ? "/portfolio?review=1" : safeNextPath(form.get("next"));
+  const name = stringValue(form,"full_name",160);
+  if (portfolio && (name.length < 2 || !form.has("privacy"))) fail(path,"Enter your name and accept the privacy notice.");
+  const db = await createClient();
+  const {error} = await db.auth.signInWithOtp({
+    email:stringValue(form,"email",254),
+    options:{
+      shouldCreateUser:portfolio||employer,
+      data:employer?{account_type:"employer",company_name,company_country}:portfolio ? {account_type:"worker",full_name:name} : undefined,
+      emailRedirectTo:(await trustedOrigin())+"/auth/callback?next="+encodeURIComponent(next)
+    }
+  });
+  if(error) fail(path,"Email link unavailable. Check the address or try again in a few minutes.");
+  redirect(path+(employer?"&":"?")+"sent=1");
+}
+
+export async function publishPortfolio(form:FormData){
+  const db=await createClient();
+  const {data:{user}}=await db.auth.getUser();
+  if(!user) redirect("/portfolio");
+  const {roles,skills,languages}=await import("@/lib/portfolio");
+  const selected=(field:string,options:string[])=>options.filter(x=>form.getAll(field).includes(x));
+  const role=stringValue(form,"role");
+  const years=Number(form.get("years"));
+  const chosen=selected("skills",skills);
+  if(!roles.includes(role)||!chosen.length||!Number.isInteger(years)||years<0||years>60||!form.has("consent"))
+    fail("/portfolio","Choose a trade, skills and visibility consent.");
+  const now=new Date().toISOString();
+  const {error,data}=await db.from("worker_profiles").update({
+    current_role_title:role,desired_roles:selected("desired",roles),experience_years:years,
+    skills:chosen,languages:selected("languages",languages),discoverable:true,consented_at:now,
+    public_preview_at:form.has("public")?now:null
+  }).eq("user_id",user.id).eq("updated_at",stringValue(form,"version")).select("candidate_code").single();
+  if(error||!data) fail("/portfolio","Could not publish. Check your worker account and review any recent profile changes.");
+  redirect("/portfolio?published="+data.candidate_code);
 }

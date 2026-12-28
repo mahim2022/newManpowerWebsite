@@ -111,6 +111,9 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
                     <input className="market-check h-4 w-4" type="checkbox" name="discoverable" defaultChecked={worker.discoverable} />
                     Include my profile in the opt-in employer directory
                   </label>
+                  <label className="mt-4 block text-sm">
+                    <input type="checkbox" name="public_preview" defaultChecked={!!worker.public_preview_at}/> Also show my candidate code, years and matching standard trade, skill and language labels to anyone. Uncheck to remove the public preview. Use the <a className="market-link" href="/portfolio">portfolio builder</a> to select standard labels.
+                  </label>
                 </div>
                 <button className="market-button sm:col-span-2" type="submit">Save worker profile</button>
               </form>

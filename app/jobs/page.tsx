@@ -116,12 +116,12 @@ export async function JobsListing({ searchParams, language = "en", fixedCountry 
         createAccount: "Create worker account →",
         current: "current vacancies",
         newest: "Showing newest listings first",
-        workerJoin: "Join as a worker",
+        workerJoin: "Create my portfolio",
         howApply: "How applications work →",
         emptyTitle: "No matching live vacancies yet",
         emptyBody: "We only display openings that an employer has actually published and that have not passed their closing date. Check back later, or create a worker account so you can apply when a suitable role appears.",
         safety: "This job board does not guarantee recruitment, a work permit or immigration approval. Never pay money based only on a public listing. Contact Bangladesh Labour Supply to verify a vacancy before sharing personal documents.",
-        workerAccount: "Join as a worker",
+        workerAccount: "Create my portfolio",
       };
   return (
     <div className="market-surface" lang={language}>
@@ -210,7 +210,7 @@ export async function JobsListing({ searchParams, language = "en", fixedCountry 
                 <h3 className="mt-4 text-2xl text-[#0b1f3a]">{copy.emptyTitle}</h3>
                 <p className="market-muted mt-2 max-w-2xl leading-7">{copy.emptyBody}</p>
                 <div className="mt-5 flex flex-wrap gap-3">
-                  <Link className="market-button" href={bangla ? "/account/register?type=worker&lang=bn" : "/account/register?type=worker"}>{copy.workerJoin}</Link>
+                  <Link className="market-button" href={bangla ? "/account/register?type=worker&lang=bn" : "/portfolio"}>{copy.workerJoin}</Link>
                   <Link className="market-link inline-flex min-h-12 items-center" href="/process">{copy.howApply}</Link>
                 </div>
               </div>

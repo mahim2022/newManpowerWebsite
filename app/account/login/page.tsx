@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { BRAND } from "@/lib/constants";
-import { loginAction, passwordResetAction } from "@/app/marketplace/actions";
+import { emailAccess, loginAction, passwordResetAction } from "@/app/marketplace/actions";
 import { safeNextPath } from "@/lib/marketplace";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string; setup?: string; resetSent?: string; lang?: string }> }) {
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string; setup?: string; sent?:string; resetSent?: string; lang?: string }> }) {
   const params = await searchParams;
   const bangla = params.lang === "bn";
   const next = safeNextPath(params.next, "/account");
@@ -32,6 +32,13 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         {params.error ? <p className="market-status market-status-error mt-5" role="alert">{params.error}</p> : null}
         {params.setup ? <p className="market-status market-status-warning mt-5">Sign-in is temporarily unavailable. Please try again later.</p> : null}
         {params.resetSent ? <p className="market-status mt-5" role="status">If that account exists, a password reset link has been sent.</p> : null}
+        {params.sent&&<p role="status">If registered, check your email and open the link in this browser.</p>}
+        <form action={emailAccess} className="mt-6 grid gap-3">
+          <input type="hidden" name="next" value={next}/>
+          <label className="market-label">Account email<input type="email" name="email" required className="market-input"/></label>
+          <button className="market-button">Email me a sign-in link</button>
+        </form>
+        <p className="mt-5 text-center">Or use your password</p>
         <form action={loginAction} className="mt-6 grid gap-4">
           <input type="hidden" name="next" value={next} />
           {bangla ? <input type="hidden" name="lang" value="bn" /> : null}

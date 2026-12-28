@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { BRAND } from "@/lib/constants";
-import { registerAction, resendConfirmation } from "@/app/marketplace/actions";
+import { emailAccess, registerAction, resendConfirmation } from "@/app/marketplace/actions";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 import { POPULAR_JOB_COUNTRIES } from "@/lib/countries";
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function RegisterPage({ searchParams }: { searchParams: Promise<{ type?: string; error?: string; checkEmail?: string; lang?: string; resent?: string }> }) {
+export default async function RegisterPage({ searchParams }: { searchParams: Promise<{ candidate?:string; sent?:string; type?: string; error?: string; checkEmail?: string; lang?: string; resent?: string }> }) {
   const params = await searchParams;
   const type = params.type === "employer" ? "employer" : "worker";
   const bangla = params.lang === "bn" && type === "worker";
@@ -23,6 +23,23 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
     if (data.user) redirect("/account");
   }
 
+  if(type==="employer"&&params.candidate&&/^BLS-[A-F0-9]{8}$/.test(params.candidate)) return (
+    <section className="market-panel mx-auto my-12 max-w-xl p-7">
+      <p className="market-kicker">Employer verification</p>
+      <h1 className="my-4 text-3xl">Request an introduction to {params.candidate}</h1>
+      <p>Verify your email, complete your company details and post an open vacancy. After approval, return to this candidate to submit your request.</p>
+      {params.sent&&<p role="status" className="my-4 font-semibold">Check your email and open the link in this browser.</p>}
+      {params.error&&<p role="alert">{params.error}</p>}
+      <form action={emailAccess} className="mt-6 grid gap-4">
+        <input type="hidden" name="candidate" value={params.candidate}/>
+        <label className="market-label">Company name<input className="market-input" name="company" minLength={2} required/></label>
+        <label className="market-label">Business country<input className="market-input" name="country" minLength={2} required/></label>
+        <label className="market-label">Work email<input className="market-input" type="email" name="email" required/></label>
+        <label><input type="checkbox" name="privacy" required/> I agree to the <Link className="market-link" href="/marketplace-privacy" target="_blank">privacy notice</Link>.</label>
+        <button className="market-button">Email me a sign-in link</button>
+        <Link className="market-link" href={"/account/login?next="+encodeURIComponent("/talent?q="+params.candidate)}>Already registered? Sign in</Link>
+      </form>
+    </section>);
   if (params.checkEmail === "1") return (
     <div className="market-surface min-h-[65vh] px-5 py-16">
       <section className="market-panel mx-auto max-w-lg p-8" lang={bangla ? "bn" : "en"}>

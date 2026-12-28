@@ -31,12 +31,14 @@ export default function Home() {
             <p className="eyebrow text-[#D8BC77]">For employers</p>
             <h3 className="mt-4 font-serif text-2xl leading-snug text-white sm:text-3xl">Hiring for a role anywhere in the world?</h3>
             <p className="mt-3 max-w-lg text-sm leading-7 text-white/75">Create an employer account and post the destination, duties, pay, and requirements. Your vacancy appears on the job board as soon as you publish it.</p>
+            <Link href="/talent" className="mt-5 rounded-md bg-white px-5 py-3 font-semibold text-[#0B1F3A]">Browse workers →</Link>
             <Link href="/account/register?type=employer" className="mt-6 inline-flex min-h-11 items-center rounded-md bg-[#E2CB91] px-5 text-sm font-semibold text-[#0B1F3A] transition-colors hover:bg-[#F0DCA8]">Post a vacancy <span aria-hidden="true" className="ml-3">→</span></Link>
           </article>
           <article className="flex flex-col items-start rounded-xl border border-[#0B1F3A]/12 bg-[#F4F2EB] p-7 sm:p-9">
             <p className="eyebrow text-[#8A6420]">For workers</p>
             <h3 className="mt-4 font-serif text-2xl leading-snug text-[#0B1F3A] sm:text-3xl">Looking for work abroad?</h3>
             <p className="mt-3 max-w-lg text-sm leading-7 text-neutral-600">Search current vacancies by role, category, location, and destination. Create a worker account to apply; your phone number and CV stay private from employers.</p>
+            <Link href="/portfolio" className="mt-5 rounded-md bg-[#0B1F3A] px-5 py-3 font-semibold text-white">Create my portfolio →</Link>
             <Link href="/jobs" className="text-link mt-6 inline-flex min-h-11 items-center">Search current jobs <span aria-hidden="true" className="ml-3">→</span></Link>
           </article>
         </div>
