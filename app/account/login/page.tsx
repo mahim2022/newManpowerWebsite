@@ -1,3 +1,4 @@
+import GoogleAccess from "@/components/GoogleAccess";
 import {workerBangla,workerMessage} from "@/lib/worker-language";
 import WorkerLanguage from "@/components/WorkerLanguage";
 import type { Metadata } from "next";
@@ -34,7 +35,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         {params.setup ? <p className="market-status market-status-warning mt-5">{bangla ? "আপাতত সাইন ইন করা যাচ্ছে না। কিছুক্ষণ পর আবার চেষ্টা করুন।" : "Sign-in is temporarily unavailable. Please try again later."}</p> : null}
         {params.resetSent ? <p className="market-status mt-5" role="status">{bangla ? "অ্যাকাউন্ট থাকলে পাসওয়ার্ড বদলানোর লিংক পাঠানো হয়েছে।" : "If that account exists, a password reset link has been sent."}</p> : null}
         {params.sent&&<p role="status">{bangla ? "আগে নিবন্ধন করে থাকলে ইমেইল দেখুন এবং এই ব্রাউজারে লিংকটি খুলুন।" : "If registered, check your email and open the link in this browser."}</p>}
-        <form action={emailAccess} className="mt-6 grid gap-3">
+        <GoogleAccess bangla={bangla} type={employer?"employer":"worker"} next={next}/><form action={emailAccess} className="mt-6 grid gap-3">
           <input type="hidden" name="type" value={employer?"employer":"worker"}/><input type="hidden" name="lang" value={bangla?"bn":"en"}/><input type="hidden" name="next" value={next}/>
           <label className="market-label">{bangla ? "অ্যাকাউন্টের ইমেইল" : "Account email"}<input type="email" name="email" required className="market-input"/></label>
           <button className="market-button">{bangla ? "ইমেইলে সাইন ইনের লিংক পাঠান" : "Email me a sign-in link"}</button>

@@ -100,7 +100,7 @@ export default async function AccountHome({ searchParams }: { searchParams: Prom
 
           {!worker && !employer && !admin ? (
             <article className="market-panel p-6">
-              <h2 className="text-2xl text-[#0b1f3a]">Finish setting up your account</h2>
+              <h2 className="text-2xl text-[#0b1f3a]">Finish setting up your account</h2>{user.identities?.some(identity=>identity.provider==="google")&&<Link className="market-button" href="/account/finish">Continue with Google</Link>}
               <p className="market-muted mt-2 text-sm leading-6">We couldn&apos;t find a worker or employer profile for this sign-in. Contact our team at {BRAND.email} so we can help.</p>
             </article>
           ) : null}

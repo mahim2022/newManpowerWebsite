@@ -1,3 +1,4 @@
+import GoogleAccess from "@/components/GoogleAccess";
 import {workerBangla,workerMessage} from "@/lib/worker-language";
 import WorkerLanguage from "@/components/WorkerLanguage";
 import type { Metadata } from "next";
@@ -32,7 +33,7 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
       <p>Verify your email, complete your company details and post an open vacancy. After approval, return to this candidate to submit your request.</p>
       {params.sent&&<p role="status" className="my-4 font-semibold">Check your email and open the link in this browser.</p>}
       {params.error&&<p role="alert">{workerMessage(params.error,bangla)}</p>}
-      <form action={emailAccess} className="mt-6 grid gap-4">
+      <GoogleAccess type="employer" next={"/talent?q="+params.candidate}/><form action={emailAccess} className="mt-6 grid gap-4">
         <input type="hidden" name="candidate" value={params.candidate}/>
         <label className="market-label">Company name<input className="market-input" name="company" minLength={2} required/></label>
         <label className="market-label">Business country<input className="market-input" name="country" minLength={2} required/></label>
@@ -85,7 +86,7 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
           {params.error ? <p className="market-status market-status-error mt-5" role="alert">{workerMessage(params.error,bangla)}</p> : null}
           {!isSupabaseConfigured() ? <p className="market-status market-status-warning mt-5">Account setup is not connected in this environment yet.</p> : null}
 
-          <form action={registerAction} className="mt-6 grid gap-4">
+          <GoogleAccess type={type} bangla={bangla}/><form action={registerAction} className="mt-6 grid gap-4">
             <input type="hidden" name="account_type" value={type} />
             {bangla ? <input type="hidden" name="lang" value="bn" /> : null}
             {type === "worker" ? (

@@ -521,3 +521,32 @@ export async function publishPortfolio(form:FormData){
   if(error||!data) fail("/portfolio","Could not publish. Check your worker account and review any recent profile changes.");
   redirect("/portfolio?published="+data.candidate_code);
 }
+
+function googleContext(form:FormData){
+ const type=form.get("type")==="employer"?"employer":"worker";
+ const next=safeNextPath(form.get("next"));
+ return new URLSearchParams({type,next,lang:form.get("lang")==="bn"?"bn":"en"});
+}
+
+export async function googleAccess(form: FormData){
+ const db=await createClient();
+ const context=googleContext(form);
+ const finish="/account/finish?"+context;
+ const {data,error}=await db.auth.signInWithOAuth({provider:"google",options:{
+   redirectTo:(await trustedOrigin())+"/auth/callback?next="+encodeURIComponent(finish),
+   scopes:"openid email profile"
+ }});
+ if(error||!data.url)fail("/account/login?"+context,"Google sign-in unavailable. Try email.");
+ redirect(data.url);
+}
+
+export async function finishGoogle(form:FormData){
+ const db=await createClient();
+ const context=googleContext(form);
+ const {error}=await db.rpc("finish_google_profile",{
+    kind:context.get("type"),display_name:stringValue(form,"display_name",160),
+    business_country:stringValue(form,"country",80),accepted:form.has("privacy")
+ });
+ if(error)fail("/account/finish?"+context,"Check your details.");
+ redirect(context.get("next")||"/account");
+}

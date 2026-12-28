@@ -13,6 +13,7 @@ const blank = {
   desired: [] as string[],
 };
 export default function Builder({
+  google,
   bangla,
   email,
   version,
@@ -20,6 +21,7 @@ export default function Builder({
   review,
   published,
 }: {
+  google: React.ReactNode;
   bangla: boolean;
   email?: string;
   version?: string;
@@ -226,7 +228,11 @@ export default function Builder({
               {bangla ? "আপনার প্রোফাইল" : "Portfolio preview"}
             </p>
             <h2 className="my-3 text-3xl">
-              {label(draft.role)} · {bangla ? Number(draft.years).toLocaleString("bn-BD") : draft.years} {bangla ? "বছর" : "years"}
+              {label(draft.role)} ·{" "}
+              {bangla
+                ? Number(draft.years).toLocaleString("bn-BD")
+                : draft.years}{" "}
+              {bangla ? "বছর" : "years"}
             </h2>
             {groups.map(([field, title]) => (
               <p key={field} className="mb-2">
@@ -289,69 +295,74 @@ export default function Builder({
               </button>
             </form>
           ) : (
-            <form action={emailAccess} className="grid gap-4">
-              <h2 className="text-2xl">
-                {bangla
-                  ? "প্রকাশ করতে ইমেইল যাচাই করুন"
-                  : "Verify your email to publish"}
-              </h2>
-              <p>
-                {bangla
-                  ? "নতুন কর্মী অ্যাকাউন্ট তৈরি হবে অথবা আগের অ্যাকাউন্টে সাইন ইন হবে। এই ব্রাউজারে ইমেইলের লিংক খুলে কারা প্রোফাইল দেখতে পারবেন তা ঠিক করুন।"
-                  : "We’ll create a worker account or sign you in. Open the link in this browser, then confirm visibility."}
-              </p>
-              <input type="hidden" name="portfolio" value="yes" />
-              <label className="market-label">
-                {bangla ? "পুরো নাম · গোপন থাকবে" : "Full name · private"}
-                <input
-                  className="market-input"
-                  name="full_name"
-                  required
-                  minLength={2}
-                  autoComplete="name"
-                />
-              </label>
-              <label className="market-label">
-                {bangla ? "ইমেইল · গোপন থাকবে" : "Email · private"}
-                <input
-                  className="market-input"
-                  type="email"
-                  name="email"
-                  required
-                  autoComplete="email"
-                />
-              </label>
-              <label>
-                <input required type="checkbox" name="privacy" />{" "}
-                {bangla ? "আমি সম্মত আছি —" : "I accept the"}{" "}
+            <>
+              {google}
+              <form action={emailAccess} className="grid gap-4">
+                <h2 className="text-2xl">
+                  {bangla
+                    ? "প্রকাশ করতে ইমেইল যাচাই করুন"
+                    : "Verify your email to publish"}
+                </h2>
+                <p>
+                  {bangla
+                    ? "নতুন কর্মী অ্যাকাউন্ট তৈরি হবে অথবা আগের অ্যাকাউন্টে সাইন ইন হবে। এই ব্রাউজারে ইমেইলের লিংক খুলে কারা প্রোফাইল দেখতে পারবেন তা ঠিক করুন।"
+                    : "We’ll create a worker account or sign you in. Open the link in this browser, then confirm visibility."}
+                </p>
+                <input type="hidden" name="portfolio" value="yes" />
+                <label className="market-label">
+                  {bangla ? "পুরো নাম · গোপন থাকবে" : "Full name · private"}
+                  <input
+                    className="market-input"
+                    name="full_name"
+                    required
+                    minLength={2}
+                    autoComplete="name"
+                  />
+                </label>
+                <label className="market-label">
+                  {bangla ? "ইমেইল · গোপন থাকবে" : "Email · private"}
+                  <input
+                    className="market-input"
+                    type="email"
+                    name="email"
+                    required
+                    autoComplete="email"
+                  />
+                </label>
+                <label>
+                  <input required type="checkbox" name="privacy" />{" "}
+                  {bangla ? "আমি সম্মত আছি —" : "I accept the"}{" "}
+                  <Link
+                    className="market-link"
+                    href={
+                      bangla
+                        ? "/marketplace-privacy?lang=bn"
+                        : "/marketplace-privacy"
+                    }
+                    target="_blank"
+                  >
+                    {bangla ? "গোপনীয়তার নোটিশ" : "privacy notice"}
+                  </Link>
+                  .
+                </label>
+                <button disabled={failed} className="market-button">
+                  {bangla
+                    ? "ইমেইলে সাইন ইনের লিংক পাঠান"
+                    : "Email me a sign-in link"}
+                </button>
                 <Link
                   className="market-link"
                   href={
-                    bangla
-                      ? "/marketplace-privacy?lang=bn"
-                      : "/marketplace-privacy"
+                    "/account/login?next=/portfolio&lang=" +
+                    (bangla ? "bn" : "en")
                   }
-                  target="_blank"
                 >
-                  {bangla ? "গোপনীয়তার নোটিশ" : "privacy notice"}
+                  {bangla
+                    ? "পাসওয়ার্ড দিয়ে সাইন ইন করুন"
+                    : "Sign in with password"}
                 </Link>
-                .
-              </label>
-              <button disabled={failed} className="market-button">
-                {bangla
-                  ? "ইমেইলে সাইন ইনের লিংক পাঠান"
-                  : "Email me a sign-in link"}
-              </button>
-              <Link
-                className="market-link"
-                href={
-                  "/account/login?next=/portfolio&lang=" +
-                  (bangla ? "bn" : "en")
-                }
-              >
-                {bangla ? "পাসওয়ার্ড দিয়ে সাইন ইন করুন" : "Sign in with password"}
-              </Link>
-            </form>
+              </form>
+            </>
           )}
         </>
       )}

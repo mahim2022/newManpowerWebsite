@@ -1,3 +1,4 @@
+import GoogleAccess from "@/components/GoogleAccess";
 import { workerBangla, workerMessage } from "@/lib/worker-language";
 import WorkerLanguage from "@/components/WorkerLanguage";
 import { createClient } from "@/lib/supabase/server";
@@ -59,6 +60,11 @@ export default async function Portfolio({
           </p>
         ) : (
           <Builder
+            google={
+              !user ? (
+                <GoogleAccess bangla={bangla} next="/portfolio?review=1" />
+              ) : null
+            }
             bangla={bangla}
             email={user?.email}
             version={profile?.updated_at}
