@@ -39,6 +39,8 @@ const ENGLISH_ROUTES = [
 
 // Record substantial page revisions only. Translations have their own update dates.
 const lastMajorRevision: Record<string, string> = {
+  "/news": "2026-12-28",
+  "/news/jordan-boesl-garment-interviews-january-2027": "2026-12-28",
   "/hire": "2026-12-26",
   "/malaysia/required-documents": "2026-12-26",
   "/malaysia": "2026-12-15",

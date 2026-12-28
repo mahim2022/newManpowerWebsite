@@ -1,6 +1,14 @@
 // Add each published story here so the news listing and sitemap stay in sync.
 export const recruitmentNews = [
   {
+    path: "/news/jordan-boesl-garment-interviews-january-2027",
+    title: "BOESL lists January interviews for 500 garment machine operators in Jordan",
+    published: "2026-12-28",
+    dateLabel: "28 December 2026",
+    summary: "Jerash lists five interview dates for experienced women in Dhaka. A separate Galaxy notice lists 125 positions with a conflicting interview year.",
+    guide: { href: "/hire", label: "Prepare an employer hiring brief" },
+  },
+  {
     path: "/news/malaysia-esd-expatriate-projections-2027",
     title: "Malaysia ESD projections for 2027",
     published: "2026-12-16",
