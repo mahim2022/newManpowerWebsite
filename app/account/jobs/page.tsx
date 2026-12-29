@@ -27,7 +27,7 @@ export default async function EmployerJobsPage({ searchParams }: { searchParams:
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="market-kicker">Employer workspace</p>
-            <h1 className="mt-2 text-4xl text-[#0b1f3a]">Your job listings</h1>
+            <h1 className="mt-2 text-4xl text-[#0b1f3a]">Your job listings</h1><a className="market-button my-4" href="/verification">Drafts, documents and review status →</a>
           </div>
           <Link className="market-button" href="/employers/post-job">Post a vacancy +</Link>
         </div>
@@ -50,11 +50,11 @@ export default async function EmployerJobsPage({ searchParams }: { searchParams:
                   </div>
                   <div className="flex shrink-0 flex-wrap items-center gap-3">
                     <Link className="market-link inline-flex min-h-10 items-center text-sm" href="/employers/applications">Applications →</Link>
-                    <form action={setOwnJobStatusAction}>
+                    {job.status==="open"&&(<form action={setOwnJobStatusAction}>
                       <input type="hidden" name="job_id" value={job.id} />
-                      <input type="hidden" name="status" value={job.status === "open" ? "closed" : "open"} />
+                      <input type="hidden" name="status" value="closed" />
                       <button className="min-h-10 rounded-md border border-[#0b1f3a]/20 px-4 text-sm font-semibold text-[#31485a] hover:bg-[#f3f1eb]" type="submit" disabled={expired}>{job.status === "open" ? "Close vacancy" : "Reopen vacancy"}</button>
-                    </form>
+                    </form>)}
                   </div>
                 </article>
               );
@@ -63,7 +63,7 @@ export default async function EmployerJobsPage({ searchParams }: { searchParams:
         ) : (
           <div className="market-panel mt-6 p-7">
             <h2 className="text-2xl text-[#0b1f3a]">No vacancies posted yet</h2>
-            <p className="market-muted mt-2 leading-6">Create your first international job listing. It will publish immediately and can be closed from this dashboard.</p>
+            <p className="market-muted mt-2 leading-6">Create your first international job listing. Attach supporting documents and submit it for review.</p>
             <Link className="market-button mt-5" href="/employers/post-job">Post your first vacancy <span aria-hidden="true">→</span></Link>
           </div>
         )}

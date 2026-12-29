@@ -30,7 +30,7 @@ export default function Home() {
           <article className="flex flex-col items-start rounded-xl bg-[#0B1F3A] p-7 text-white sm:p-9">
             <p className="eyebrow text-[#D8BC77]">For employers</p>
             <h3 className="mt-4 font-serif text-2xl leading-snug text-white sm:text-3xl">Hiring for a role anywhere in the world?</h3>
-            <p className="mt-3 max-w-lg text-sm leading-7 text-white/75">Create an employer account and post the destination, duties, pay, and requirements. Your vacancy appears on the job board as soon as you publish it.</p>
+            <p className="mt-3 max-w-lg text-sm leading-7 text-white/75">Create an employer account and post the destination, duties, pay, and requirements. Your vacancy appears on the job board after verification.</p>
             <Link href="/talent" className="mt-5 rounded-md bg-white px-5 py-3 font-semibold text-[#0B1F3A]">Browse workers →</Link>
             <Link href="/account/register?type=employer" className="mt-6 inline-flex min-h-11 items-center rounded-md bg-[#E2CB91] px-5 text-sm font-semibold text-[#0B1F3A] transition-colors hover:bg-[#F0DCA8]">Post a vacancy <span aria-hidden="true" className="ml-3">→</span></Link>
           </article>

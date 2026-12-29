@@ -1,3 +1,4 @@
+import EmployerTerms,{version} from "@/components/EmployerTerms";
 import type { Metadata } from "next";
 
 import { redirect } from "next/navigation";
@@ -24,6 +25,7 @@ export default async function TalentPage({ searchParams }: { searchParams: Promi
     supabase.from("employers").select("company_name").eq("user_id", user.id).maybeSingle(),
     supabase.from("employer_reviews").select("status,review_note").eq("user_id", user.id).maybeSingle(),
   ]);
+  if(employer&&!(await supabase.from("employer_terms").select("version").eq("owner_id",user.id).eq("version",version).maybeSingle()).data)return <EmployerTerms candidate={q}/>;
   if(!employer||review?.status!=="approved")return <PublicDirectory q={q} years={years} signedIn employer={!!employer}/>;
   const { data: jobs } = await supabase.from("jobs").select("id,title").eq("employer_id", user.id).eq("status", "open").gt("expires_at", new Date().toISOString()).order("created_at", { ascending: false });
 

@@ -203,7 +203,7 @@ export async function JobDetailView({
                 <p className="mt-3 text-sm leading-6 text-[#4c5a66]">{supportText}</p>
               </section>
             </div>
-            <aside className="grid content-start gap-4">
+            <aside className="grid content-start gap-4"><section className="rounded-xl bg-amber-50 p-5 text-amber-950"><strong>{bangla?"চাকরি পেতে কখনো নিয়োগকর্তাকে অগ্রিম টাকা দেবেন না। কেউ টাকা চাইলে সঙ্গে সঙ্গে জানান।":"Never pay an employer in advance to secure a job. Report payment requests immediately."}</strong><a className="market-link mt-3 block" href="#report-payment">{bangla?"সন্দেহজনক কার্যকলাপ জানান":"Report suspicious activity"}</a></section>
               <div className="rounded-lg border border-[#0b1f3a]/10 bg-white p-5">
                 <p className="market-kicker">{copy.details}</p>
                 <dl className="mt-3 grid gap-3 text-sm">
@@ -238,7 +238,7 @@ export async function JobDetailView({
                   </>
                 )}
               </div>
-              <details className="rounded-lg border border-[#0b1f3a]/10 bg-white p-4">
+              <details open id="report-payment" className="rounded-lg border border-[#0b1f3a]/10 bg-white p-4">
                 <summary className="text-sm font-semibold text-[#32485a]">{copy.report}</summary>
                 <form action={reportJobAction} className="mt-4 grid gap-3">
                   <input type="hidden" name="job_id" value={job.id} />

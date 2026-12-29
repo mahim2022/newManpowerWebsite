@@ -40,7 +40,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     <div className="market-surface min-h-[60vh] px-5 py-10 sm:px-8 sm:py-14">
       <div className="mx-auto max-w-7xl">
         <p className="market-kicker">Restricted team access</p>
-        <h1 className="mt-2 text-4xl text-[#0b1f3a]">Marketplace administration</h1>
+        <h1 className="mt-2 text-4xl text-[#0b1f3a]">Marketplace administration</h1><a className="market-button my-4" href="/admin/verification">Recruitment verification centre →</a>
         <p className="market-muted mt-2">Signed in as {user.email}. This dashboard can access private worker data for recruitment coordination.</p>
         {params.updated ? <p className="market-status mt-5">Your update has been saved.</p> : null}
         {params.error ? <p className="market-status market-status-error mt-5" role="alert">{params.error}</p> : null}
@@ -111,10 +111,10 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                       <td><Link className="market-link" href={"/jobs/" + job.slug}>{job.title}</Link></td>
                       <td>{job.employer_name}</td><td>{job.location}, {job.country}</td><td className="capitalize">{job.status}</td><td>{humanDate(job.expires_at)}</td>
                       <td>
-                        <form action={setAdminJobStatusAction} className="flex gap-2">
-                          <input type="hidden" name="job_id" value={job.id} /><input type="hidden" name="status" value={job.status === "open" ? "closed" : "open"} />
+                        {job.status==="open"&&(<form action={setAdminJobStatusAction} className="flex gap-2">
+                          <input type="hidden" name="job_id" value={job.id} /><input type="hidden" name="status" value="closed" />
                           <button className="rounded border border-[#0b1f3a]/20 px-3 py-1.5 text-xs font-semibold" type="submit">{job.status === "open" ? "Close" : "Reopen"}</button>
-                        </form>
+                        </form>)}
                       </td>
                     </tr>
                   ))}

@@ -14,7 +14,7 @@ export default async function MarketplacePrivacyPage({searchParams}:{searchParam
  <p>আপনার সম্মতিতে অনুমোদিত নিয়োগকর্তারা পেশা, অভিজ্ঞতা, দক্ষতা, ভাষা, গন্তব্য ও কাজের বিবরণ দেখতে পারবেন। চাকরিতে আবেদন করলে সংশ্লিষ্ট নিয়োগকর্তা আপনার দক্ষতার প্রোফাইল ও আবেদনের বার্তা দেখবেন। এতে যোগাযোগের তথ্য লিখবেন না।</p>
  <p>আলাদা অনুমতি দিলে সবাই প্রার্থী কোড, অভিজ্ঞতার বছর এবং তালিকাভুক্ত পেশা, দক্ষতা ও ভাষা দেখতে পারবেন। প্রোফাইল সেটিংসে তথ্য বদলাতে ও অনুমতি ফিরিয়ে নিতে পারবেন। পরিচয়ের অনুরোধ গ্রহণ বা প্রত্যাখ্যান করা আপনার সিদ্ধান্ত। সম্মতি পেলে আমাদের দল যোগাযোগের ব্যবস্থা করবে।</p>
  <p>সিভি ব্যক্তিগতভাবে রাখা হয়। শুধু অনুমোদিত প্রশাসকরা নিয়োগের কাজে এটি দেখতে পারেন। আপনি সিভি মুছতে পারেন। পাসপোর্ট, জাতীয় পরিচয়পত্র বা ব্যাংকের নথি দেবেন না।</p>
- <p>প্রতিষ্ঠানের তথ্য যাচাই ও অ্যাকাউন্ট পরিচালনায় ব্যবহৃত হয়। চালু বিজ্ঞাপনে প্রতিষ্ঠানের নাম, পদ, কর্মস্থল, বেতন, দায়িত্ব, যোগ্যতা, সুবিধা ও শেষ তারিখ প্রকাশিত হয়। সঠিক তথ্য দেওয়ার দায় নিয়োগকর্তার।</p>
+ <p>নিয়োগের প্রমাণপত্র শুধু সংশ্লিষ্ট নিয়োগকর্তা ও অনুমোদিত পর্যালোচকরা দেখতে পারেন। আমরা সম্মতির তারিখ, নীতির সংস্করণ ও যাচাইয়ের সিদ্ধান্ত সংরক্ষণ করি। প্রতিষ্ঠানের তথ্য যাচাই ও অ্যাকাউন্ট পরিচালনায় ব্যবহৃত হয়। চালু বিজ্ঞাপনে প্রতিষ্ঠানের নাম, পদ, কর্মস্থল, বেতন, দায়িত্ব, যোগ্যতা, সুবিধা ও শেষ তারিখ প্রকাশিত হয়। সঠিক তথ্য দেওয়ার দায় নিয়োগকর্তার।</p>
  <p>সেবা পরিচালনা ও সমস্যা সমাধানের জন্য প্রয়োজনীয় রেকর্ড রাখা হয়। তথ্য সংশোধন বা অ্যাকাউন্ট বন্ধ করতে লিখুন <a className="market-link" href={"mailto:"+BRAND.email}>{BRAND.email}</a>।</p>
  <a className="market-link" href="/marketplace-privacy">English</a></article>;
 
@@ -34,7 +34,7 @@ export default async function MarketplacePrivacyPage({searchParams}:{searchParam
         </section>
         <section className="mt-7">
           <h2 className="text-2xl text-[#0b1f3a]">Employer information and job posts</h2>
-          <p className="market-muted mt-2 leading-7">Employer company information is used to operate the account and review business access. Job title, employer name, work location, role description, pay information provided by the employer, requirements, benefits and closing date are public when a vacancy is open. Employers are responsible for publishing accurate job terms.</p>
+          <p className="market-muted mt-2 leading-7">Supporting documents are private to the employer account and authorised reviewers. We record the version and date of employer acknowledgements and keep review decisions for recruitment oversight. Employer company information is used to operate the account and review business access. Job title, employer name, work location, role description, pay information provided by the employer, requirements, benefits and closing date are public when a vacancy is open. Employers are responsible for publishing accurate job terms.</p>
         </section>
         <section className="mt-7">
           <h2 className="text-2xl text-[#0b1f3a]">Introductions and consent</h2>

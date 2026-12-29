@@ -1,3 +1,5 @@
+import EmployerTerms,{version} from "@/components/EmployerTerms";
+import {updateWorkerConsentAction} from "@/app/marketplace/actions";
 import {workerBangla} from "@/lib/worker-language";
 import WorkerLanguage from "@/components/WorkerLanguage";
 import {workerLabel} from "@/lib/portfolio";
@@ -12,7 +14,7 @@ import { logoutAction } from "@/app/marketplace/actions";
 
 export const metadata: Metadata = { title: "My Marketplace Account", robots: { index: false, follow: false } };
 
-export default async function AccountHome({ searchParams }: { searchParams: Promise<{ lang?:string;welcome?: string; passwordUpdated?: string }> }) {
+export default async function AccountHome({ searchParams }: { searchParams: Promise<{ lang?:string;error?:string;welcome?: string; passwordUpdated?: string }> }) {
   if (!isSupabaseConfigured()) redirect("/account/login?setup=1");
   const params = await searchParams;
   const { supabase, user } = await requireMarketplaceUser("/account");
@@ -24,12 +26,14 @@ export default async function AccountHome({ searchParams }: { searchParams: Prom
       supabase.from("worker_private_profiles").select("full_name").eq("user_id", user.id).maybeSingle(),
       supabase.from("applications").select("id,status").eq("candidate_id", user.id),
       supabase.from("jobs").select("id,status").eq("employer_id", user.id),
-      supabase.from("introduction_requests").select("id,worker_consent,team_status").or("employer_id.eq." + user.id + ",candidate_id.eq." + user.id),
+      supabase.from("introduction_requests").select("id,candidate_id,worker_consent,team_status,message").or("employer_id.eq." + user.id + ",candidate_id.eq." + user.id),
     ]);
   const bangla=!!worker&&!employer&&await workerBangla(params.lang);
  const admin = isMarketplaceAdmin(user.email);
 
-  return (
+  const pending=introductions?.filter(x=>x.candidate_id===user.id&&x.worker_consent===null&&x.team_status==="awaiting_worker")||[];
+ const terms=employer?(await supabase.from("employer_terms").select("version").eq("owner_id",user.id).eq("version",version).maybeSingle()).data:null;
+ return (
     <div lang={bangla?"bn":"en"} className="market-surface min-h-[60vh] px-5 py-10 sm:px-8 sm:py-14">
       <div className="mx-auto max-w-7xl">
         {worker&&!employer&&<WorkerLanguage bangla={bangla}/>}<header className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
@@ -43,7 +47,10 @@ export default async function AccountHome({ searchParams }: { searchParams: Prom
         {params.welcome ? <p className="market-status mt-5">{bangla ? "অ্যাকাউন্ট তৈরি হয়েছে। আপনার তথ্য পূরণ করুন।" : "Your account is ready. Complete your details to get started."}</p> : null}
         {params.passwordUpdated ? <p className="market-status mt-5">{bangla ? "পাসওয়ার্ড বদলানো হয়েছে।" : "Your password has been updated."}</p> : null}
 
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        {employer&&params.error&&<p role="alert">{params.error}</p>}{employer&&!terms&&<EmployerTerms/>}
+{worker&&<section className="market-panel mt-6 grid gap-3 p-5"><Link className="market-link" href="/account/introductions">{bangla?"পরিচয়ের অনুরোধ":"Introduction requests"} · {pending.length} {bangla?"অপেক্ষায়":"pending"} →</Link>
+{pending.map(r=><form className="grid gap-3" key={r.id} action={updateWorkerConsentAction}><input type="hidden" name="request_id" value={r.id}/><p>{r.message}</p><p>{bangla?"এই কাজ নিয়ে আমাদের দল কি আপনার সঙ্গে যোগাযোগ করতে পারে?":"May our team contact you about this request?"}</p><button className="market-button" name="worker_consent" value="yes">{bangla?"হ্যাঁ, যোগাযোগ করুন":"Yes, contact me"}</button><button name="worker_consent" value="no">{bangla?"না, রাজি নই":"Decline"}</button></form>)}</section>}
+<div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {worker ? (
             <>
               <article className="market-panel p-6">
@@ -92,7 +99,7 @@ export default async function AccountHome({ searchParams }: { searchParams: Prom
                 <p className="market-muted mt-2 text-sm">{introductions?.length ?? 0} introduction request(s) · applications are reviewed in your account.</p>
                 <div className="mt-3 flex flex-wrap gap-4 text-sm">
                   <Link className="market-link inline-flex min-h-10 items-center" href="/employers/applications">Review applications →</Link>
-                  <Link className="market-link inline-flex min-h-10 items-center" href="/talent">Browse profiles →</Link>
+                  <Link className="market-link inline-flex min-h-10 items-center" href="/account/introductions">Introduction requests →</Link><Link className="market-link" href="/talent">Browse profiles →</Link>
                 </div>
               </article>
             </>
@@ -118,7 +125,7 @@ export default async function AccountHome({ searchParams }: { searchParams: Prom
             <p className="market-kicker">{bangla ? "আরও দেখুন" : "Keep going"}</p>
             <h2 className="mt-2 text-2xl text-[#0b1f3a]">{bangla ? "বিশ্বজুড়ে চাকরি" : "Worldwide job marketplace"}</h2>
             <div className="mt-2 grid gap-2 text-sm">
-              <Link className="market-link inline-flex min-h-10 items-center" href="/jobs">{bangla ? "চাকরি খুঁজুন →" : "Browse current vacancies →"}</Link>
+              <Link className="market-link inline-flex min-h-10 items-center" href={bangla?"/bn/jobs":"/jobs"}>{bangla ? "চাকরি খুঁজুন →" : "Browse current vacancies →"}</Link>
               <Link className="market-link inline-flex min-h-10 items-center" href={bangla?"/marketplace-privacy?lang=bn":"/marketplace-privacy"}>{bangla ? "গোপনীয়তা ও নথির ব্যবহার →" : "Privacy and document handling →"}</Link>
             </div>
           </article>

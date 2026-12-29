@@ -129,7 +129,7 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
                 <label className="market-label">Company website (optional)
                   <input className="market-input" name="website" type="url" autoComplete="url" maxLength={240} placeholder="https://" />
                 </label>
-                <p className="text-xs leading-5 text-[#68737d]">Employer accounts can publish their own vacancy posts. The team reviews business details before enabling access to the worker directory.</p>
+                <p className="text-xs leading-5 text-[#68737d]">Employers must accept our no-advance-payment policy and submit vacancies with evidence for review. The team reviews business details before enabling access to the worker directory.</p>
               </>
             )}
             <label className="market-label">{bangla ? "ইমেইল ঠিকানা" : type === "worker" ? "Email address" : "Work email"}

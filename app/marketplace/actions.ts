@@ -1,7 +1,7 @@
 "use server";
 
 import {canonicalLabel} from "@/lib/portfolio";
-import { randomUUID } from "node:crypto";
+
 import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -223,73 +223,11 @@ export async function saveProfileAction(formData: FormData) {
   redirect("/account/profile?saved=1");
 }
 
-export async function createJobAction(formData: FormData) {
-  const { supabase, user } = await requireAccount("/employers/post-job");
-  const { data: employer } = await supabase.from("employers").select("company_name").eq("user_id", user.id).maybeSingle();
-  if (!employer) fail("/account/profile", "Create an employer account before posting a vacancy.");
-
-  const title = stringValue(formData, "title", 120);
-  const employerName = stringValue(formData, "employer_name", 160);
-  const country = stringValue(formData, "country", 80);
-  const location = stringValue(formData, "location", 120);
-  const description = stringValue(formData, "description", 12000);
-  if (title.length < 4 || employerName.length < 2 || country.length < 2 || location.length < 2 || description.length < 40) {
-    fail("/employers/post-job", "Add a clear title, employer name, destination country, work location and at least a short paragraph about the role.");
-  }
-
-  const slugBase = title
-    .normalize("NFKD")
-    .toLowerCase()
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "")
-    .slice(0, 72);
-  const slug = (slugBase || "job") + "-" + randomUUID().slice(0, 8);
-  const requirements = splitList(stringValue(formData, "requirements", 3000), 20);
-  const salaryMinText = stringValue(formData, "salary_min", 24);
-  const salaryMaxText = stringValue(formData, "salary_max", 24);
-  const salaryCurrencyInput = stringValue(formData, "salary_currency", 3).toUpperCase();
-  if ((salaryMinText || salaryMaxText) && !/^[A-Z]{3}$/.test(salaryCurrencyInput)) fail("/employers/post-job", "Enter a three-letter currency code for the salary, such as MYR, EUR or USD.");
-  const salaryCurrency = /^[A-Z]{3}$/.test(salaryCurrencyInput) ? salaryCurrencyInput : "MYR";
-  const salaryPeriod = stringValue(formData, "salary_period", 16) || "month";
-  if (!["hour", "day", "week", "month", "year"].includes(salaryPeriod)) fail("/employers/post-job", "Choose a valid salary period.");
-  const salaryMin = salaryMinText && Number.isFinite(Number(salaryMinText)) ? Number(salaryMinText) : null;
-  const salaryMax = salaryMaxText && Number.isFinite(Number(salaryMaxText)) ? Number(salaryMaxText) : null;
-  if ((salaryMinText && salaryMin === null) || (salaryMaxText && salaryMax === null) || (salaryMin !== null && salaryMin < 0) || (salaryMax !== null && salaryMax < 0) || (salaryMin !== null && salaryMax !== null && salaryMax < salaryMin)) {
-    fail("/employers/post-job", "Check the optional salary range.");
-  }
-
-  const { error } = await supabase.from("jobs").insert({
-    employer_id: user.id,
-    slug,
-    employer_name: employerName,
-    title,
-    category: stringValue(formData, "category", 80) || "Other",
-    country,
-    location,
-    employment_type: stringValue(formData, "employment_type", 24) || "Full-time",
-    positions: Math.min(500, Math.max(1, Number(stringValue(formData, "positions")) || 1)),
-    salary_min: salaryMin,
-    salary_max: salaryMax,
-    salary_currency: salaryCurrency,
-    salary_period: salaryPeriod,
-    description,
-    requirements,
-    accommodation: stringValue(formData, "accommodation", 1500),
-    application_instructions: stringValue(formData, "application_instructions", 1000),
-    expires_at: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
-  });
-  if (error) fail("/employers/post-job", "The vacancy could not be published. Check each field and try again.");
-  revalidatePath("/jobs");
-  revalidatePath("/sitemap.xml");
-  redirect("/jobs/" + slug + "?published=1");
-}
-
 export async function setOwnJobStatusAction(formData: FormData) {
   const { supabase, user } = await requireAccount("/account/jobs");
   const id = stringValue(formData, "job_id", 60);
   const status = stringValue(formData, "status", 12);
-  if (!id || !["open", "closed"].includes(status)) fail("/account/jobs", "Choose a valid vacancy status.");
+  if (!id || status !== "closed") fail("/account/jobs", "Choose a valid vacancy status.");
   const { error } = await supabase.from("jobs").update({ status }).eq("id", id).eq("employer_id", user.id);
   if (error) fail("/account/jobs", "We couldn't update that vacancy.");
   revalidatePath("/jobs");
@@ -397,7 +335,7 @@ export async function setAdminJobStatusAction(formData: FormData) {
   if (!isMarketplaceAdmin(user.email)) fail("/account", "This page is for the marketplace administrator.");
   const id = stringValue(formData, "job_id", 60);
   const status = stringValue(formData, "status", 12);
-  if (!id || !["open", "closed"].includes(status)) fail("/admin", "Choose a valid vacancy status.");
+  if (!id || status !== "closed") fail("/admin", "Choose a valid vacancy status.");
   const { error } = await supabase.from("jobs").update({ status }).eq("id", id);
   if (error) fail("/admin", "We couldn't update that vacancy.");
   revalidatePath("/admin");
