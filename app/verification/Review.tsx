@@ -19,6 +19,17 @@ export async function Review({
   const p = await searchParams;
   const { user, supabase: db } = await requireMarketplaceUser("/account");
   if (admin && !isMarketplaceAdmin(user.email)) redirect("/account");
+  if (
+    !admin &&
+    !(
+      await db
+        .from("employers")
+        .select("user_id")
+        .eq("user_id", user.id)
+        .maybeSingle()
+    ).data
+  )
+    redirect("/account");
   const url = admin ? "/admin/verification" : "/verification";
   const { data: c } = p.id
     ? await db.from("vacancy_cases").select("*").eq("id", p.id).maybeSingle()
@@ -156,7 +167,14 @@ export async function Review({
                 <p className="bg-amber-50 p-4">Reviewer feedback · {c.note}</p>
               )}
               {Object.entries(c.payload)
-                .filter(([k, v]) => k !== "title" && v)
+                .filter(
+                  ([k, v]) =>
+                    k !== "title" &&
+                    !["checked", "note", "version", "file"].includes(k) &&
+                    v != null &&
+                    v !== "" &&
+                    String(v) !== "",
+                )
                 .map(([k, v]) => (
                   <p className="whitespace-pre-line" key={k}>
                     <strong className="capitalize">

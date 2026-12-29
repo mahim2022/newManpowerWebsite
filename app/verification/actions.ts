@@ -55,6 +55,7 @@ export async function reviewAction(form: FormData) {
       Number(d.salary_min) > Number(d.salary_max)
     )
       redirect("/employers/post-job?id=" + id + "&error=Check+salary+range");
+    for(const key of Object.keys(args)) delete args[key];
     Object.assign(args, d, {
       positions: Number(d.positions || 1),
       salary_min: d.salary_min || null,

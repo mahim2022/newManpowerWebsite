@@ -37,7 +37,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
             <p className="market-kicker">Employer information</p>
             <h2 className="mt-2 text-2xl text-[#0b1f3a]">Company profile</h2>
             <p className="market-muted mt-2 text-sm leading-6">Use the name that should appear on vacancies. New roles require document review before publication. The team verifies business accounts before granting worker-directory access.</p>
-            {review?.status === "pending" ? <p className="market-status market-status-warning mt-4">Business review pending. You can post jobs while this review is in progress.</p> : null}
+            {review?.status === "pending" ? <p className="market-status market-status-warning mt-4">Business review pending. You can submit drafts for review while business checks are pending.</p> : null}
             {review?.review_note ? <p className="mt-3 text-sm text-[#596776]">{review.review_note}</p> : null}
             <form action={saveProfileAction} className="mt-6 grid gap-4 sm:grid-cols-2">
               <input type="hidden" name="profile_type" value="employer" />

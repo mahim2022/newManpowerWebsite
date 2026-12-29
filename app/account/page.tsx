@@ -80,16 +80,16 @@ export default async function AccountHome({ searchParams }: { searchParams: Prom
                 <p className="market-kicker">Employer account</p>
                 <h2 className="mt-2 text-2xl text-[#0b1f3a]">{employer.company_name}</h2>
                 <p className="mt-2 text-sm text-[#596776]">Business review: <span className="font-semibold capitalize text-[#344b5b]">{review?.status ?? "pending"}</span></p>
-                {review?.status === "pending" ? <p className="mt-2 text-xs leading-5 text-[#68737d]">You can publish a genuine vacancy now. Directory access is available after the team reviews your business details.</p> : null}
+                {review?.status === "pending" ? <p className="mt-2 text-xs leading-5 text-[#68737d]">You can prepare drafts and submit documents now. Publication requires business verification and vacancy approval.</p> : null}
                 {review?.review_note ? <p className="mt-2 text-sm leading-5 text-[#596776]">{review.review_note}</p> : null}
                 <Link className="market-link mt-3 inline-flex min-h-11 items-center text-sm" href="/account/profile">Edit company details →</Link>
               </article>
               <article className="market-panel p-6">
                 <p className="market-kicker">Your vacancies</p>
                 <h2 className="mt-2 text-3xl text-[#0b1f3a]">{jobs?.length ?? 0}</h2>
-                <p className="market-muted mt-2 text-sm">Publish, review applications and close filled roles.</p>
+                <p className="market-muted mt-2 text-sm">Manage drafts, review applications and close filled roles.</p>
                 <div className="mt-3 flex flex-wrap gap-4 text-sm">
-                  <Link className="market-link inline-flex min-h-10 items-center" href="/account/jobs">Manage jobs →</Link>
+                  <Link className="market-link inline-flex min-h-10 items-center" href="/verification">Drafts and evidence →</Link><Link className="market-link inline-flex min-h-10 items-center" href="/account/jobs">Manage jobs →</Link>
                   <Link className="market-link inline-flex min-h-10 items-center" href="/employers/post-job">Post a vacancy +</Link>
                 </div>
               </article>
