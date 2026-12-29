@@ -2,23 +2,48 @@ import Link from "next/link";
 import { buildPageMetadata } from "@/lib/metadata";
 
 export const metadata = buildPageMetadata({
-  title: "Jordan garment jobs: BOESL interviews for Jerash in January 2027",
-  description: "Check the five Dhaka interview dates for 500 machine operator positions at Jerash and the date conflict in Galaxy Apparel’s separate notice.",
+  title: "Jordan garment jobs: BOESL interviews in Dhaka in January 2027",
+  description: "Check the January dates, Mirpur venues and eligibility for 1,065 machine operator positions at five Jordanian garment employers. Confirm Galaxy’s date separately.",
   path: "/news/jordan-boesl-garment-interviews-january-2027",
 });
 
 export default function JordanGarmentNews() {
   return (
     <article className="mx-auto max-w-3xl space-y-6 px-6 py-16 text-base leading-8 text-neutral-700">
-      <p className="eyebrow">Jordan recruitment news · 28 December 2026</p>
+      <p className="eyebrow">Jordan recruitment news · 28 December 2026 · Updated 29 December 2026</p>
       <h1 className="font-serif text-4xl leading-tight text-[#0B1F3A]">
-        BOESL announces January interviews for 500 garment machine operators in Jordan
+        BOESL lists January interviews for 1,065 garment machine operators in Jordan
       </h1>
       <p>
-        Bangladesh Overseas Employment and Services Limited (BOESL) published
-        two <a className="underline" href="https://boesl.gov.bd/pages/reports/6922df90dbfbab28ce06ff13">Jordan garment recruitment notices on 28 December</a>.
-        Jerash Garments &amp; Fashion Mfg. Co. Ltd. has listed five interview dates in Dhaka.
-        Galaxy Apparel Industry Ltd. Co. has a separate notice with a date that needs confirmation.
+        Bangladesh Overseas Employment and Services Limited (BOESL) added four employers
+        to its <a className="underline" href="https://boesl.gov.bd/pages/reports/6922df90dbfbab28ce06ff13">Jordan garment recruitment list</a> on 29 December.
+        Their 565 positions bring the total with January 2027 interview dates to 1,065,
+        including 500 at Jerash. Galaxy Apparel lists another 125 positions with a conflicting date.
+      </p>
+      <p>
+        All five employers list <strong>8 am Bangladesh time on 1 January 2027</strong>.
+        Check the venue before travelling. Both centres are on Darus Salam Road in Mirpur, Dhaka.
+      </p>
+      <h2 className="font-serif text-2xl">Women’s Technical Training Centre · 1 January</h2>
+      <p>
+        <a className="underline" href="https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-boesl/2026/11/7396a58a-3097-4b18-b322-4b5dd69d858e.pdf">Friends (PDF, Bangla)</a> lists
+        50 positions for women and 15 for men aged 20 to 35. Men must have passed HSC,
+        bring their certificate and current work ID, and have three years of experience.
+        The notice specifies sewing machines and operations for the men’s roles.
+      </p>
+      <p>
+        <a className="underline" href="https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-boesl/2026/11/f0e88da0-f20b-402c-9f0d-793e9ae20402.pdf">Atlanta Garments (PDF, Bangla)</a> lists
+        100 positions for experienced women aged 20 to 35. Both notices ask candidates
+        to bring their passport, four passport photos, work ID or attendance card,
+        a voter ID copy and three mobile numbers. Check the full document list in the relevant notice.
+      </p>
+      <h2 className="font-serif text-2xl">Bangladesh-Korea Technical Training Centre · 1 and 2 January</h2>
+      <p>
+        <a className="underline" href="https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-boesl/2026/11/8f816d57-db85-4656-83b7-f384f92cd710.pdf">Classic Fashion (PDF, Bangla)</a> lists
+        300 positions and <a className="underline" href="https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-boesl/2026/11/d3a18ce3-f6d2-4844-b945-a58cc32f6b4c.pdf">GIA Apparel (PDF, Bangla)</a> lists
+        200. Both seek experienced women and give preference to candidates with relevant
+        BMET training certificates. Both notices advise mothers of children under five
+        against applying. Bring the documents listed in the notice for your employer.
       </p>
       <h2 className="font-serif text-2xl">Jerash interviews in Dhaka</h2>
       <p>
@@ -45,7 +70,7 @@ export default function JordanGarmentNews() {
       </p>
       <h2 className="font-serif text-2xl">Planning a separate recruitment round?</h2>
       <p>
-        These vacancies belong to the two named employers and recruitment runs through BOESL.
+        Recruitment for these employers runs through BOESL.
         Other employers hiring from Bangladesh can <Link className="underline" href="/hire">prepare a hiring brief</Link> or
         <Link className="underline" href="/contact"> contact us</Link> to discuss their own requirements.
       </p>

@@ -2,10 +2,10 @@
 export const recruitmentNews = [
   {
     path: "/news/jordan-boesl-garment-interviews-january-2027",
-    title: "BOESL lists January interviews for 500 garment machine operators in Jordan",
+    title: "BOESL lists January interviews for 1,065 garment machine operators in Jordan",
     published: "2026-12-28",
-    dateLabel: "28 December 2026",
-    summary: "Jerash lists five interview dates for experienced women in Dhaka. A separate Galaxy notice lists 125 positions with a conflicting interview year.",
+    dateLabel: "28 December 2026 · Updated 29 December 2026",
+    summary: "Four employers join Jerash for 1 January interviews in Dhaka. Check which Mirpur centre to attend and confirm Galaxy’s separate interview date with BOESL.",
     guide: { href: "/hire", label: "Prepare an employer hiring brief" },
   },
   {
