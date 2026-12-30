@@ -169,7 +169,19 @@ export default function MalaysiaPage() {
       <SectionWrapper id="agency-checks" eyebrow="Before you appoint an agency" title="How to check a recruitment agency in Bangladesh" spacing="compact">
         <ol className="max-w-3xl list-decimal space-y-4 pl-5 leading-8 text-neutral-700">
           <li><strong>Match the name and licence.</strong> Ask for the legal name and recruiting licence number. Compare both with the status and validity date in <a className="underline" href="https://raims.oep.gov.bd/agencies">Bangladesh’s BMET agency register</a>. Resolve any discrepancy with BMET before proceeding.</li>
-          <li><strong>Confirm who can handle your order.</strong> Check which recruitment channel your <Link className="underline" href="/malaysia/foreign-worker-quota">Malaysia quota and approvals</Link> allow. Ask who will act for your company in each country and get their responsibilities in writing.</li>
+          <li>
+            <strong>Check the Malaysian agency’s licence.</strong> If a private employment agency will place
+            non-citizen employees in Peninsular Malaysia, ask for its Licence C number. Check the name and
+            category in the <a className="underline" href="https://jtksm.gov.my/en/services/private-employment-agencies/list-private-employment-agencies">JTKSM agency directory</a>.
+            The <a className="underline" href="https://jtksm.gov.my/en/services/private-employment-agencies">Labour Department’s licence guide</a> explains
+            which placements each category covers.
+          </li>
+          <li>
+            <strong>Match the agencies to your order.</strong> Compare the registered names with the signed
+            demand letter and written authorisations. Check who can recruit and who can arrange placement
+            under the channel your <Link className="underline" href="/malaysia/foreign-worker-quota">quota and approvals</Link> allow.
+            Match the roles and headcount to the approvals. Resolve any differences before selecting candidates.
+          </li>
           <li><strong>Agree on the shortlist.</strong> For example, if you need welders, specify the welding process, material and test criteria. Ask what evidence you will receive for each candidate before you select anyone.</li>
         </ol>
         <p className="mt-6 max-w-3xl text-sm leading-7 text-neutral-600">The <Link className="underline" href="/news/malaysia-bangladesh-recruitment-november-2026">November BOESL recruitment round for DHL Malaysia</Link> was specific to that employer. Check your own hiring route separately.</p>

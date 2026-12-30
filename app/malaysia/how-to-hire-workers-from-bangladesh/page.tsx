@@ -80,6 +80,12 @@ export default function HowToHireWorkersFromBangladeshPage() {
               </Link>{" "}
               before sourcing candidates.
             </p>
+              <p className="mt-4 text-base leading-8 text-neutral-700">
+                Before appointing a recruiter,{" "}
+                <Link href="/malaysia#agency-checks" className="font-semibold text-[#0B1F3A] underline underline-offset-4">
+                  check the agencies’ licences and authority for your order
+                </Link>.
+              </p>
           </article>
 
           <article className="rounded-sm border border-[#0B1F3A]/10 bg-[#0B1F3A] p-8 text-white">

@@ -352,6 +352,13 @@ export default function ApplicationApprovalProcessPage() {
 
             <section className="mt-12 border-t border-[#0B1F3A]/10 pt-8">
               <h2 className="font-serif text-2xl text-[#0B1F3A]">Continue your planning</h2>
+                <p className="mt-4 text-sm leading-7 text-neutral-700">
+                  Using an agency?{" "}
+                  <Link href="/malaysia#agency-checks" className="font-semibold text-[#0B1F3A] underline underline-offset-4">
+                    Check the licences and written authority
+                  </Link>{" "}
+                  against your approved hiring route.
+                </p>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <Link href="/malaysia/required-documents" className="border-b border-[#CDB66E] pb-4 group">
                   <span className="font-semibold text-[#0B1F3A] group-hover:text-[#8A6B2D]">Employer document guide →</span>
@@ -370,7 +377,7 @@ export default function ApplicationApprovalProcessPage() {
 
       <CTASection
         title="Need help preparing your application?"
-        description="Share your worksite location, sector, worker category, roles, and headcount. Our team can help you identify the next steps and coordinate through our licensed recruitment network."
+        description="Share your worksite location, sector, worker category, roles, and headcount. Tell us which approvals you have and which are pending so we can review your hiring brief."
       />
     </>
   );
