@@ -28,8 +28,8 @@ export const recruitmentNews = [
     path: "/news/brunei-bangladesh-recruitment-november-2026",
     title: "Brunei recruitment notices for Bangladeshi workers",
     published: "2026-11-23",
-    dateLabel: "23 November 2026",
-    summary: "The November notices and the later BOESL round have closed. Check OEP for current listings or use the employer guide to plan a new request.",
+    dateLabel: "23 November 2026 · Updated 30 December 2026",
+    summary: "The November and December BOESL/OEP Brunei rounds checked here are closed. Check OEP for current listings or use the employer guide to plan a new request.",
     guide: { href: "/brunei/how-to-hire-workers-from-bangladesh", label: "Brunei employer hiring guide" },
   },
   {

@@ -17,6 +17,7 @@ const ENGLISH_ROUTES = [
   { path: "/brunei/how-to-hire-workers-from-bangladesh", priority: 0.85 },
   { path: "/europe/bulgaria", priority: 0.85 },
   { path: "/europe/bulgaria/how-to-hire-workers-from-bangladesh", priority: 0.8 },
+  { path: "/guides/employer-hiring-brief-for-bangladesh-workers", priority: 0.8 },
   { path: "/industries", priority: 0.75 },
   { path: "/hire", priority: 0.85 },
   { path: "/jobs", priority: 0.9 },
@@ -39,14 +40,15 @@ const ENGLISH_ROUTES = [
 
 // Record substantial page revisions only. Translations have their own update dates.
 const lastMajorRevision: Record<string, string> = {
-  "/news": "2026-12-29",
+  "/news": "2026-12-30",
   "/news/jordan-boesl-garment-interviews-january-2027": "2026-12-29",
-  "/hire": "2026-12-26",
+  "/guides/employer-hiring-brief-for-bangladesh-workers": "2026-12-30",
+  "/hire": "2026-12-30",
   "/malaysia/required-documents": "2026-12-26",
   "/malaysia": "2026-12-15",
   "/malaysia/foreign-worker-quota": "2026-12-16",
   "/europe/bulgaria/how-to-hire-workers-from-bangladesh": "2026-12-17",
-  "/news/brunei-bangladesh-recruitment-november-2026": "2026-12-24",
+  "/news/brunei-bangladesh-recruitment-november-2026": "2026-12-30",
   "/brunei/how-to-hire-workers-from-bangladesh": "2026-12-16",
 };
 
@@ -100,7 +102,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           lastModified: job.updated_at,
           changeFrequency: "weekly",
           priority: 0.7,
-          alternates: { languages: { en: english, "bn-BD": bangla } },
+          alternates: { en: english, "bn-BD": bangla },
         });
       }
       for (const [slug, value] of countryPages) {

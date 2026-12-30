@@ -49,6 +49,7 @@ export default function HirePage() {
           <p className="market-muted mt-3 max-w-3xl leading-7">Use one brief per role. For example, split a request for 12 construction workers into 8 general labourers and 4 welders if only the welders need a trade test. List pay, shifts, housing and the proposed start date for each group.</p>
           <a className="market-link mt-3 inline-flex min-h-11 items-center underline" href="/employer-hiring-brief.txt" download>Download the hiring brief (TXT)</a>
           <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-[#765219] underline">
+            <Link href="/guides/employer-hiring-brief-for-bangladesh-workers">Read the employer hiring brief guide</Link>
             <Link href="/malaysia/required-documents">Malaysia document checklist</Link>
             <Link href="/brunei/how-to-hire-workers-from-bangladesh">Brunei hiring steps</Link>
             <Link href="/europe/bulgaria/how-to-hire-workers-from-bangladesh">Bulgaria permit guide</Link>
@@ -104,7 +105,7 @@ export default function HirePage() {
             <p className="market-muted mt-2 text-sm">Create an account to publish a vacancy, or talk to our team about sourcing and application support.</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link className="market-button" href="/account/register?type=employer">Get started <span aria-hidden="true">↗</span></Link>
+            <Link className="market-button" href="/account/register?type=employer">Get started <span className="ml-2" aria-hidden="true">↗</span></Link>
             <Link className="market-link inline-flex min-h-12 items-center" href={"/contact"}>Contact our team</Link>
           </div>
         </section>
