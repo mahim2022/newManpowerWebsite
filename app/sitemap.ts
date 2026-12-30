@@ -102,7 +102,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           lastModified: job.updated_at,
           changeFrequency: "weekly",
           priority: 0.7,
-          alternates: { en: english, "bn-BD": bangla },
+          alternates: { languages: { en: english, "bn-BD": bangla } },
         });
       }
       for (const [slug, value] of countryPages) {
