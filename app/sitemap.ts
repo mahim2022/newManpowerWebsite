@@ -44,7 +44,7 @@ const lastMajorRevision: Record<string, string> = {
   "/news": "2027-01-01",
   "/guides/malaysia-demand-letter-bangladesh-workers": "2027-01-01",
   "/news/malaysia-esd-expatriate-projections-2027": "2027-01-01",
-  "/news/jordan-boesl-garment-interviews-january-2027": "2026-12-29",
+  "/news/jordan-boesl-garment-interviews-january-2027": "2027-01-01",
   "/guides/employer-hiring-brief-for-bangladesh-workers": "2026-12-30",
   "/hire": "2026-12-30",
   "/malaysia/required-documents": "2026-12-26",

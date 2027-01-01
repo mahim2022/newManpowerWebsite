@@ -3,28 +3,36 @@ import { buildPageMetadata } from "@/lib/metadata";
 
 export const metadata = buildPageMetadata({
   title: "Jordan garment jobs: BOESL interviews in Dhaka in January 2027",
-  description: "Check the January dates, Mirpur venues and eligibility for 1,065 machine operator positions at five Jordanian garment employers. Confirm Galaxy’s date separately.",
+  description: "Check the 2 January interviews for Classic Fashion and GIA Apparel and the remaining Jerash dates in Mirpur. The Friends and Atlanta rounds have ended.",
   path: "/news/jordan-boesl-garment-interviews-january-2027",
 });
 
 export default function JordanGarmentNews() {
   return (
     <article className="mx-auto max-w-3xl space-y-6 px-6 py-16 text-base leading-8 text-neutral-700">
-      <p className="eyebrow">Jordan recruitment news · 28 December 2026 · Updated 29 December 2026</p>
+      <p className="eyebrow">Jordan recruitment news · 28 December 2026 · Updated 1 January 2027</p>
       <h1 className="font-serif text-4xl leading-tight text-[#0B1F3A]">
         BOESL lists January interviews for 1,065 garment machine operators in Jordan
       </h1>
       <p>
-        Bangladesh Overseas Employment and Services Limited (BOESL) added four employers
-        to its <a className="underline" href="https://boesl.gov.bd/pages/reports/6922df90dbfbab28ce06ff13">Jordan garment recruitment list</a> on 29 December.
-        Their 565 positions bring the total with January 2027 interview dates to 1,065,
-        including 500 at Jerash. Galaxy Apparel lists another 125 positions with a conflicting date.
+        The 1 January interviews have passed. Classic Fashion and GIA Apparel list interviews
+        on <strong>2 January 2027 at 8 am Bangladesh time</strong> at the Bangladesh-Korea
+        Technical Training Centre on Darus Salam Road, Mirpur, Dhaka.
+        Jerash lists further interviews at the same centre on 8, 15, 22 and 29 January.
+        Check the latest BOESL notice before travelling.
       </p>
       <p>
-        All five employers list <strong>8 am Bangladesh time on 1 January 2027</strong>.
-        Check the venue before travelling. Both centres are on Darus Salam Road in Mirpur, Dhaka.
+        Bangladesh Overseas Employment and Services Limited (BOESL) added four employers
+        to its <a className="underline" href="https://boesl.gov.bd/pages/reports/6922df90dbfbab28ce06ff13">Jordan garment recruitment list</a> on 29 December.
+        Their 565 positions brought the advertised total to 1,065, including 500 at Jerash.
+        BOESL’s notices give the original totals. Check with BOESL for remaining vacancies.
+        Galaxy Apparel lists another 125 positions with a conflicting date.
       </p>
-      <h2 className="font-serif text-2xl">Women’s Technical Training Centre · 1 January</h2>
+      <h2 className="font-serif text-2xl">Friends and Atlanta Garments · 1 January only</h2>
+      <p>
+        Both notices listed a single interview date at the Women’s Technical Training Centre
+        on Darus Salam Road, Mirpur. That round has ended.
+      </p>
       <p>
         <a className="underline" href="https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-boesl/2026/11/7396a58a-3097-4b18-b322-4b5dd69d858e.pdf">Friends (PDF, Bangla)</a> lists
         50 positions for women and 15 for men aged 20 to 35. Men must have passed HSC,
@@ -33,9 +41,9 @@ export default function JordanGarmentNews() {
       </p>
       <p>
         <a className="underline" href="https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-boesl/2026/11/f0e88da0-f20b-402c-9f0d-793e9ae20402.pdf">Atlanta Garments (PDF, Bangla)</a> lists
-        100 positions for experienced women aged 20 to 35. Both notices ask candidates
+        100 positions for experienced women aged 20 to 35. Both notices asked candidates
         to bring their passport, four passport photos, work ID or attendance card,
-        a voter ID copy and three mobile numbers. Check the full document list in the relevant notice.
+        a voter ID copy and three mobile numbers.
       </p>
       <h2 className="font-serif text-2xl">Bangladesh-Korea Technical Training Centre · 1 and 2 January</h2>
       <p>
@@ -50,7 +58,7 @@ export default function JordanGarmentNews() {
         The <a className="underline" href="https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-boesl/2026/11/2310ea26-af5c-439f-b192-d2130cc77c59.pdf">Jerash notice (PDF, Bangla)</a> lists
         500 positions for women aged 20 to 35 with practical machine operating experience.
         Candidates should report in person by <strong>8 am Bangladesh time</strong> on
-        <strong> 1, 8, 15, 22 or 29 January 2027</strong> at the Bangladesh-Korea Technical
+        <strong> 8, 15, 22 or 29 January 2027</strong> at the Bangladesh-Korea Technical
         Training Centre on Darus Salam Road, Mirpur, Dhaka. Check the BOESL notice for
         any changes before travelling.
       </p>
