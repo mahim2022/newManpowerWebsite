@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { CTASection } from "@/components/CTASection";
 import { SectionWrapper } from "@/components/SectionWrapper";
@@ -157,6 +158,11 @@ export default function ForeignWorkerQuotaPage() {
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C6A969]">{item.step}</p>
               <h3 className="mt-4 font-serif text-2xl text-[#0B1F3A]">{item.title}</h3>
               <p className="mt-3 text-sm leading-7 text-neutral-700">{item.detail}</p>
+              {item.step === "04" && (
+                <Link className="mt-3 inline-block text-sm font-medium underline" href="/guides/malaysia-demand-letter-bangladesh-workers">
+                  Check the demand letter against your approval and contract
+                </Link>
+              )}
             </article>
           ))}
         </div>

@@ -12,8 +12,8 @@ export const recruitmentNews = [
     path: "/news/malaysia-esd-expatriate-projections-2027",
     title: "Malaysia ESD projections for 2027",
     published: "2026-12-16",
-    dateLabel: "16 December 2026",
-    summary: "Unused 2026 balances expire on 31 December. Check the conflicting opening dates for EP and PVP projections and which hiring route applies.",
+    dateLabel: "16 December 2026 · Updated 1 January 2027",
+    summary: "Unused 2026 balances expired on 31 December. Check your 2027 EP and PVP projections and the 14 January succession plan briefing.",
     guide: { href: "/malaysia/foreign-worker-quota", label: "Malaysia quota guide" },
   },
   {

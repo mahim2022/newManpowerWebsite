@@ -18,6 +18,7 @@ const ENGLISH_ROUTES = [
   { path: "/europe/bulgaria", priority: 0.85 },
   { path: "/europe/bulgaria/how-to-hire-workers-from-bangladesh", priority: 0.8 },
   { path: "/guides/employer-hiring-brief-for-bangladesh-workers", priority: 0.8 },
+  { path: "/guides/malaysia-demand-letter-bangladesh-workers", priority: 0.8 },
   { path: "/industries", priority: 0.75 },
   { path: "/hire", priority: 0.85 },
   { path: "/jobs", priority: 0.9 },
@@ -40,7 +41,9 @@ const ENGLISH_ROUTES = [
 
 // Record substantial page revisions only. Translations have their own update dates.
 const lastMajorRevision: Record<string, string> = {
-  "/news": "2026-12-30",
+  "/news": "2027-01-01",
+  "/guides/malaysia-demand-letter-bangladesh-workers": "2027-01-01",
+  "/news/malaysia-esd-expatriate-projections-2027": "2027-01-01",
   "/news/jordan-boesl-garment-interviews-january-2027": "2026-12-29",
   "/guides/employer-hiring-brief-for-bangladesh-workers": "2026-12-30",
   "/hire": "2026-12-30",
