@@ -51,6 +51,7 @@ const lastMajorRevision: Record<string, string> = {
   "/malaysia": "2026-12-30",
   "/malaysia/application-approval-process": "2026-12-30",
   "/malaysia/foreign-worker-quota": "2026-12-16",
+  "/malaysia/how-to-hire-workers-from-bangladesh": "2027-01-02",
   "/europe/bulgaria/how-to-hire-workers-from-bangladesh": "2026-12-17",
   "/news/brunei-bangladesh-recruitment-november-2026": "2026-12-30",
   "/brunei/how-to-hire-workers-from-bangladesh": "2026-12-16",
