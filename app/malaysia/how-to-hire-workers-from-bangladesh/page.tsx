@@ -145,6 +145,34 @@ export default function HowToHireWorkersFromBangladeshPage() {
         </p>
       </SectionWrapper>
 
+      <SectionWrapper eyebrow="Before you appoint a partner" title="Four checks before sourcing workers from Bangladesh">
+        <p className="text-base leading-8 text-neutral-700">
+          Treat employer approval and candidate sourcing as separate decisions. Before you ask a recruiter to source workers or set a start date, confirm the approval route and make sure the Bangladesh-side order matches it.
+        </p>
+        <ol className="mt-6 grid gap-4 md:grid-cols-2">
+          <li className="rounded-sm border border-[#0B1F3A]/10 bg-white p-5">
+            <h3 className="font-semibold text-[#0B1F3A]">1. Match the approval to the job</h3>
+            <p className="mt-2 text-sm leading-7 text-neutral-700">Check the employer&apos;s Section 60K approval, quota or pass route, sector, worksite, headcount and permitted source-country or recruitment channel before sourcing.</p>
+          </li>
+          <li className="rounded-sm border border-[#0B1F3A]/10 bg-white p-5">
+            <h3 className="font-semibold text-[#0B1F3A]">2. Make the order internally consistent</h3>
+            <p className="mt-2 text-sm leading-7 text-neutral-700">Keep the signed job order or demand letter, employment contract, role, pay, accommodation, headcount and worksite details consistent with the approved requirement.</p>
+          </li>
+          <li className="rounded-sm border border-[#0B1F3A]/10 bg-white p-5">
+            <h3 className="font-semibold text-[#0B1F3A]">3. Verify the route and authority</h3>
+            <p className="mt-2 text-sm leading-7 text-neutral-700">Use the current <a href="https://jtksm.mohr.gov.my/ms/soalan-lazim/penggajian-pekerja-asing/adakah-semua-majikan-yang-ingin-menggajikan-pekerja-asing" className="font-medium text-[#8A6420] underline underline-offset-4">JTKSM guidance</a>, <a href="https://www.imi.gov.my/index.php/en/main-services/foreign-worker/" className="font-medium text-[#8A6420] underline underline-offset-4">Immigration guidance</a> and <a href="https://www.oep.gov.bd/" className="font-medium text-[#8A6420] underline underline-offset-4">Bangladesh OEP</a>. If you appoint an agency, verify its licence and written authority for your order.</p>
+          </li>
+          <li className="rounded-sm border border-[#0B1F3A]/10 bg-white p-5">
+            <h3 className="font-semibold text-[#0B1F3A]">4. Send a complete hiring brief</h3>
+            <p className="mt-2 text-sm leading-7 text-neutral-700">Share the worksite, sector, roles, headcount, pay, accommodation, approvals and target timeline so the recruitment team can identify what is confirmed and what still needs authority review.</p>
+          </li>
+        </ol>
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <Link href="/guides/employer-hiring-brief-for-bangladesh-workers" className="font-medium text-[#0B1F3A] underline underline-offset-4">Use the employer hiring brief checklist</Link>
+          <Link href="/hire" className="font-medium text-[#0B1F3A] underline underline-offset-4">Start an employer enquiry</Link>
+        </div>
+      </SectionWrapper>
+
       <SectionWrapper eyebrow="Recruitment news" title="Malaysia recruitment updates">
         <p className="text-base leading-8 text-neutral-700">
           Read the <Link className="font-medium text-[#0B1F3A] underline" href="/news/malaysia-bangladesh-recruitment-november-2026">November 2026 Malaysia recruitment update</Link> for the BOESL notice and its implications for employers.
