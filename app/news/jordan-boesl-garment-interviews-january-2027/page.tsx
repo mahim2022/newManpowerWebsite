@@ -3,22 +3,21 @@ import { buildPageMetadata } from "@/lib/metadata";
 
 export const metadata = buildPageMetadata({
   title: "Jordan garment jobs: BOESL interviews in Dhaka in January 2027",
-  description: "Check the 2 January interviews for Classic Fashion and GIA Apparel and the remaining Jerash dates in Mirpur. The Friends and Atlanta rounds have ended.",
+  description: "Jerash lists interviews in Mirpur on 8, 15, 22 and 29 January 2027. Check BOESL’s notice for requirements and confirm the conflicting Galaxy date.",
   path: "/news/jordan-boesl-garment-interviews-january-2027",
 });
 
 export default function JordanGarmentNews() {
   return (
     <article className="mx-auto max-w-3xl space-y-6 px-6 py-16 text-base leading-8 text-neutral-700">
-      <p className="eyebrow">Jordan recruitment news · 28 December 2026 · Updated 1 January 2027</p>
+      <p className="eyebrow">Jordan recruitment news · 28 December 2026 · Updated 2 January 2027</p>
       <h1 className="font-serif text-4xl leading-tight text-[#0B1F3A]">
         BOESL lists January interviews for 1,065 garment machine operators in Jordan
       </h1>
       <p>
-        The 1 January interviews have passed. Classic Fashion and GIA Apparel list interviews
-        on <strong>2 January 2027 at 8 am Bangladesh time</strong> at the Bangladesh-Korea
-        Technical Training Centre on Darus Salam Road, Mirpur, Dhaka.
-        Jerash lists further interviews at the same centre on 8, 15, 22 and 29 January.
+        Jerash lists four remaining interview dates in Mirpur, Dhaka, on
+        <strong> 8, 15, 22 and 29 January 2027</strong>. The 1 January rounds have ended,
+        as have the 2 January interviews for Classic Fashion and GIA Apparel.
         Check the latest BOESL notice before travelling.
       </p>
       <p>
@@ -45,13 +44,17 @@ export default function JordanGarmentNews() {
         to bring their passport, four passport photos, work ID or attendance card,
         a voter ID copy and three mobile numbers.
       </p>
-      <h2 className="font-serif text-2xl">Bangladesh-Korea Technical Training Centre · 1 and 2 January</h2>
+      <h2 className="font-serif text-2xl">Classic Fashion and GIA Apparel · 1 and 2 January</h2>
+      <p>
+        Both employers scheduled interviews at 8 am Bangladesh time at the Bangladesh-Korea
+        Technical Training Centre on Darus Salam Road, Mirpur. Both dates have passed.
+      </p>
       <p>
         <a className="underline" href="https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-boesl/2026/11/8f816d57-db85-4656-83b7-f384f92cd710.pdf">Classic Fashion (PDF, Bangla)</a> lists
         300 positions and <a className="underline" href="https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-boesl/2026/11/d3a18ce3-f6d2-4844-b945-a58cc32f6b4c.pdf">GIA Apparel (PDF, Bangla)</a> lists
-        200. Both seek experienced women and give preference to candidates with relevant
-        BMET training certificates. Both notices advise mothers of children under five
-        against applying. Bring the documents listed in the notice for your employer.
+        200. Both sought experienced women and gave preference to candidates with relevant
+        BMET training certificates. Both notices advised mothers of children under five
+        against applying.
       </p>
       <h2 className="font-serif text-2xl">Jerash interviews in Dhaka</h2>
       <p>
